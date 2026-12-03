@@ -1,0 +1,63 @@
+---
+name: oh-wow-episode
+description: Create, edit or render an "Oh Wow!" short-video episode (daily-life facts people never knew) in this Remotion repo. Use when asked for a new Oh Wow! episode, video, fact, Reel or TikTok, a batch of episodes, or a Thai version of one.
+---
+
+# Making an Oh Wow! episode
+
+Every episode is one JSON file in `src/episodes/`. The template (`src/OhWow.tsx`) turns it into a
+9:16 video: **hook → 2–4 beats → "OH WOW!" reveal → follow outro**. Video length is calculated
+from the text, so you never set frames by hand.
+
+## 1. Pick and verify the fact
+
+- It must be about **everyday life**: objects, food, the body, homes, cars, phones, language, money, travel.
+- **Search the web and confirm it with at least one reliable source** (manufacturer, standards body,
+  university, encyclopedia, major news outlet) before writing. Myths that "everyone knows" are often
+  false (e.g. "we only use 10% of our brain"); don't use those as facts.
+- Put the short source name in `"source"`. If you can't verify it, pick a different fact and tell the user.
+- No medical, financial or legal advice framed as fact.
+
+## 2. Write the script
+
+| Field | Rule |
+|---|---|
+| `hook` | ≤ 10 words. Creates a curiosity gap. Highlight the twist with `*asterisks*`. |
+| `beats` | 2–4 beats, each **one sentence, ≤ 14 words**, one `*highlight*` per beat, an emoji each. |
+| `reveal` | The payoff, ≤ 14 words. It should make someone say "oh wow". |
+| `emoji` | One emoji that shows the object. |
+| `kicker` | "Did you know?", "Ever wondered?", "Wait, what?" (Thai: "รู้หรือไม่?"). |
+| `caption` | Post text: one-line teaser, then 4–6 hashtags, always including `#ohwow`. |
+
+- Highlights must not be longer than about 3 words, and no single word over ~14 characters
+  (long words overflow the card).
+- Use plain everyday language that a 12-year-old understands.
+- `theme`: one of `sunset`, `ocean`, `lime`, `grape`, `candy`. Rotate so neighbouring episodes differ.
+- `number`: next free number. `id`: lowercase-dashes, matching the filename `NNN-id.json`.
+
+### Thai episodes
+Set `"language": "th"`, write the text in Thai, and use the id suffix `-th`. Thai lines may run
+without spaces. Keep each beat short (≤ ~40 Thai characters). The outro and CTA switch to Thai automatically.
+
+## 3. Create the file
+
+```bash
+npm run new -- <id>        # or: npm run new -- <id> th
+```
+Then fill in the generated JSON. Validation runs on load against `src/schema.ts`; fix any error it shows.
+
+## 4. Check and render
+
+```bash
+npm run lint                         # type check
+npx remotion still src/index.ts <id> out/check.png --frame=60   # quick visual check
+npm run render -- <id> --thumbnail   # out/<id>.mp4 + out/<id>.png cover
+```
+Look at the still (and a frame from the reveal) before calling it done: text must fit inside the
+white card and stay clear of the bottom ~420px and right ~150px (TikTok/Reels buttons).
+
+## Changing the look
+
+Template code lives in `src/` (`scenes/Scenes.tsx`, `components/`, `theme.ts`). For Remotion API questions,
+use the official Remotion skills (`/remotion-best-practices`) if installed (`npm run skills`).
+Keep everything frame-driven (`useCurrentFrame`, `interpolate`, `spring`): never CSS transitions or `setTimeout`.

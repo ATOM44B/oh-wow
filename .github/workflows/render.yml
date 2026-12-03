@@ -1,0 +1,57 @@
+# Render videos in the cloud, no computer needed.
+# GitHub → Actions → "Render videos" → Run workflow → enter an episode id (or "all").
+# When it finishes, download the MP4s from the run's "Artifacts" section.
+name: Render videos
+
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: 'Episode id(s), space-separated, or "all"'
+        required: true
+        default: "all"
+  push:
+    branches: [main]
+    paths: ["src/episodes/**"]
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install emoji + Thai fonts
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-color-emoji fonts-thai-tlwg
+
+      - run: npm ci
+
+      - name: Pick episodes
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ inputs.episodes }}" = "all" ]; then echo "args=--all" >> "$GITHUB_OUTPUT";
+            else echo "args=${{ inputs.episodes }}" >> "$GITHUB_OUTPUT"; fi
+          else
+            # On push: only render episode files that changed in this commit.
+            ids=$(git diff --name-only HEAD~1 HEAD -- src/episodes/*.json | xargs -r -n1 node -e "try{console.log(require('./'+process.argv[1]).id)}catch{}" )
+            echo "args=$(echo $ids)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Render
+        if: steps.pick.outputs.args != ''
+        run: npm run render -- ${{ steps.pick.outputs.args }} --thumbnail
+
+      - uses: actions/upload-artifact@v4
+        if: steps.pick.outputs.args != ''
+        with:
+          name: oh-wow-videos
+          path: out/
+          retention-days: 14

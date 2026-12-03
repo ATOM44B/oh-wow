@@ -1,0 +1,19 @@
+{
+  "id": "onion-tears",
+  "number": 4,
+  "language": "en",
+  "theme": "grape",
+  "kicker": "Ever wondered?",
+  "hook": "Onions *fight back* when you cut them",
+  "emoji": "🧅",
+  "beats": [
+    { "text": "Cutting breaks the onion's cells and mixes an *enzyme* with sulfur compounds.", "emoji": "🔪" },
+    { "text": "They react and release an *irritating gas* that drifts up to your eyes.", "emoji": "💨" },
+    { "text": "Your eyes make *tears* to wash it away.", "emoji": "😭" }
+  ],
+  "reveal": "Chill the onion first. Cold slows the reaction, so *fewer tears*!",
+  "handle": "@ohwow",
+  "source": "Food chemistry: onion lachrymatory factor",
+  "sfx": true,
+  "caption": "Why onions make you cry, and how to stop it 🧅😭 #ohwow #didyouknow #kitchenhacks #science"
+}

@@ -1,0 +1,126 @@
+# Oh Wow! 😮
+
+**Everyday things you never knew**, as 9:16 shorts for TikTok, Instagram Reels and YouTube Shorts.
+
+Each episode is a small JSON file. A [Remotion](https://www.remotion.dev) template turns it into an
+animated video with kinetic text, emoji, an **OH WOW!** reveal, sound effects and a follow outro.
+It works in English and Thai.
+
+```
+hook (2–4s) → 3 beats (~3s each) → OH WOW! reveal → follow outro   ≈ 20–26 seconds
+```
+
+## Quick start
+
+```bash
+git clone https://github.com/ATOM44B/oh-wow.git
+cd oh-wow
+npm install
+npm run dev          # opens Remotion Studio: preview and edit live
+```
+
+Render a video:
+
+```bash
+npm run render -- fuel-door-arrow               # → out/fuel-door-arrow.mp4
+npm run render -- fuel-door-arrow --thumbnail   # + out/fuel-door-arrow.png cover
+npm run render:all                              # every episode
+```
+
+## Make episodes with Claude (Remotion Agent Skills)
+
+This repo is set up for [Claude Code](https://claude.com/claude-code):
+
+1. Install Remotion's official Agent Skills (once):
+   ```bash
+   npm run skills        # same as: npx remotion skills add
+   ```
+2. Start Claude in the repo folder and ask, for example:
+   > Make a new Oh Wow! episode about why airplane windows are round.
+   > Make 5 Oh Wow! episodes about things in the kitchen, then render them.
+   > Make a Thai version of episode 3.
+
+Claude follows the project skill in [`.claude/skills/oh-wow-episode`](.claude/skills/oh-wow-episode/SKILL.md):
+it checks the fact against a reliable source, writes the script to the house style, creates the JSON and renders it.
+
+## Make episodes by hand
+
+```bash
+npm run new -- why-airplane-windows-are-round      # English template
+npm run new -- why-airplane-windows-are-round th   # Thai template
+```
+
+Then edit the new file in `src/episodes/`:
+
+```json
+{
+  "id": "fuel-door-arrow",
+  "number": 1,
+  "language": "en",
+  "theme": "ocean",
+  "kicker": "Did you know?",
+  "hook": "Your fuel gauge has a *secret arrow*",
+  "emoji": "⛽",
+  "beats": [
+    { "text": "Look next to the little *pump icon* on your fuel gauge.", "emoji": "🔍" },
+    { "text": "See a tiny *triangle*? It points left or right.", "emoji": "◀️" },
+    { "text": "That's the side your *fuel door* is on.", "emoji": "🚗" }
+  ],
+  "reveal": "No more guessing at the gas station — even in a *rental car*!",
+  "source": "Standard dashboard design on most modern cars",
+  "caption": "The tiny arrow on your fuel gauge... #ohwow #didyouknow"
+}
+```
+
+- Wrap words in `*asterisks*` to highlight them.
+- Video length adjusts to the amount of text. Override a beat with `"seconds": 4`.
+- Themes: `sunset`, `ocean`, `lime`, `grape`, `candy`. Or set `"accent": "#00FFAA"`.
+- Optional fields: `music` (a file in `public/`, e.g. `"music/track.mp3"`), `musicVolume`,
+  `voiceover` (e.g. `"voiceover/001.mp3"`), `sfx` (built-in pop/whoosh/ding, on by default), `handle`, `cta`.
+
+## Render in the cloud (no computer needed)
+
+The GitHub Action in [`.github/workflows/render.yml`](.github/workflows/render.yml):
+
+- **Runs on its own** whenever you push a new or changed episode file to `main`.
+- **Manual run:** GitHub → **Actions** → **Render videos** → **Run workflow** → enter an id or `all`.
+
+Download the MP4s and covers from the finished run's **Artifacts**. You can do this from the GitHub mobile site.
+
+## Episodes included
+
+| # | id | Fact |
+|---|---|---|
+| 1 | `fuel-door-arrow` | The arrow on the fuel gauge shows which side the fuel door is on |
+| 2 | `jeans-watch-pocket` | The tiny jeans pocket was made for pocket watches |
+| 3 | `pen-cap-hole` | The hole in a pen cap lets air through if it's swallowed |
+| 4 | `onion-tears` | Why onions make you cry, and how to cry less |
+| 5 | `fuel-door-arrow-th` | Thai version of #1 |
+
+## Project layout
+
+```
+src/
+  episodes/          ← one JSON per episode (auto-discovered)
+  OhWow.tsx          ← the video template (timeline + audio)
+  scenes/Scenes.tsx  ← hook, beat, reveal, outro scenes
+  components/        ← background, logo, kinetic text, emoji, progress bar
+  theme.ts           ← color themes + TikTok/Reels safe zones
+  timing.ts          ← reading-speed based timing
+  schema.ts          ← episode format (validated with zod)
+  Thumbnail.tsx      ← cover image
+public/sfx/          ← built-in sound effects (made with scripts/make-sfx.sh)
+scripts/             ← render + new-episode helpers
+```
+
+## Posting tips
+
+- Upload the PNG as the cover, and use the episode's `caption` field as the post text.
+- Add trending audio inside TikTok/Instagram rather than baking music in, since licensed tracks in the app are cleared for use there.
+- Text stays clear of the bottom ~420px and right ~150px so the like/comment buttons never cover it.
+
+## Notes
+
+- Fonts (Kanit, Latin + Thai) are bundled from npm, so renders work offline.
+- Emoji use the system emoji font: Apple emoji on a Mac, Noto Color Emoji on Linux.
+- Remotion is free for individuals and small companies. Larger companies need a company license; see [remotion.dev/license](https://www.remotion.dev/license).
