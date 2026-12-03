@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Background } from "./components/Background";
 import { Logo } from "./components/Logo";
+import { renderIcon } from "./components/Emoji";
 import { FONT_FAMILY } from "./fonts";
 import type { Episode } from "./schema";
 import { getTheme, SAFE } from "./theme";
@@ -24,7 +25,7 @@ export const Thumbnail: React.FC<Episode> = (ep) => {
       >
         <Logo theme={theme} size={110} />
         <div style={{ fontFamily: FONT_FAMILY, fontSize: 340, lineHeight: 1, filter: "drop-shadow(0 20px 30px rgba(0,0,0,.3))" }}>
-          {ep.emoji}
+          {renderIcon(ep.emoji, 300) ?? ep.emoji}
         </div>
         <div
           style={{

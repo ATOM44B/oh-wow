@@ -46,7 +46,15 @@ npm run new -- <id>        # or: npm run new -- <id> th
 ```
 Then fill in the generated JSON. Validation runs on load against `src/schema.ts`; fix any error it shows.
 
-## 4. Check and render
+## 4. Narration (if asked for a voiceover)
+
+Add a `narration` block (see README). One spoken line per scene: hook, each beat, reveal, outro.
+Spoken lines can be chattier than on-screen text but must say the same facts. Spell numbers as words.
+Then run `npm run voice -- <id>` (needs `pip install kokoro-onnx soundfile`). It fills in `narration.clips`
+and the scenes stretch to fit. Aim for under ~40 seconds of total voice. Default voice:
+`am_michael:0.6+am_puck:0.4` at speed 1.1. English only; Thai needs a recorded `voiceover` file.
+
+## 5. Check and render
 
 ```bash
 npm run lint                         # type check

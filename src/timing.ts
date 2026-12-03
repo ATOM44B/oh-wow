@@ -8,6 +8,11 @@ const HOOK_MIN = 2.6;
 const REVEAL_MIN = 3.4;
 const OUTRO = 2.6;
 
+/** Narration starts this many frames into its scene (after the pop-in). */
+export const VO_DELAY = 5;
+/** Breathing room after a narration line before the scene changes. */
+const VO_TAIL = 0.35;
+
 const stripMarks = (s: string) => s.replace(/\*/g, "");
 
 /**
@@ -30,6 +35,8 @@ export type Segment = {
   from: number;
   duration: number;
   index?: number;
+  /** Narration clip for this scene, if any. */
+  clip?: { src: string; seconds: number };
 };
 
 export const buildTimeline = (ep: Episode): { segments: Segment[]; total: number } => {
@@ -40,10 +47,16 @@ export const buildTimeline = (ep: Episode): { segments: Segment[]; total: number
     { kind: "outro", s: OUTRO },
   ];
 
+  const clips = ep.narration?.clips ?? [];
   let from = 0;
-  const segments = secs.map(({ kind, s, index }) => {
-    const duration = Math.round(s * FPS);
-    const seg: Segment = { kind, from, duration, index };
+  const segments = secs.map(({ kind, s, index }, i) => {
+    const clip = clips[i];
+    // With narration, the scene lasts as long as the voice needs (never shorter than reading time
+    // for beats; hook and outro follow the voice so the pace stays snappy).
+    const voice = clip ? clip.seconds + VO_DELAY / FPS + VO_TAIL : 0;
+    const base = clip && (kind === "hook" || kind === "outro") ? Math.min(s, 2) : s;
+    const duration = Math.round(Math.max(base, voice) * FPS);
+    const seg: Segment = { kind, from, duration, index, clip };
     from += duration;
     return seg;
   });

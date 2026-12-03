@@ -1,0 +1,78 @@
+{
+  "id": "lego-six-bricks",
+  "number": 6,
+  "language": "en",
+  "theme": "sunset",
+  "accent": "#FFD500",
+  "kicker": "Quick question",
+  "hook": "How many ways can you snap *6 LEGO bricks*?",
+  "emoji": ":brick:",
+  "beats": [
+    {
+      "text": "The name comes from Danish *leg godt*, meaning “play well”.",
+      "emoji": "🇩🇰"
+    },
+    {
+      "text": "A brick from *1958* still clicks onto one made today.",
+      "emoji": "🤝"
+    },
+    {
+      "text": "The molds are precise to about *0.01 mm*, thinner than a hair.",
+      "emoji": "🔬"
+    },
+    {
+      "text": "For years, LEGO said six bricks made about *103 million* builds.",
+      "emoji": "🤔"
+    }
+  ],
+  "reveal": "A mathematician counted them all: *915,103,765* ways!",
+  "handle": "@ohwow",
+  "source": "LEGO Group; Prof. Søren Eilers, Univ. of Copenhagen",
+  "sfx": true,
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.12,
+    "lines": {
+      "hook": "Quick question! How many different ways can you snap together just six LEGO bricks?",
+      "beats": [
+        "First, the name. LEGO comes from two Danish words that mean: play well.",
+        "And here's the crazy part. A brick made in nineteen fifty-eight still clicks perfectly onto one made today!",
+        "That's because the molds are precise to about a hundredth of a millimeter. That's thinner than a human hair!",
+        "Now, for years, LEGO said six bricks could make about a hundred and three million builds."
+      ],
+      "reveal": "But a math professor counted every single one with a computer. The real answer? Over nine hundred and fifteen million! Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/lego-six-bricks/00-hook.mp3",
+        "seconds": 4.075
+      },
+      {
+        "src": "voiceover/lego-six-bricks/01-beat1.mp3",
+        "seconds": 3.944
+      },
+      {
+        "src": "voiceover/lego-six-bricks/02-beat2.mp3",
+        "seconds": 6.06
+      },
+      {
+        "src": "voiceover/lego-six-bricks/03-beat3.mp3",
+        "seconds": 5.564
+      },
+      {
+        "src": "voiceover/lego-six-bricks/04-beat4.mp3",
+        "seconds": 4.728
+      },
+      {
+        "src": "voiceover/lego-six-bricks/05-reveal.mp3",
+        "seconds": 7.314
+      },
+      {
+        "src": "voiceover/lego-six-bricks/06-outro.mp3",
+        "seconds": 1.776
+      }
+    ]
+  },
+  "caption": "6 LEGO bricks. 915,103,765 ways to build. 🤯🧱 #ohwow #didyouknow #lego #math #todayilearned"
+}

@@ -161,6 +161,8 @@ const Stamp: React.FC<{ theme: Theme }> = ({ theme }) => {
   const s = spring({ frame, fps, config: { damping: 9, stiffness: 200 } });
   const scale = interpolate(s, [0, 1], [3.2, 1]);
   const shake = frame > 4 && frame < 16 ? Math.sin(frame * 3) * (16 - frame) * 1.2 : 0;
+  // Gentle heartbeat after it lands, so long reveals never look frozen.
+  const pulse = frame > 20 ? 1 + Math.max(0, Math.sin((frame - 20) / 7)) * 0.04 : 1;
   return (
     <div
       style={{
@@ -172,7 +174,7 @@ const Stamp: React.FC<{ theme: Theme }> = ({ theme }) => {
         WebkitTextStroke: `10px ${theme.onAccent}`,
         paintOrder: "stroke fill",
         textShadow: `0 16px 0 ${theme.onAccent}`,
-        transform: `translateX(${shake}px) scale(${scale}) rotate(-7deg)`,
+        transform: `translateX(${shake}px) scale(${scale * pulse}) rotate(-7deg)`,
         opacity: Math.min(1, s * 3),
         whiteSpace: "nowrap",
       }}
@@ -188,7 +190,7 @@ export const RevealScene: React.FC<{ ep: Episode; theme: Theme }> = ({ ep, theme
     <Shell>
       <Stamp theme={theme} />
       <Card theme={theme} delay={10}>
-        <KineticText text={ep.reveal} theme={theme} fontSize={68} color={theme.text} delay={14} stagger={2} />
+        <KineticText text={ep.reveal} theme={theme} fontSize={68} color={theme.text} delay={14} stagger={2} countUp />
       </Card>
     </Shell>
   </AbsoluteFill>

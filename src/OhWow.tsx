@@ -5,7 +5,7 @@ import { BrandBadge, ProgressBar } from "./components/Chrome";
 import type { Episode } from "./schema";
 import { BeatScene, HookScene, OutroScene, RevealScene } from "./scenes/Scenes";
 import { getTheme } from "./theme";
-import { buildTimeline } from "./timing";
+import { buildTimeline, VO_DELAY } from "./timing";
 
 /** One Oh Wow! episode: hook → beats → OH WOW! reveal → outro. */
 export const OhWow: React.FC<Episode> = (ep) => {
@@ -32,8 +32,14 @@ export const OhWow: React.FC<Episode> = (ep) => {
               src={staticFile(
                 seg.kind === "reveal" ? "sfx/ding.wav" : seg.kind === "hook" ? "sfx/pop.wav" : "sfx/whoosh.wav",
               )}
-              volume={seg.kind === "reveal" ? 0.7 : 0.45}
+              // Sound effects sit a little lower under narration.
+              volume={(seg.kind === "reveal" ? 0.7 : 0.45) * (seg.clip ? 0.6 : 1)}
             />
+          )}
+          {seg.clip && (
+            <Sequence from={VO_DELAY} layout="none">
+              <Html5Audio src={staticFile(seg.clip.src)} />
+            </Sequence>
           )}
         </Sequence>
       ))}
@@ -47,6 +53,7 @@ export const OhWow: React.FC<Episode> = (ep) => {
           loop
           volume={(f) =>
             ep.musicVolume *
+            (ep.narration?.clips ? 0.55 : 1) *
             interpolate(f, [0, 15, durationInFrames - 30, durationInFrames], [0, 1, 1, 0], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",

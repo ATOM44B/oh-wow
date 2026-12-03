@@ -75,8 +75,41 @@ Then edit the new file in `src/episodes/`:
 - Wrap words in `*asterisks*` to highlight them.
 - Video length adjusts to the amount of text. Override a beat with `"seconds": 4`.
 - Themes: `sunset`, `ocean`, `lime`, `grape`, `candy`. Or set `"accent": "#00FFAA"`.
+- Use `":brick:"` as the emoji for a drawn toy-brick icon.
 - Optional fields: `music` (a file in `public/`, e.g. `"music/track.mp3"`), `musicVolume`,
   `voiceover` (e.g. `"voiceover/001.mp3"`), `sfx` (built-in pop/whoosh/ding, on by default), `handle`, `cta`.
+
+## Narration (AI voiceover)
+
+Episodes can have a spoken voiceover made with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx),
+a free text-to-speech model that runs on your own computer. Each scene stretches to fit its line.
+
+```bash
+pip install kokoro-onnx soundfile     # once (needs Python 3.10+ and ffmpeg)
+npm run voice -- lego-six-bricks      # generates public/voiceover/lego-six-bricks/*.mp3
+npm run render -- lego-six-bricks
+```
+
+Add a `narration` block to the episode. The spoken lines can be chattier than the on-screen text:
+
+```json
+"narration": {
+  "voice": "am_michael:0.6+am_puck:0.4",
+  "speed": 1.12,
+  "lines": {
+    "hook": "Quick question! How many ways can you snap together just six LEGO bricks?",
+    "beats": ["...one line per beat..."],
+    "reveal": "...",
+    "outro": "Follow Oh Wow for a new one every day!"
+  }
+}
+```
+
+- The default voice blends a warm male voice (`am_michael`) with an upbeat one (`am_puck`).
+  Try others with `npm run voice -- <id> --voice am_fenrir` (also `am_adam`, `am_onyx`, `bm_george`, …).
+- Write numbers as words ("nineteen fifty-eight") so they're read naturally.
+- Kokoro has no Thai voice. For Thai, record your own voice and set `"voiceover": "voiceover/my-file.mp3"`.
+- The first run downloads the model (~350 MB) into `.tts/`. That folder isn't committed.
 
 ## Render in the cloud (no computer needed)
 
@@ -96,6 +129,7 @@ Download the MP4s and covers from the finished run's **Artifacts**. You can do t
 | 3 | `pen-cap-hole` | The hole in a pen cap lets air through if it's swallowed |
 | 4 | `onion-tears` | Why onions make you cry, and how to cry less |
 | 5 | `fuel-door-arrow-th` | Thai version of #1 |
+| 6 | `lego-six-bricks` | Six LEGO bricks combine 915,103,765 ways (with narration) |
 
 ## Project layout
 
