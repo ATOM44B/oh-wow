@@ -24,5 +24,45 @@
   "handle": "@ohwow",
   "source": "Levi Strauss & Co. — \"Pockets Full of History\"",
   "sfx": true,
-  "caption": "It was never a coin pocket 👖🕰️ #ohwow #didyouknow #jeans #history #todayilearned"
+  "caption": "It was never a coin pocket 👖🕰️ #ohwow #didyouknow #jeans #history #todayilearned",
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.15,
+    "lines": {
+      "hook": "That tiny pocket on your jeans? It was never meant for coins.",
+      "beats": [
+        "Levi Strauss and Jacob Davis patented riveted work pants back in eighteen seventy-three.",
+        "Back then, workers didn't wear wristwatches. They carried pocket watches.",
+        "So that little pocket kept the watch safe while they worked."
+      ],
+      "reveal": "And Levi's still officially calls it the watch pocket! Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/jeans-watch-pocket/00-hook.mp3",
+        "seconds": 3.291
+      },
+      {
+        "src": "voiceover/jeans-watch-pocket/01-beat1.mp3",
+        "seconds": 4.807
+      },
+      {
+        "src": "voiceover/jeans-watch-pocket/02-beat2.mp3",
+        "seconds": 3.709
+      },
+      {
+        "src": "voiceover/jeans-watch-pocket/03-beat3.mp3",
+        "seconds": 2.638
+      },
+      {
+        "src": "voiceover/jeans-watch-pocket/04-reveal.mp3",
+        "seconds": 3.187
+      },
+      {
+        "src": "voiceover/jeans-watch-pocket/05-outro.mp3",
+        "seconds": 1.776
+      }
+    ]
+  }
 }

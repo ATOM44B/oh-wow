@@ -24,5 +24,45 @@
   "handle": "@ohwow",
   "source": "BIC; ISO 11540 pen cap safety standard",
   "sfx": true,
-  "caption": "That little hole in the pen cap is there for a reason 🖊️😮 #ohwow #didyouknow #safety #todayilearned"
+  "caption": "That little hole in the pen cap is there for a reason 🖊️😮 #ohwow #didyouknow #safety #todayilearned",
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.15,
+    "lines": {
+      "hook": "The tiny hole in your pen cap could actually save a life.",
+      "beats": [
+        "Lots of people chew on pen caps, and sometimes one gets swallowed by accident.",
+        "The hole lets air flow through if a cap gets stuck in someone's airway.",
+        "A safety standard, I S O eleven five forty, says caps must let air pass, or be too big to swallow."
+      ],
+      "reveal": "So it's not decoration. It's a breathing hole! Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/pen-cap-hole/00-hook.mp3",
+        "seconds": 2.769
+      },
+      {
+        "src": "voiceover/pen-cap-hole/01-beat1.mp3",
+        "seconds": 4.362
+      },
+      {
+        "src": "voiceover/pen-cap-hole/02-beat2.mp3",
+        "seconds": 3.396
+      },
+      {
+        "src": "voiceover/pen-cap-hole/03-beat3.mp3",
+        "seconds": 6.217
+      },
+      {
+        "src": "voiceover/pen-cap-hole/04-reveal.mp3",
+        "seconds": 2.638
+      },
+      {
+        "src": "voiceover/pen-cap-hole/05-outro.mp3",
+        "seconds": 1.776
+      }
+    ]
+  }
 }

@@ -24,5 +24,45 @@
   "handle": "@ohwow",
   "source": "Food chemistry: onion lachrymatory factor",
   "sfx": true,
-  "caption": "Why onions make you cry, and how to stop it 🧅😭 #ohwow #didyouknow #kitchenhacks #science"
+  "caption": "Why onions make you cry, and how to stop it 🧅😭 #ohwow #didyouknow #kitchenhacks #science",
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.15,
+    "lines": {
+      "hook": "Ever wondered why onions make you cry? They're actually fighting back!",
+      "beats": [
+        "When you cut an onion, you break its cells and mix an enzyme with sulfur compounds.",
+        "They react and release an irritating gas that drifts up to your eyes.",
+        "Your eyes make tears to wash it away."
+      ],
+      "reveal": "Here's the trick. Chill the onion first. Cold slows the reaction, so fewer tears! Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/onion-tears/00-hook.mp3",
+        "seconds": 3.448
+      },
+      {
+        "src": "voiceover/onion-tears/01-beat1.mp3",
+        "seconds": 4.258
+      },
+      {
+        "src": "voiceover/onion-tears/02-beat2.mp3",
+        "seconds": 3.474
+      },
+      {
+        "src": "voiceover/onion-tears/03-beat3.mp3",
+        "seconds": 1.776
+      },
+      {
+        "src": "voiceover/onion-tears/04-reveal.mp3",
+        "seconds": 5.068
+      },
+      {
+        "src": "voiceover/onion-tears/05-outro.mp3",
+        "seconds": 1.776
+      }
+    ]
+  }
 }

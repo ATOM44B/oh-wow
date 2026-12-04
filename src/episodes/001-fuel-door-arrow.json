@@ -24,5 +24,45 @@
   "handle": "@ohwow",
   "source": "Standard dashboard design on most modern cars",
   "sfx": true,
-  "caption": "The tiny arrow on your fuel gauge tells you which side to pull up to 🤯⛽ #ohwow #didyouknow #cartips #lifehacks #todayilearned"
+  "caption": "The tiny arrow on your fuel gauge tells you which side to pull up to 🤯⛽ #ohwow #didyouknow #cartips #lifehacks #todayilearned",
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.15,
+    "lines": {
+      "hook": "Did you know your car's fuel gauge has a secret arrow?",
+      "beats": [
+        "Look right next to the little fuel pump icon on your gauge.",
+        "See that tiny triangle? It points either left or right.",
+        "That's the side your fuel door is on!"
+      ],
+      "reveal": "So no more guessing at the gas station, even in a rental car. Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/fuel-door-arrow/00-hook.mp3",
+        "seconds": 2.56
+      },
+      {
+        "src": "voiceover/fuel-door-arrow/01-beat1.mp3",
+        "seconds": 3.03
+      },
+      {
+        "src": "voiceover/fuel-door-arrow/02-beat2.mp3",
+        "seconds": 2.769
+      },
+      {
+        "src": "voiceover/fuel-door-arrow/03-beat3.mp3",
+        "seconds": 1.724
+      },
+      {
+        "src": "voiceover/fuel-door-arrow/04-reveal.mp3",
+        "seconds": 4.127
+      },
+      {
+        "src": "voiceover/fuel-door-arrow/05-outro.mp3",
+        "seconds": 1.776
+      }
+    ]
+  }
 }

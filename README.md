@@ -109,7 +109,10 @@ Add a `narration` block to the episode. The spoken lines can be chattier than th
 - The default voice blends a warm male voice (`am_michael`) with an upbeat one (`am_puck`).
   Try others with `npm run voice -- <id> --voice am_fenrir` (also `am_adam`, `am_onyx`, `bm_george`, …).
 - Write numbers as words ("nineteen fifty-eight") so they're read naturally.
-- Kokoro has no Thai voice. For Thai, record your own voice and set `"voiceover": "voiceover/my-file.mp3"`.
+- Kokoro has no Thai voice. For Thai (or to use your own voice in any language), record one short file per scene
+  and put them in `public/voiceover/<id>/raw/` named `00-hook`, `01-beat1`, `02-beat2`, …, then the reveal and outro
+  (any audio format: `.m4a` from a phone works). Then run `npm run voice -- <id> --import`.
+  Silence at the start and end is trimmed and the loudness is evened out automatically.
 - The first run downloads the model (~350 MB) into `.tts/`. That folder isn't committed.
 
 ## Render in the cloud (no computer needed)

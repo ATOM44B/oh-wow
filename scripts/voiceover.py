@@ -82,10 +82,9 @@ def main():
     ap.add_argument("id")
     ap.add_argument("--voice")
     ap.add_argument("--speed", type=float)
+    ap.add_argument("--import", dest="imported", action="store_true",
+                    help="Use your own recordings from public/voiceover/<id>/raw/ instead of AI voice")
     args = ap.parse_args()
-
-    from kokoro_onnx import Kokoro
-    import soundfile as sf
 
     path = find_episode(args.id)
     ep = json.load(open(path, encoding="utf-8"))
@@ -104,16 +103,40 @@ def main():
     script += [(f"beat{i + 1}", t) for i, t in enumerate(lines["beats"])]
     script += [("reveal", lines["reveal"]), ("outro", lines.get("outro") or outro_default)]
 
-    if ep.get("language") == "th":
-        print("Note: Kokoro has no Thai voice. Record Thai narration yourself and use the \"voiceover\" field.")
-        sys.exit(1)
+    out_dir = os.path.join(ROOT, "public", "voiceover", ep["id"])
+    os.makedirs(out_dir, exist_ok=True)
+
+    if args.imported or ep.get("language") == "th":
+        # Your own recordings: raw/00-hook.m4a, raw/01-beat1.m4a … one file per scene.
+        raw_dir = os.path.join(out_dir, "raw")
+        clips = []
+        for i, (name, text) in enumerate(script):
+            found = sorted(glob.glob(os.path.join(raw_dir, f"{i:02d}-*")))
+            if not found:
+                sys.exit(f"Missing recording for scene {i:02d} ({name}): put it in {os.path.relpath(raw_dir, ROOT)}/{i:02d}-{name}.m4a\nLine: {text}")
+            rel = f"voiceover/{ep['id']}/{i:02d}-{name}.mp3"
+            dest = os.path.join(ROOT, "public", rel)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", found[0], "-af",
+                            "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                            "silenceremove=start_periods=1:start_threshold=-45dB,areverse," + FILTER,
+                            "-ar", "44100", "-ac", "2", "-b:a", "192k", dest], check=True)
+            secs = duration(dest)
+            clips.append({"src": rel, "seconds": secs})
+            print(f"  {name:8s} {secs:5.2f}s  {os.path.basename(found[0])}")
+        nar["voice"], nar["clips"] = "recorded", clips
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(ep, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        print(f"\n✅ Recordings imported. Total voice: {sum(c['seconds'] for c in clips):.1f}s")
+        return
+
+    from kokoro_onnx import Kokoro
+    import soundfile as sf
 
     model, voices = ensure_model()
     kokoro = Kokoro(model, voices)
     voice = resolve_voice(kokoro, voice_spec)
 
-    out_dir = os.path.join(ROOT, "public", "voiceover", ep["id"])
-    os.makedirs(out_dir, exist_ok=True)
     clips = []
     for i, (name, text) in enumerate(script):
         samples, sr = kokoro.create(text, voice=voice, speed=speed, lang="en-us")
