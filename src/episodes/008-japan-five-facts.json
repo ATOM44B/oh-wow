@@ -1,0 +1,86 @@
+{
+  "id": "japan-five-facts",
+  "number": 8,
+  "language": "en",
+  "theme": "brand",
+  "kicker": "Japan edition",
+  "hook": "5 facts about Japan that sound *totally fake*",
+  "emoji": "🇯🇵",
+  "beats": [
+    {
+      "text": "A 2023 recount found *14,125 islands*, double the old number.",
+      "emoji": "🏝️"
+    },
+    {
+      "text": "A train left *20 seconds early*, and the company said sorry.",
+      "emoji": "🚆"
+    },
+    {
+      "text": "There are nearly *2 million* drink vending machines.",
+      "emoji": "🥤"
+    },
+    {
+      "text": "Kongo Gumi, founded in *578 AD*, still builds temples.",
+      "emoji": "🏯"
+    },
+    {
+      "text": "In 2025, people in Tokyo handed in a record *¥4.5 billion* in lost cash.",
+      "emoji": "💴"
+    }
+  ],
+  "reveal": "Which fact surprised *you* most? Tell us in the comments!",
+  "handle": "@ohwow",
+  "source": "Geospatial Information Authority of Japan; Tsukuba Express; Inryo Soken; Tokyo Metropolitan Police",
+  "sfx": true,
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Five facts about Japan that sound fake, but they're all true!",
+      "beats": [
+        "Number one. A 2023 recount found fourteen thousand, one hundred twenty-five islands. Double the old count!",
+        "Number two. A Tokyo train left twenty seconds early, and the company officially apologized.",
+        "Number three. Japan has almost two million drink vending machines.",
+        "Number four. Kongo Gumi, a temple builder founded in the year five seventy-eight, still builds temples today.",
+        "And number five. In 2025, Tokyo residents handed in a record four point five billion yen in lost cash!"
+      ],
+      "reveal": "Oh wow! Which one surprised you the most? Tell us in the comments!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/japan-five-facts/00-hook.mp3",
+        "seconds": 3.109
+      },
+      {
+        "src": "voiceover/japan-five-facts/01-beat1.mp3",
+        "seconds": 6.949
+      },
+      {
+        "src": "voiceover/japan-five-facts/02-beat2.mp3",
+        "seconds": 5.042
+      },
+      {
+        "src": "voiceover/japan-five-facts/03-beat3.mp3",
+        "seconds": 3.318
+      },
+      {
+        "src": "voiceover/japan-five-facts/04-beat4.mp3",
+        "seconds": 6.113
+      },
+      {
+        "src": "voiceover/japan-five-facts/05-beat5.mp3",
+        "seconds": 7.497
+      },
+      {
+        "src": "voiceover/japan-five-facts/06-reveal.mp3",
+        "seconds": 3.213
+      },
+      {
+        "src": "voiceover/japan-five-facts/07-outro.mp3",
+        "seconds": 1.75
+      }
+    ]
+  },
+  "caption": "5 facts about Japan that sound fake but are 100% true 🇯🇵🤯 #ohwow #japan #didyouknow #japantravel #todayilearned"
+}
