@@ -74,7 +74,7 @@ Then edit the new file in `src/episodes/`:
 
 - Wrap words in `*asterisks*` to highlight them.
 - Video length adjusts to the amount of text. Override a beat with `"seconds": 4`.
-- Themes: `sunset`, `ocean`, `lime`, `grape`, `candy`. Or set `"accent": "#00FFAA"`.
+- Themes: `brand` (the official black, white and orange look, and the default), plus `sunset`, `ocean`, `lime`, `grape`, `candy`. Or set `"accent": "#00FFAA"`.
 - Use `":brick:"` as the emoji for a drawn toy-brick icon.
 - Optional fields: `music` (a file in `public/`, e.g. `"music/track.mp3"`), `musicVolume`,
   `voiceover` (e.g. `"voiceover/001.mp3"`), `sfx` (built-in pop/whoosh/ding, on by default), `handle`, `cta`.

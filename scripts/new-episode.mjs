@@ -21,13 +21,12 @@ if (existing.some((f) => f.endsWith(`-${id}.json`)) || existsSync(file)) {
   process.exit(1);
 }
 
-const themes = ["sunset", "ocean", "lime", "grape", "candy"];
 const th = lang === "th";
 const episode = {
   id,
   number,
   language: th ? "th" : "en",
-  theme: themes[number % themes.length],
+  theme: "brand",
   kicker: th ? "รู้หรือไม่?" : "Did you know?",
   hook: th ? "ประโยคเปิดที่ทำให้*หยุดเลื่อน*" : "A scroll-stopping hook with a *highlight*",
   emoji: "🤯",

@@ -40,7 +40,7 @@ export const episodeSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/, "Use lowercase letters, numbers and dashes"),
   number: z.number().int().min(1),
   language: z.enum(["en", "th"]).default("en"),
-  theme: z.enum(THEME_NAMES).default("sunset"),
+  theme: z.enum(THEME_NAMES).default("brand"),
   /** Optional custom accent color, overrides the theme accent. */
   accent: zColor().optional(),
   /** Small label above the hook, e.g. "Did you know?" */

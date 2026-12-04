@@ -32,7 +32,7 @@ from the text, so you never set frames by hand.
 - Highlights must not be longer than about 3 words, and no single word over ~14 characters
   (long words overflow the card).
 - Use plain everyday language that a 12-year-old understands.
-- `theme`: one of `sunset`, `ocean`, `lime`, `grape`, `candy`. Rotate so neighbouring episodes differ.
+- `theme`: use `brand` (black, white and orange, the page's official look). The colourful themes (`sunset`, `ocean`, `lime`, `grape`, `candy`) are only for special series.
 - `number`: next free number. `id`: lowercase-dashes, matching the filename `NNN-id.json`.
 
 ### Thai episodes

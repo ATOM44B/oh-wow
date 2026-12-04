@@ -1,4 +1,4 @@
-export const THEME_NAMES = ["sunset", "ocean", "lime", "grape", "candy"] as const;
+export const THEME_NAMES = ["brand", "sunset", "ocean", "lime", "grape", "candy"] as const;
 export type ThemeName = (typeof THEME_NAMES)[number];
 
 export type Theme = {
@@ -16,6 +16,15 @@ export type Theme = {
 };
 
 export const THEMES: Record<ThemeName, Theme> = {
+  // Official Oh Wow! look: black, white and Wow Orange (see the brand guide).
+  brand: {
+    bg: ["#0B0B0C", "#141416"],
+    blobs: ["#1A1A1C", "#26262A", "#1F1F22"],
+    accent: "#FF6B00",
+    onAccent: "#0B0B0C",
+    card: "rgba(255,255,255,0.97)",
+    text: "#0B0B0C",
+  },
   sunset: {
     bg: ["#FF5E3A", "#FF2A68"],
     blobs: ["#FFD23F", "#FF8C42", "#B620E0"],
