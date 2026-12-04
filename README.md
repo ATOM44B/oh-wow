@@ -130,6 +130,7 @@ Download the MP4s and covers from the finished run's **Artifacts**. You can do t
 | 4 | `onion-tears` | Why onions make you cry, and how to cry less |
 | 5 | `fuel-door-arrow-th` | Thai version of #1 |
 | 6 | `lego-six-bricks` | Six LEGO bricks combine 915,103,765 ways (with narration) |
+| 7 | `buffett-secret` | About 99% of Warren Buffett's fortune came after age 50 (with narration) |
 
 ## Project layout
 
