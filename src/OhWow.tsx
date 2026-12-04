@@ -22,7 +22,7 @@ export const OhWow: React.FC<Episode> = (ep) => {
         <Sequence key={i} from={seg.from} durationInFrames={seg.duration} premountFor={fps}>
           {seg.kind === "hook" && <HookScene ep={ep} theme={theme} />}
           {seg.kind === "beat" && (
-            <BeatScene beat={ep.beats[seg.index!]} index={seg.index!} total={ep.beats.length} theme={theme} />
+            <BeatScene beat={ep.beats[seg.index!]} index={seg.index!} total={ep.beats.length + (ep.revealIsFact ? 1 : 0)} theme={theme} />
           )}
           {seg.kind === "reveal" && <RevealScene ep={ep} theme={theme} />}
           {seg.kind === "outro" && <OutroScene ep={ep} theme={theme} />}

@@ -75,6 +75,7 @@ Then edit the new file in `src/episodes/`:
 - Wrap words in `*asterisks*` to highlight them.
 - Video length adjusts to the amount of text. Override a beat with `"seconds": 4`.
 - Themes: `brand` (the official black, white and orange look, and the default), plus `sunset`, `ocean`, `lime`, `grape`, `candy`. Or set `"accent": "#00FFAA"`.
+- `"revealIsFact": true` counts the reveal as the last numbered fact ("5 / 5").
 - Use `":brick:"` as the emoji for a drawn toy-brick icon.
 - Optional fields: `music` (a file in `public/`, e.g. `"music/track.mp3"`), `musicVolume`,
   `voiceover` (e.g. `"voiceover/001.mp3"`), `sfx` (built-in pop/whoosh/ding, on by default), `handle`, `cta`.
@@ -131,6 +132,8 @@ Download the MP4s and covers from the finished run's **Artifacts**. You can do t
 | 5 | `fuel-door-arrow-th` | Thai version of #1 |
 | 6 | `lego-six-bricks` | Six LEGO bricks combine 915,103,765 ways (with narration) |
 | 7 | `buffett-secret` | About 99% of Warren Buffett's fortune came after age 50 (with narration) |
+| 8 | `japan-five-facts` | 5 facts about Japan (brand theme, narrated) |
+| 9 | `bmw-five-facts` | 5 BMW facts, ending with the logo myth (brand theme, narrated) |
 
 ## Project layout
 

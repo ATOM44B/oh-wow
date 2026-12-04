@@ -52,6 +52,8 @@ export const episodeSchema = z.object({
   beats: z.array(beatSchema).min(1).max(6),
   /** The payoff line shown under the big "OH WOW!" stamp. */
   reveal: z.string().min(1),
+  /** Count the reveal as the last numbered fact (e.g. "5 / 5" in a "5 facts" video). */
+  revealIsFact: z.boolean().default(false),
   /** Outro call to action. */
   cta: z.string().optional(),
   handle: z.string().default("@ohwow"),

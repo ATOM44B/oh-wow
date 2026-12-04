@@ -188,6 +188,11 @@ export const RevealScene: React.FC<{ ep: Episode; theme: Theme }> = ({ ep, theme
   <AbsoluteFill>
     <Rays color="white" />
     <Shell>
+      {ep.revealIsFact ? (
+        <Pill bg={theme.accent} color={theme.onAccent} size={44}>
+          {ep.beats.length + 1} / {ep.beats.length + 1}
+        </Pill>
+      ) : null}
       <Stamp theme={theme} />
       <Card theme={theme} delay={10}>
         <KineticText text={ep.reveal} theme={theme} fontSize={68} color={theme.text} delay={14} stagger={2} countUp />

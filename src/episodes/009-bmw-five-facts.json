@@ -1,0 +1,78 @@
+{
+  "id": "bmw-five-facts",
+  "number": 9,
+  "language": "en",
+  "theme": "brand",
+  "kicker": "Car facts",
+  "hook": "5 BMW facts most drivers *never knew*",
+  "emoji": "🚘",
+  "beats": [
+    {
+      "text": "BMW started out making *aircraft engines* in 1916.",
+      "emoji": "✈️"
+    },
+    {
+      "text": "BMW stands for *Bayerische Motoren Werke*: Bavarian Motor Works.",
+      "emoji": "🇩🇪"
+    },
+    {
+      "text": "Its Munich HQ is shaped like *four engine cylinders*.",
+      "emoji": "🏢"
+    },
+    {
+      "text": "The BMW Group also owns *MINI* and *Rolls-Royce*.",
+      "emoji": "👑"
+    }
+  ],
+  "reveal": "The logo is *not a propeller*. It's Bavaria's blue and white!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "BMW Group history and press archives",
+  "sfx": true,
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Five BMW facts that most drivers never knew!",
+      "beats": [
+        "Number one. BMW started in 1916 making aircraft engines. Cars only came in 1929!",
+        "Number two. BMW stands for Bye-er-ish-uh Moh-tor-en Vair-kuh. In English: Bavarian Motor Works.",
+        "Number three. BMW's Munich headquarters is nicknamed the Four-Cylinder. Its towers hang from the top instead of standing on the ground!",
+        "Number four. The BMW Group also owns MINI and Rolls-Royce."
+      ],
+      "reveal": "And number five. The BMW logo is not a propeller! The blue and white come from Bavaria. That myth started with a 1929 ad. Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/bmw-five-facts/00-hook.mp3",
+        "seconds": 2.769
+      },
+      {
+        "src": "voiceover/bmw-five-facts/01-beat1.mp3",
+        "seconds": 7.602
+      },
+      {
+        "src": "voiceover/bmw-five-facts/02-beat2.mp3",
+        "seconds": 6.06
+      },
+      {
+        "src": "voiceover/bmw-five-facts/03-beat3.mp3",
+        "seconds": 7.68
+      },
+      {
+        "src": "voiceover/bmw-five-facts/04-beat4.mp3",
+        "seconds": 3.788
+      },
+      {
+        "src": "voiceover/bmw-five-facts/05-reveal.mp3",
+        "seconds": 8.986
+      },
+      {
+        "src": "voiceover/bmw-five-facts/06-outro.mp3",
+        "seconds": 1.75
+      }
+    ]
+  },
+  "caption": "5 BMW facts most drivers never knew 🚘🤯 Number 5 surprises everyone. #ohwow #bmw #carfacts #didyouknow #todayilearned"
+}
