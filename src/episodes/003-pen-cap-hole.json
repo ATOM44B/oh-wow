@@ -2,14 +2,23 @@
   "id": "pen-cap-hole",
   "number": 3,
   "language": "en",
-  "theme": "lime",
+  "theme": "brand",
   "kicker": "Did you know?",
   "hook": "The hole in your pen cap can *save a life*",
   "emoji": "🖊️",
   "beats": [
-    { "text": "Lots of people *chew pen caps*, and some get swallowed by accident.", "emoji": "😬" },
-    { "text": "The hole lets *air flow through* if a cap gets stuck in the airway.", "emoji": "🌬️" },
-    { "text": "Safety standard *ISO 11540* says caps must let air pass, or be too big to swallow.", "emoji": "📏" }
+    {
+      "text": "Lots of people *chew pen caps*, and some get swallowed by accident.",
+      "emoji": "😬"
+    },
+    {
+      "text": "The hole lets *air flow through* if a cap gets stuck in the airway.",
+      "emoji": "🌬️"
+    },
+    {
+      "text": "Safety standard *ISO 11540* says caps must let air pass, or be too big to swallow.",
+      "emoji": "📏"
+    }
   ],
   "reveal": "It's not decoration. It's a *breathing hole*.",
   "handle": "@ohwow",

@@ -2,14 +2,23 @@
   "id": "fuel-door-arrow",
   "number": 1,
   "language": "en",
-  "theme": "ocean",
+  "theme": "brand",
   "kicker": "Did you know?",
   "hook": "Your fuel gauge has a *secret arrow*",
   "emoji": "⛽",
   "beats": [
-    { "text": "Look next to the little *pump icon* on your fuel gauge.", "emoji": "🔍" },
-    { "text": "See a tiny *triangle*? It points left or right.", "emoji": "◀️" },
-    { "text": "That's the side your *fuel door* is on.", "emoji": "🚗" }
+    {
+      "text": "Look next to the little *pump icon* on your fuel gauge.",
+      "emoji": "🔍"
+    },
+    {
+      "text": "See a tiny *triangle*? It points left or right.",
+      "emoji": "◀️"
+    },
+    {
+      "text": "That's the side your *fuel door* is on.",
+      "emoji": "🚗"
+    }
   ],
   "reveal": "No more guessing at the gas station — even in a *rental car*!",
   "handle": "@ohwow",

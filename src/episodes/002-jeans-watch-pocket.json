@@ -2,14 +2,23 @@
   "id": "jeans-watch-pocket",
   "number": 2,
   "language": "en",
-  "theme": "sunset",
+  "theme": "brand",
   "kicker": "Did you know?",
   "hook": "That tiny jeans pocket was *never for coins*",
   "emoji": "👖",
   "beats": [
-    { "text": "Levi Strauss and Jacob Davis patented riveted work pants in *1873*.", "emoji": "📜" },
-    { "text": "Workers back then didn't wear wristwatches. They carried *pocket watches*.", "emoji": "🕰️" },
-    { "text": "The tiny pocket kept that watch *safe from damage* during hard work.", "emoji": "🛡️" }
+    {
+      "text": "Levi Strauss and Jacob Davis patented riveted work pants in *1873*.",
+      "emoji": "📜"
+    },
+    {
+      "text": "Workers back then didn't wear wristwatches. They carried *pocket watches*.",
+      "emoji": "🕰️"
+    },
+    {
+      "text": "The tiny pocket kept that watch *safe from damage* during hard work.",
+      "emoji": "🛡️"
+    }
   ],
   "reveal": "Levi's still officially calls it the *watch pocket*.",
   "handle": "@ohwow",
