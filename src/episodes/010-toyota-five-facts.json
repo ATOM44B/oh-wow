@@ -1,0 +1,89 @@
+{
+  "id": "toyota-five-facts",
+  "number": 10,
+  "language": "en",
+  "theme": "brand",
+  "style": "doodle",
+  "kicker": "Car facts",
+  "hook": "5 Toyota facts that sound *made up*",
+  "emoji": "🚗",
+  "beats": [
+    {
+      "text": "Toyota started out making *weaving looms*, not cars.",
+      "emoji": "🧵"
+    },
+    {
+      "text": "In Toyota factories, *any worker* can pull a cord to stop the line.",
+      "emoji": "🛑"
+    },
+    {
+      "text": "The Corolla is the *best-selling car ever*: over 50 million sold.",
+      "emoji": "🚙"
+    },
+    {
+      "text": "Toyota was the world's *#1 carmaker* six years in a row.",
+      "emoji": "🏆"
+    }
+  ],
+  "reveal": "Why Toyota, not Toyoda? In Japanese it takes *8 strokes*, a lucky number!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "Toyota Global & Toyota UK Magazine; Toyota pressroom; Reuters, Bloomberg (2025 sales)",
+  "sfx": true,
+  "doodles": {
+    "hook": "car",
+    "beats": [
+      "loom",
+      "andon",
+      "corolla",
+      "trophy"
+    ],
+    "reveal": "katakana"
+  },
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Five Toyota facts that sound made up, but they're all true!",
+      "beats": [
+        "Number one. Toyota began as a company making weaving looms. Its car division only started in 1933.",
+        "Number two. In Toyota factories, any worker can pull a cord to call for help, and the line stops if the problem can't be fixed in time.",
+        "Number three. The Corolla is the best-selling car in history, with more than fifty million sold.",
+        "Number four. Toyota has been the world's number one carmaker, six years in a row!"
+      ],
+      "reveal": "And number five. The family name is Toyoda, with a D. But Toyota takes eight strokes to write in Japanese, and eight is a lucky number! Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/toyota-five-facts/00-hook.mp3",
+        "seconds": 2.978
+      },
+      {
+        "src": "voiceover/toyota-five-facts/01-beat1.mp3",
+        "seconds": 7.001
+      },
+      {
+        "src": "voiceover/toyota-five-facts/02-beat2.mp3",
+        "seconds": 7.471
+      },
+      {
+        "src": "voiceover/toyota-five-facts/03-beat3.mp3",
+        "seconds": 5.042
+      },
+      {
+        "src": "voiceover/toyota-five-facts/04-beat4.mp3",
+        "seconds": 4.362
+      },
+      {
+        "src": "voiceover/toyota-five-facts/05-reveal.mp3",
+        "seconds": 8.568
+      },
+      {
+        "src": "voiceover/toyota-five-facts/06-outro.mp3",
+        "seconds": 1.75
+      }
+    ]
+  },
+  "caption": "5 Toyota facts that sound made up, but they're true 🚗🤯 #ohwow #toyota #carfacts #didyouknow #todayilearned"
+}

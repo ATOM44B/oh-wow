@@ -404,6 +404,75 @@ const propellerNo: React.FC<P> = ({ at }) => (
   </>
 );
 
+
+// ---- Episode 10: Toyota ----
+const loom: React.FC<P> = ({ at }) => {
+  const threads = Array.from({ length: 9 }).map((_, i) => `M${150 + i * 28} 150 L${150 + i * 28} 400`).join(" ");
+  return (
+    <>
+      <Stroke d="M110 120 L110 470 M410 120 L410 470 M90 120 L430 120 M90 470 L430 470" at={at} dur={16} width={9} />
+      <Stroke d={threads} at={at + 12} dur={12} width={4} />
+      <Stroke d="M130 250 L390 250 M130 290 L390 290" at={at + 20} dur={8} width={6} color={MARKER} />
+      <Stroke d="M300 330 L380 320 L400 340 L320 350 Z" at={at + 26} dur={8} width={6} fill={MARKER} />
+      <Label x={260} y={90} at={at + 30} size={44}>weaving loom</Label>
+    </>
+  );
+};
+
+const andon: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M40 120 L480 120" at={at} dur={10} width={6} />
+    <Stroke d="M330 120 L330 300" at={at + 8} dur={8} width={5} color={MARKER} />
+    <Stroke d="M318 300 L342 300 L342 330 L318 330 Z" at={at + 14} dur={5} width={6} fill={MARKER} />
+    <Stroke d="M40 450 L480 450 M40 480 L480 480" at={at + 16} dur={10} width={7} />
+    <Stroke d="M90 450 L90 400 Q96 380 130 376 L160 350 L240 350 L270 376 Q300 382 300 410 L300 450" at={at + 22} dur={12} width={7} fill={GREY} />
+    <Stroke d={`${circ(140, 442, 20)} ${circ(252, 442, 20)}`} at={at + 30} dur={6} width={6} fill="#FFFFFF" />
+    <Stroke d="M60 160 L130 160 L130 230 L60 230 Z" at={at + 30} dur={8} width={6} fill={MARKER} />
+    <Label x={95} y={272} at={at + 34} size={38}>STOP</Label>
+  </>
+);
+
+const corolla: React.FC<P> = ({ at }) => (
+  <>
+    <g transform="translate(60 150) scale(0.75)">
+      <Car at={at} />
+    </g>
+    <Label x={260} y={120} at={at + 26} size={64} color={MARKER}>50,000,000+</Label>
+    <Label x={260} y={500} at={at + 32} size={44}>best-seller ever</Label>
+  </>
+);
+
+const trophy: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M170 120 L350 120 L340 250 Q330 320 260 330 Q190 320 180 250 Z" at={at} dur={16} width={8} fill={MARKER} />
+    <Stroke d="M175 150 Q110 150 120 210 Q130 250 182 255 M345 150 Q410 150 400 210 Q390 250 338 255" at={at + 12} dur={10} width={7} />
+    <Stroke d="M260 330 L260 400 M200 400 L320 400 L330 450 L190 450 Z" at={at + 18} dur={10} width={8} fill={GREY} />
+    <Label x={260} y={250} at={at + 24} size={70}>#1</Label>
+    <Label x={260} y={510} at={at + 30} size={44}>6 years in a row</Label>
+  </>
+);
+
+/** トヨタ written stroke by stroke, with stroke numbers 1–8. */
+const katakana: React.FC<P> = ({ at }) => {
+  const strokes = [
+    "M100 150 L100 340", "M106 225 L160 260",
+    "M200 165 L310 165 L310 330", "M215 248 L310 248", "M200 330 L310 330",
+    "M405 150 Q392 200 350 235", "M398 175 L485 175 Q472 270 378 340", "M408 240 L458 276",
+  ];
+  const nums: [number, number][] = [[78, 160], [168, 248], [190, 150], [212, 240], [190, 360], [372, 160], [492, 168], [462, 300]];
+  return (
+    <>
+      {strokes.map((d, i) => (
+        <Stroke key={i} d={d} at={at + i * 6} dur={7} width={14} />
+      ))}
+      {nums.map(([x, y], i) => (
+        <Label key={i} x={x} y={y} at={at + i * 6 + 4} size={38} color={MARKER}>{String(i + 1)}</Label>
+      ))}
+      <Label x={260} y={440} at={at + 52} size={56} color={MARKER}>8 strokes = lucky!</Label>
+    </>
+  );
+};
+
 export const PROPS2: Record<string, React.FC<P>> = {
   jeans: ({ at }) => (
     <>
@@ -459,4 +528,9 @@ export const PROPS2: Record<string, React.FC<P>> = {
   "four-cylinders": fourCylinders,
   "brand-family": brandFamily,
   "propeller-no": propellerNo,
+  loom,
+  andon,
+  corolla,
+  trophy,
+  katakana,
 };

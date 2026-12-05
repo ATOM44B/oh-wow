@@ -150,6 +150,7 @@ Download the MP4s and covers from the finished run's **Artifacts**. You can do t
 | 7 | `buffett-secret` | About 99% of Warren Buffett's fortune came after age 50 (with narration) |
 | 8 | `japan-five-facts` | 5 facts about Japan (brand theme, narrated) |
 | 9 | `bmw-five-facts` | 5 BMW facts, ending with the logo myth (brand theme, narrated) |
+| 10 | `toyota-five-facts` | 5 Toyota facts, ending with the lucky 8 strokes (doodle, narrated) |
 
 ## Project layout
 

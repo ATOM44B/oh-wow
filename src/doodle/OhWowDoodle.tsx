@@ -186,7 +186,7 @@ export const OhWowDoodle: React.FC<Episode> = (ep) => {
                 <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
                   <BoilFilter id="boil-burst" />
                   <g filter="url(#boil-burst)">
-                    <Burst at={2} cx={790} cy={STAGE_TOP + 100} r={130} />
+                    <Burst at={2} cx={790} cy={STAGE_TOP + 215} r={120} />
                   </g>
                 </svg>
               </>
