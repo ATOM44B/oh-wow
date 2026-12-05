@@ -1,0 +1,89 @@
+{
+  "id": "walkman-five-facts",
+  "number": 11,
+  "language": "en",
+  "theme": "brand",
+  "style": "doodle",
+  "kicker": "Retro tech",
+  "hook": "5 Walkman facts you *never knew*",
+  "emoji": "📼",
+  "beats": [
+    {
+      "text": "It was made so Sony's co-founder could enjoy *opera on planes*.",
+      "emoji": "✈️"
+    },
+    {
+      "text": "The first Walkman had *two headphone jacks* for sharing.",
+      "emoji": "🎧"
+    },
+    {
+      "text": "An orange *hotline button* let you talk over the music.",
+      "emoji": "🟠"
+    },
+    {
+      "text": "In the US, it was first sold as the *Soundabout*.",
+      "emoji": "🏷️"
+    }
+  ],
+  "reveal": "Sony built over *200 million* cassette Walkmans before stopping in 2010!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "IEEE Spectrum; TIME; V&A Museum; MoMA; What Hi-Fi; Sony figures via Fox News",
+  "sfx": true,
+  "doodles": {
+    "hook": "walkman",
+    "beats": [
+      "opera-plane",
+      "two-jacks",
+      "hotline",
+      "name-tags"
+    ],
+    "reveal": "tape-stack"
+  },
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Five Walkman facts that sound made up, but they're all true!",
+      "beats": [
+        "Number one. The Walkman was born because Sony's co-founder wanted to listen to opera on long flights.",
+        "Number two. The very first Walkman had two headphone jacks, so two people could listen together.",
+        "Number three. It had an orange hotline button. Press it, and a tiny microphone let you talk over the music!",
+        "Number four. It wasn't called Walkman everywhere at first. It was the Soundabout in America, and the Stowaway in Britain."
+      ],
+      "reveal": "And number five. Sony built over two hundred million cassette Walkmans, before it finally stopped making them in twenty ten! Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/walkman-five-facts/00-hook.mp3",
+        "seconds": 3.056
+      },
+      {
+        "src": "voiceover/walkman-five-facts/01-beat1.mp3",
+        "seconds": 5.433
+      },
+      {
+        "src": "voiceover/walkman-five-facts/02-beat2.mp3",
+        "seconds": 5.042
+      },
+      {
+        "src": "voiceover/walkman-five-facts/03-beat3.mp3",
+        "seconds": 5.695
+      },
+      {
+        "src": "voiceover/walkman-five-facts/04-beat4.mp3",
+        "seconds": 6.661
+      },
+      {
+        "src": "voiceover/walkman-five-facts/05-reveal.mp3",
+        "seconds": 7.445
+      },
+      {
+        "src": "voiceover/walkman-five-facts/06-outro.mp3",
+        "seconds": 1.75
+      }
+    ]
+  },
+  "caption": "5 Walkman facts you never knew 📼🎧 #ohwow #walkman #retrotech #didyouknow #todayilearned"
+}

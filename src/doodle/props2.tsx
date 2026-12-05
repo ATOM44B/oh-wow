@@ -473,6 +473,97 @@ const katakana: React.FC<P> = ({ at }) => {
   );
 };
 
+
+// ---- Episode 11: Walkman ----
+/** A generic portable cassette player, front view. Body spans x 150–390, y 170–490. */
+const Player: React.FC<P & { buttons?: boolean; hotline?: boolean }> = ({ at, buttons = true, hotline }) => (
+  <>
+    <Stroke d={rrect(150, 170, 240, 320, 22)} at={at} dur={18} width={8} fill={GREY} />
+    <Stroke d={rrect(175, 200, 190, 120, 10)} at={at + 12} dur={8} width={6} fill="#FFFFFF" />
+    <Stroke d={`${circ(225, 258, 26)} ${circ(315, 258, 26)}`} at={at + 18} dur={8} width={6} />
+    <Stroke d={`${circ(225, 258, 7)} ${circ(315, 258, 7)} M225 284 L315 284`} at={at + 24} dur={6} width={5} />
+    <Stroke d="M180 360 L360 360 M180 395 L300 395" at={at + 26} dur={6} width={5} />
+    {buttons ? (
+      <Stroke d={`${rect(172, 140, 40, 30)} ${rect(222, 140, 40, 30)} ${rect(272, 140, 40, 30)}`} at={at + 14} dur={8} width={6} fill="#FFFFFF" />
+    ) : null}
+    {buttons ? <Stroke d={rect(322, 140, 40, 30)} at={at + 20} dur={4} width={6} fill={MARKER} /> : null}
+    {hotline ? <Stroke d={circ(330, 440, 26)} at={at + 30} dur={8} width={7} fill={MARKER} /> : null}
+  </>
+);
+
+const note = (x: number, y: number) => `${circ(x, y, 15)} M${x + 15} ${y} L${x + 15} ${y - 68} Q${x + 40} ${y - 58} ${x + 44} ${y - 36}`;
+
+const headphones = (x: number, y: number) =>
+  `M${x - 46} ${y + 20} Q${x - 46} ${y - 52} ${x} ${y - 52} Q${x + 46} ${y - 52} ${x + 46} ${y + 20} ${rrect(x - 60, y + 4, 26, 44, 10)} ${rrect(x + 34, y + 4, 26, 44, 10)}`;
+
+const walkman: React.FC<P> = ({ at }) => (
+  <>
+    <Player at={at} />
+    <Stroke d={`M362 140 Q380 70 440 90 ${headphones(450, 150)}`} at={at + 28} dur={14} width={6} />
+    <Question at={at + 34} x={30} y={40} size={0.8} />
+  </>
+);
+
+const operaPlane: React.FC<P> = ({ at }) => (
+  <>
+    <g transform="translate(70 140) scale(0.75)">
+      <Stroke d="M90 280 Q120 240 200 240 L420 250 Q470 255 470 280 Q470 305 420 310 L200 320 Q120 320 90 280 Z" at={at} dur={18} width={8} fill={GREY} />
+      <Stroke d="M220 250 L160 110 L260 110 L300 250 M220 320 L160 450 L260 450 L300 315" at={at + 12} dur={14} width={7} />
+      <Stroke d="M330 265 L345 265 M365 265 L380 265 M400 265 L415 265" at={at + 20} dur={6} width={7} />
+    </g>
+    <Stroke d={`${note(110, 150)} ${note(250, 105)} ${note(400, 140)}`} at={at + 24} dur={14} width={6} color={MARKER} />
+    <Stroke d={`${circ(110, 150, 15)} ${circ(250, 105, 15)} ${circ(400, 140, 15)}`} at={at + 30} dur={4} width={6} color={MARKER} fill={MARKER} />
+    <Label x={260} y={520} at={at + 36} size={46}>opera on flights</Label>
+  </>
+);
+
+const twoJacks: React.FC<P> = ({ at }) => (
+  <>
+    <Player at={at} buttons={false} />
+    <Stroke d={`${circ(205, 152, 14)} ${circ(335, 152, 14)}`} at={at + 18} dur={6} width={7} fill={MARKER} />
+    <Stroke d={`M205 138 Q180 40 110 110 ${headphones(90, 150)}`} at={at + 24} dur={14} width={6} />
+    <Stroke d={`M335 138 Q360 40 430 110 ${headphones(450, 150)}`} at={at + 28} dur={14} width={6} />
+  </>
+);
+
+const hotline: React.FC<P> = ({ at }) => (
+  <>
+    <Player at={at} hotline />
+    <Stroke d={arrow(80, 330, 296, 432)} at={at + 36} dur={10} width={7} color={MARKER} />
+    <Label x={68} y={290} at={at + 40} size={40} color={MARKER}>hotline</Label>
+    <Stroke d={`${rrect(330, 30, 170, 90, 30)} M370 120 L360 150 L400 120`} at={at + 44} dur={10} width={6} fill="#FFFFFF" />
+    <Label x={415} y={90} at={at + 50} size={46}>Hey!</Label>
+  </>
+);
+
+const nameTags: React.FC<P> = ({ at }) => {
+  const tags: [string, string, number][] = [["USA", "Soundabout", 70], ["UK", "Stowaway", 210], ["Sweden", "Freestyle", 350]];
+  return (
+    <>
+      {tags.map(([country, name, y], i) => (
+        <React.Fragment key={name}>
+          <Stroke d={rrect(60, y, 400, 115, 22)} at={at + i * 10} dur={12} width={7} fill={i === 0 ? MARKER : GREY} />
+          <Label x={84} y={y + 34} at={at + i * 10 + 8} size={26} anchor="start">{country}</Label>
+          <Label x={260} y={y + 92} at={at + i * 10 + 10} size={50}>{name}</Label>
+        </React.Fragment>
+      ))}
+    </>
+  );
+};
+
+const tapeStack: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={rrect(150, 150, 300, 190, 16)} at={at} dur={10} width={6} fill="#FFFFFF" />
+    <Stroke d={rrect(130, 175, 300, 190, 16)} at={at + 6} dur={10} width={6} fill="#FFFFFF" />
+    <Stroke d={rrect(110, 200, 300, 190, 16)} at={at + 12} dur={14} width={8} fill={GREY} />
+    <Stroke d={rect(135, 220, 250, 40)} at={at + 22} dur={6} width={5} fill={MARKER} />
+    <Stroke d={`${rrect(175, 280, 170, 60, 10)} ${circ(215, 310, 18)} ${circ(305, 310, 18)}`} at={at + 26} dur={10} width={5} fill="#FFFFFF" />
+    <Stroke d="M170 390 L190 355 L330 355 L350 390" at={at + 32} dur={6} width={6} />
+    <Label x={260} y={110} at={at + 36} size={64} color={MARKER}>200,000,000+</Label>
+    <Label x={260} y={460} at={at + 42} size={44}>cassette players</Label>
+  </>
+);
+
 export const PROPS2: Record<string, React.FC<P>> = {
   jeans: ({ at }) => (
     <>
@@ -533,4 +624,10 @@ export const PROPS2: Record<string, React.FC<P>> = {
   corolla,
   trophy,
   katakana,
+  walkman,
+  "opera-plane": operaPlane,
+  "two-jacks": twoJacks,
+  hotline,
+  "name-tags": nameTags,
+  "tape-stack": tapeStack,
 };
