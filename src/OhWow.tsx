@@ -6,9 +6,15 @@ import type { Episode } from "./schema";
 import { BeatScene, HookScene, OutroScene, RevealScene } from "./scenes/Scenes";
 import { getTheme } from "./theme";
 import { buildTimeline, VO_DELAY } from "./timing";
+import { OhWowDoodle } from "./doodle/OhWowDoodle";
 
 /** One Oh Wow! episode: hook → beats → OH WOW! reveal → outro. */
 export const OhWow: React.FC<Episode> = (ep) => {
+  if (ep.style === "doodle") return <OhWowDoodle {...ep} />;
+  return <OhWowClassic {...ep} />;
+};
+
+const OhWowClassic: React.FC<Episode> = (ep) => {
   const { durationInFrames, fps } = useVideoConfig();
   const theme = getTheme(ep.theme, ep.accent);
   const { segments } = buildTimeline(ep);

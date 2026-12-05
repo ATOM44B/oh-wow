@@ -35,12 +35,24 @@ export const narrationSchema = z.object({
   clips: z.array(clipSchema).optional(),
 });
 
+export const doodleSchema = z.object({
+  /** Prop drawn during the hook (see src/doodle/props.tsx). */
+  hook: z.string().optional(),
+  /** One prop per beat, in order. */
+  beats: z.array(z.string()).optional(),
+  reveal: z.string().optional(),
+});
+
 export const episodeSchema = z.object({
   /** URL-safe id, also the composition id and output filename. */
   id: z.string().regex(/^[a-z0-9-]+$/, "Use lowercase letters, numbers and dashes"),
   number: z.number().int().min(1),
   language: z.enum(["en", "th"]).default("en"),
   theme: z.enum(THEME_NAMES).default("brand"),
+  /** "classic": bold cards and kinetic text. "doodle": hand-drawn stick-figure explainer on white. */
+  style: z.enum(["classic", "doodle"]).default("classic"),
+  /** Which doodle props to draw in each scene (doodle style only). */
+  doodles: doodleSchema.optional(),
   /** Optional custom accent color, overrides the theme accent. */
   accent: zColor().optional(),
   /** Small label above the hook, e.g. "Did you know?" */

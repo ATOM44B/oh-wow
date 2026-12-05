@@ -80,6 +80,19 @@ Then edit the new file in `src/episodes/`:
 - Optional fields: `music` (a file in `public/`, e.g. `"music/track.mp3"`), `musicVolume`,
   `voiceover` (e.g. `"voiceover/001.mp3"`), `sfx` (built-in pop/whoosh/ding, on by default), `handle`, `cta`.
 
+## Doodle style (stick-figure explainer)
+
+Set `"style": "doodle"` on an episode for a hand-drawn look: black ink on white paper, orange marker highlights,
+lines that draw themselves and wobble like real pen strokes, and a stick-figure presenter who thinks, points,
+gets shocked and waves. Pick a drawing for each scene from `src/doodle/props.tsx`:
+
+```json
+"style": "doodle",
+"doodles": { "hook": "car", "beats": ["gauge-pump", "gauge-arrow", "car-door"], "reveal": "pump" }
+```
+
+New drawings are added to `src/doodle/props.tsx` (SVG paths in a 520 × 520 box).
+
 ## Narration (AI voiceover)
 
 Episodes can have a spoken voiceover made with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx),

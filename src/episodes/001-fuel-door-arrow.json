@@ -64,5 +64,15 @@
         "seconds": 1.776
       }
     ]
+  },
+  "style": "doodle",
+  "doodles": {
+    "hook": "car",
+    "beats": [
+      "gauge-pump",
+      "gauge-arrow",
+      "car-door"
+    ],
+    "reveal": "pump"
   }
 }

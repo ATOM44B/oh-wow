@@ -3,7 +3,7 @@ import { FONT_FAMILY } from "../fonts";
 import type { Theme } from "../theme";
 
 /** The "Oh Wow!" wordmark. `size` is the font size in px. */
-export const Logo: React.FC<{ theme: Theme; size: number }> = ({ theme, size }) => (
+export const Logo: React.FC<{ theme: Theme; size: number; ohColor?: string }> = ({ theme, size, ohColor = "white" }) => (
   <div
     style={{
       fontFamily: FONT_FAMILY,
@@ -18,7 +18,7 @@ export const Logo: React.FC<{ theme: Theme; size: number }> = ({ theme, size }) 
       whiteSpace: "nowrap",
     }}
   >
-    <span style={{ color: "white" }}>Oh</span>
+    <span style={{ color: ohColor }}>Oh</span>
     <span
       style={{
         color: theme.onAccent,

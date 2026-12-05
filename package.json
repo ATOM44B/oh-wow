@@ -2,7 +2,7 @@
   "name": "oh-wow",
   "version": "1.0.0",
   "private": true,
-  "description": "Oh Wow! \u2014 daily-life facts you never knew, as 9:16 shorts for TikTok, Reels and YouTube Shorts. Built with Remotion.",
+  "description": "Oh Wow! — daily-life facts you never knew, as 9:16 shorts for TikTok, Reels and YouTube Shorts. Built with Remotion.",
   "scripts": {
     "dev": "remotion studio",
     "render": "node scripts/render.mjs",
@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@fontsource/kanit": "5.3.0",
+    "@fontsource/mali": "5.3.0",
     "@remotion/cli": "4.0.548",
     "@remotion/fonts": "4.0.548",
     "@remotion/zod-types": "4.0.548",
