@@ -82,5 +82,17 @@
       }
     ]
   },
-  "caption": "5 facts about Japan that sound fake but are 100% true 🇯🇵🤯 #ohwow #japan #didyouknow #japantravel #todayilearned"
+  "caption": "5 facts about Japan that sound fake but are 100% true 🇯🇵🤯 #ohwow #japan #didyouknow #japantravel #todayilearned",
+  "style": "doodle",
+  "doodles": {
+    "hook": "japan-flag",
+    "beats": [
+      "islands",
+      "train-clock",
+      "vending",
+      "temple",
+      "wallet"
+    ],
+    "reveal": "comments"
+  }
 }

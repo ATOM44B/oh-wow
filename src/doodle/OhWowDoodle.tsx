@@ -18,6 +18,9 @@ import { buildTimeline, VO_DELAY, type Segment } from "../timing";
 import { DoodleText } from "./DoodleText";
 import { BoilFilter, HAND_FONT, INK, MARKER, PAPER } from "./ink";
 import { Burst, PROPS } from "./props";
+import { PROPS2 } from "./props2";
+
+export const ALL_PROPS = { ...PROPS, ...PROPS2 };
 import { StickFigure, type Pose } from "./StickFigure";
 
 const STAGE_TOP = 790;
@@ -46,7 +49,7 @@ const Caption: React.FC<{ children: React.ReactNode }> = ({ children }) => (
       flexDirection: "column",
       justifyContent: "center",
       alignItems: "center",
-      gap: 18,
+      gap: 30,
     }}
   >
     {children}
@@ -77,7 +80,7 @@ const Kicker: React.FC<{ text: string }> = ({ text }) => {
 
 /** The prop drawing on the left of the stage. */
 const Stage: React.FC<{ prop?: string; children?: React.ReactNode }> = ({ prop, children }) => {
-  const Prop = prop ? PROPS[prop] : undefined;
+  const Prop = prop ? ALL_PROPS[prop as keyof typeof ALL_PROPS] : undefined;
   return (
     <svg
       width={620}
@@ -117,6 +120,12 @@ const NumberBadge: React.FC<{ n: number; total: number }> = ({ n, total }) => {
   );
 };
 
+/** Shrink long captions so they always fit the caption area. */
+const fit = (text: string, size: number, chars: number) => {
+  const n = [...text.replace(/\*/g, "")].length;
+  return n <= chars ? size : Math.max(Math.round(size * 0.8), Math.round(size * Math.sqrt(chars / n)));
+};
+
 const posesFor = (segments: Segment[]): [number, Pose][] =>
   segments.flatMap((s): [number, Pose][] => {
     if (s.kind === "hook") return [[s.from, "think"]];
@@ -152,7 +161,7 @@ export const OhWowDoodle: React.FC<Episode> = (ep) => {
               <>
                 <Caption>
                   <Kicker text={ep.kicker ?? (th ? "รู้หรือไม่?" : "Did you know?")} />
-                  <DoodleText text={ep.hook} size={94} at={6} />
+                  <DoodleText text={ep.hook} size={fit(ep.hook, 94, 40)} at={6} />
                 </Caption>
                 <Stage prop={ep.doodles?.hook} />
               </>
@@ -161,7 +170,7 @@ export const OhWowDoodle: React.FC<Episode> = (ep) => {
               <>
                 <Caption>
                   <NumberBadge n={seg.index! + 1} total={total} />
-                  <DoodleText text={ep.beats[seg.index!].text} size={78} at={6} />
+                  <DoodleText text={ep.beats[seg.index!].text} size={fit(ep.beats[seg.index!].text, 78, 56)} at={6} />
                 </Caption>
                 <Stage prop={ep.doodles?.beats?.[seg.index!]} />
               </>
@@ -171,7 +180,7 @@ export const OhWowDoodle: React.FC<Episode> = (ep) => {
                 <Caption>
                   {ep.revealIsFact ? <NumberBadge n={total} total={total} /> : null}
                   <RevealStamp />
-                  <DoodleText text={ep.reveal} size={70} at={14} />
+                  <DoodleText text={ep.reveal} size={fit(ep.reveal, 70, 50)} at={14} />
                 </Caption>
                 <Stage prop={ep.doodles?.reveal} />
                 <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
@@ -197,12 +206,11 @@ export const OhWowDoodle: React.FC<Episode> = (ep) => {
             )}
           </SceneFade>
 
-          {ep.sfx && (
-            <Html5Audio
-              src={staticFile(seg.kind === "reveal" ? "sfx/ding.wav" : "sfx/scribble.wav")}
-              volume={(seg.kind === "reveal" ? 0.6 : 0.35) * (seg.clip ? 0.7 : 1)}
-            />
+          {/* Pencil scratch only when the video opens and on the follow-us ending; a soft ding on the reveal. */}
+          {ep.sfx && (seg.kind === "hook" || seg.kind === "outro") && (
+            <Html5Audio src={staticFile("sfx/scribble.wav")} volume={0.35} />
           )}
+          {ep.sfx && seg.kind === "reveal" && <Html5Audio src={staticFile("sfx/ding.wav")} volume={0.45} />}
           {seg.clip && (
             <Sequence from={VO_DELAY} layout="none">
               <Html5Audio src={staticFile(seg.clip.src)} />

@@ -5,6 +5,8 @@ import { episodes } from "./episodes";
 import { OhWow } from "./OhWow";
 import { episodeSchema, type Episode } from "./schema";
 import { Thumbnail } from "./Thumbnail";
+import { PropSheet } from "./doodle/PropSheet";
+import { ALL_PROPS } from "./doodle/OhWowDoodle";
 import { FPS, HEIGHT, WIDTH, buildTimeline } from "./timing";
 
 // Video length is computed from the episode's text, so edits in the Studio
@@ -31,6 +33,14 @@ export const RemotionRoot: React.FC = () => (
         />
       ))}
     </Folder>
+    <Composition
+      id="doodle-props"
+      component={PropSheet}
+      durationInFrames={120}
+      fps={FPS}
+      width={1080}
+      height={Math.ceil(Object.keys(ALL_PROPS).length / 4) * 300}
+    />
     <Folder name="Thumbnails">
       {episodes.map((ep) => (
         <Still

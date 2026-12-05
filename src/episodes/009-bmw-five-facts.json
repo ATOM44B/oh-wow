@@ -74,5 +74,16 @@
       }
     ]
   },
-  "caption": "5 BMW facts most drivers never knew 🚘🤯 Number 5 surprises everyone. #ohwow #bmw #carfacts #didyouknow #todayilearned"
+  "caption": "5 BMW facts most drivers never knew 🚘🤯 Number 5 surprises everyone. #ohwow #bmw #carfacts #didyouknow #todayilearned",
+  "style": "doodle",
+  "doodles": {
+    "hook": "fast-car",
+    "beats": [
+      "plane",
+      "bavaria-flag",
+      "four-cylinders",
+      "brand-family"
+    ],
+    "reveal": "propeller-no"
+  }
 }

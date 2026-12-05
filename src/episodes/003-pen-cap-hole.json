@@ -64,5 +64,15 @@
         "seconds": 1.776
       }
     ]
+  },
+  "style": "doodle",
+  "doodles": {
+    "hook": "pen-cap",
+    "beats": [
+      "cap-chewed",
+      "cap-air",
+      "iso-doc"
+    ],
+    "reveal": "cap-zoom"
   }
 }

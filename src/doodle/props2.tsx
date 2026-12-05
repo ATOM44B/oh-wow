@@ -1,0 +1,462 @@
+// Doodle props for episodes 2–9. Same rules as props.tsx: a 520 × 520 box, `at` = start frame.
+import React from "react";
+import { INK, MARKER, Scribble, Stroke } from "./ink";
+import { Car, Label, Question } from "./props";
+
+type P = { at: number };
+const GREY = "#F4F4F5";
+
+// ---- path helpers ----
+const circ = (cx: number, cy: number, r: number) => `M${cx} ${cy - r} A${r} ${r} 0 1 1 ${cx - 0.1} ${cy - r} Z`;
+const rect = (x: number, y: number, w: number, h: number) => `M${x} ${y} L${x + w} ${y} L${x + w} ${y + h} L${x} ${y + h} Z`;
+const rrect = (x: number, y: number, w: number, h: number, r: number) =>
+  `M${x + r} ${y} L${x + w - r} ${y} Q${x + w} ${y} ${x + w} ${y + r} L${x + w} ${y + h - r} Q${x + w} ${y + h} ${x + w - r} ${y + h} L${x + r} ${y + h} Q${x} ${y + h} ${x} ${y + h - r} L${x} ${y + r} Q${x} ${y} ${x + r} ${y} Z`;
+const arrow = (x1: number, y1: number, x2: number, y2: number) => {
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  const h = 22;
+  return `M${x1} ${y1} L${x2} ${y2} M${x2} ${y2} L${x2 - h * Math.cos(a - 0.5)} ${y2 - h * Math.sin(a - 0.5)} M${x2} ${y2} L${x2 - h * Math.cos(a + 0.5)} ${y2 - h * Math.sin(a + 0.5)}`;
+};
+
+/** A 2×4 toy brick seen from the side, studs on top. */
+const brick = (x: number, y: number, w = 140, h = 56) => {
+  const stud = w / 4;
+  let d = rect(x, y, w, h);
+  for (let i = 0; i < 4; i++) d += " " + rect(x + i * stud + stud * 0.2, y - 14, stud * 0.6, 14);
+  return d;
+};
+
+// ---- Episode 2: jeans watch pocket ----
+const Jeans: React.FC<P & { mark?: boolean }> = ({ at, mark }) => (
+  <>
+    <Stroke d={`${rect(120, 110, 280, 44)} M120 154 L100 500 L235 500 L260 270 L285 500 L420 500 L400 154`} at={at} dur={22} width={8} fill={GREY} />
+    <Stroke d="M140 154 Q150 225 215 228 M380 154 Q370 225 305 228 M260 154 L260 270" at={at + 18} dur={10} width={6} />
+    <Stroke d={rect(316, 168, 48, 40)} at={at + 26} dur={6} width={6} fill={mark ? MARKER : undefined} />
+    <Stroke d="M160 110 L160 154 M260 110 L260 154 M360 110 L360 154" at={at + 30} dur={6} width={5} />
+    {mark ? (
+      <>
+        <Stroke d={arrow(470, 90, 372, 180)} at={at + 36} dur={10} width={7} color={MARKER} />
+        <Label x={440} y={70} at={at + 38} color={MARKER}>watch pocket</Label>
+      </>
+    ) : null}
+  </>
+);
+
+const Patent: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${rect(130, 100, 260, 360)} M130 100 Q105 100 105 125 Q105 150 130 150 M390 460 Q415 460 415 435 Q415 410 390 410`} at={at} dur={20} width={8} fill={GREY} />
+    <Stroke d="M170 170 L350 170 M170 210 L350 210 M170 250 L320 250 M170 290 L340 290" at={at + 16} dur={12} width={5} />
+    <Label x={260} y={370} at={at + 24} size={64}>1873</Label>
+    <Stroke d={circ(340, 410, 32)} at={at + 30} dur={8} width={6} fill={MARKER} />
+  </>
+);
+
+const Watch: React.FC<P & { cx?: number; cy?: number; r?: number }> = ({ at, cx = 260, cy = 300, r = 120 }) => (
+  <>
+    <Stroke d={rect(cx - 16, cy - r - 34, 32, 28)} at={at} dur={6} width={7} />
+    <Stroke d={circ(cx, cy, r)} at={at + 4} dur={16} width={9} fill="#FFFFFF" />
+    <Stroke d={`M${cx} ${cy - r + 16} L${cx} ${cy - r + 34} M${cx + r - 16} ${cy} L${cx + r - 34} ${cy} M${cx} ${cy + r - 16} L${cx} ${cy + r - 34} M${cx - r + 16} ${cy} L${cx - r + 34} ${cy}`} at={at + 16} dur={8} width={6} />
+    <Stroke d={`M${cx} ${cy} L${cx} ${cy - r * 0.55} M${cx} ${cy} L${cx + r * 0.42} ${cy + r * 0.2}`} at={at + 22} dur={6} width={8} color={MARKER} />
+    <Stroke d={`M${cx + 16} ${cy - r - 20} Q${cx + 160} ${cy - r - 60} ${cx + 170} ${cy + 40}`} at={at + 26} dur={10} width={5} />
+  </>
+);
+
+const WatchInPocket: React.FC<P> = ({ at }) => (
+  <>
+    <Watch at={at} cy={230} r={95} />
+    <Stroke d="M100 260 L100 470 Q260 520 420 470 L420 260 Z" at={at + 30} dur={14} width={9} fill={GREY} />
+    <Stroke d="M120 285 L400 285" at={at + 40} dur={8} width={4} color={MARKER} />
+    <Label x={260} y={420} at={at + 42} size={44}>safe!</Label>
+  </>
+);
+
+// ---- Episode 3: pen cap ----
+const Cap: React.FC<P & { x?: number; y?: number; s?: number; hole?: boolean }> = ({ at, x = 210, y = 110, s = 1, hole = true }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <Stroke d={`${rrect(0, 0, 100, 300, 40)}`} at={at} dur={14} width={8} fill={GREY} />
+    <Stroke d="M100 40 L140 50 L140 200 L112 210" at={at + 10} dur={8} width={7} />
+    {hole ? <Stroke d={circ(50, 34, 14)} at={at + 16} dur={6} width={6} fill={MARKER} /> : null}
+  </g>
+);
+
+const capChewed: React.FC<P> = ({ at }) => (
+  <>
+    <Cap at={at} hole={false} />
+    <Stroke d="M210 380 L230 400 L250 380 L270 400 L290 380 L310 400" at={at + 18} dur={8} width={7} color={MARKER} />
+    <Label x={420} y={160} at={at + 24} size={50} color={MARKER}>chomp!</Label>
+    <Label x={420} y={220} at={at + 30} size={50} color={MARKER}>gulp!</Label>
+  </>
+);
+
+const capAir: React.FC<P> = ({ at }) => (
+  <>
+    <Cap at={at} />
+    <Stroke d="M120 30 Q200 70 240 130 Q260 160 300 140 Q360 110 420 40" at={at + 22} dur={14} width={7} color={MARKER} />
+    <Stroke d={arrow(380, 70, 430, 30)} at={at + 34} dur={6} width={7} color={MARKER} />
+    <Label x={430} y={120} at={at + 36} color={MARKER} size={48}>air</Label>
+  </>
+);
+
+const isoDoc: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${rect(140, 90, 240, 330)} M330 90 L380 140 L330 140 Z`} at={at} dur={18} width={8} fill={GREY} />
+    <Label x={260} y={200} at={at + 14} size={48}>ISO</Label>
+    <Label x={260} y={260} at={at + 18} size={48}>11540</Label>
+    <Stroke d="M190 330 L240 380 L340 290" at={at + 24} dur={10} width={12} color={MARKER} />
+  </>
+);
+
+const capZoom: React.FC<P> = ({ at }) => (
+  <>
+    <Cap at={at} x={110} y={150} s={0.8} />
+    <Stroke d={`${circ(330, 200, 110)} M408 278 L480 360`} at={at + 18} dur={16} width={9} />
+    <Stroke d={circ(330, 200, 40)} at={at + 30} dur={8} width={8} fill={MARKER} />
+    <Label x={330} y={420} at={at + 36} size={44}>breathing hole</Label>
+  </>
+);
+
+// ---- Episode 4: onion ----
+const onionPath = "M260 140 Q390 230 365 380 Q340 470 260 470 Q180 470 155 380 Q130 230 260 140 Z";
+const Onion: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={onionPath} at={at} dur={18} width={8} fill={GREY} />
+    <Stroke d="M260 150 Q210 300 230 465 M260 150 Q310 300 290 465" at={at + 14} dur={10} width={5} />
+    <Stroke d="M250 140 Q240 100 220 80 M262 138 L268 70 M272 142 Q290 100 312 86" at={at + 20} dur={8} width={6} />
+    <Stroke d="M235 472 L225 500 M260 472 L260 504 M285 472 L295 500" at={at + 24} dur={6} width={5} />
+  </>
+);
+
+const onionKnife: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M80 420 A130 130 0 0 1 340 420 Z" at={at} dur={16} width={8} fill={GREY} />
+    <Stroke d="M120 420 A90 90 0 0 1 300 420 M160 420 A50 50 0 0 1 260 420" at={at + 12} dur={10} width={5} />
+    <Stroke d="M300 220 L470 120 L490 150 L330 260 Z" at={at + 18} dur={10} width={7} fill="#FFFFFF" />
+    <Stroke d="M330 260 L290 290 L270 270 L300 220" at={at + 26} dur={6} width={7} fill={INK} />
+  </>
+);
+
+const onionGas: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M80 470 A130 130 0 0 1 340 470 Z" at={at} dur={14} width={8} fill={GREY} />
+    <Stroke d="M150 330 Q130 290 160 260 Q190 230 170 190 M220 320 Q200 270 230 230 Q260 190 240 140 M290 330 Q270 280 300 250 Q330 220 310 180" at={at + 12} dur={18} width={7} color={MARKER} />
+    <Stroke d="M330 110 Q390 70 450 110 Q390 150 330 110 Z" at={at + 28} dur={10} width={7} />
+    <Stroke d={circ(390, 110, 14)} at={at + 34} dur={5} width={6} fill={INK} />
+  </>
+);
+
+const eyeTears: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M90 220 Q260 90 430 220 Q260 350 90 220 Z" at={at} dur={16} width={9} fill="#FFFFFF" />
+    <Stroke d={circ(260, 220, 50)} at={at + 12} dur={8} width={8} fill={INK} />
+    <Stroke d="M180 330 Q160 380 180 400 Q200 380 180 330 Z M260 350 Q240 410 260 430 Q280 410 260 350 Z M340 330 Q320 380 340 400 Q360 380 340 330 Z" at={at + 22} dur={14} width={6} fill={MARKER} />
+  </>
+);
+
+const fridge: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${rrect(150, 80, 220, 420, 20)} M150 230 L370 230`} at={at} dur={18} width={8} fill={GREY} />
+    <Stroke d="M340 120 L340 190 M340 270 L340 360" at={at + 14} dur={6} width={8} />
+    <Stroke d="M260 290 L260 450 M190 370 L330 370 M210 320 L310 420 M310 320 L210 420" at={at + 20} dur={12} width={8} color={MARKER} />
+    <Label x={430} y={150} at={at + 30} size={44}>chill!</Label>
+  </>
+);
+
+// ---- Episode 6: LEGO-style bricks (generic, no brand marks) ----
+const sixBricks: React.FC<P> = ({ at }) => (
+  <>
+    {[[60, 400], [210, 400], [360, 400], [135, 330], [285, 330], [210, 260]].map(([x, y], i) => (
+      <Stroke key={i} d={brick(x, y, 120, 54)} at={at + i * 5} dur={10} width={6} fill={i % 2 ? MARKER : GREY} />
+    ))}
+    <Question at={at + 34} x={380} y={100} size={0.8} />
+  </>
+);
+
+const playWell: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M90 120 L430 120 Q450 120 450 140 L450 300 Q450 320 430 320 L220 320 L150 390 L170 320 L110 320 Q90 320 90 300 Z" at={at} dur={18} width={8} fill="#FFFFFF" />
+    <Label x={270} y={210} at={at + 14} size={58}>"play</Label>
+    <Label x={270} y={280} at={at + 18} size={58} color={MARKER}>well!"</Label>
+    <Stroke d="M330 440 Q330 400 370 400 Q400 400 400 430 Q400 400 430 400 Q470 400 470 440 Q470 480 400 520 Q330 480 330 440 Z" at={at + 24} dur={12} width={6} fill={MARKER} />
+  </>
+);
+
+const brickClick: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={brick(160, 140, 200, 70)} at={at} dur={12} width={7} fill={GREY} />
+    <Label x={420} y={190} at={at + 10} size={42}>1958</Label>
+    <Stroke d={arrow(260, 240, 260, 320)} at={at + 14} dur={8} width={7} color={MARKER} />
+    <Stroke d={brick(160, 370, 200, 70)} at={at + 18} dur={12} width={7} fill={MARKER} />
+    <Label x={420} y={420} at={at + 26} size={42}>today</Label>
+    <Label x={110} y={330} at={at + 30} size={46} color={MARKER}>click!</Label>
+  </>
+);
+
+const hairRuler: React.FC<P> = ({ at }) => {
+  const ticks = Array.from({ length: 11 }).map((_, i) => `M${80 + i * 36} 300 L${80 + i * 36} ${i % 5 ? 330 : 350}`).join(" ");
+  return (
+    <>
+      <Stroke d={rect(70, 300, 380, 90)} at={at} dur={14} width={8} fill={GREY} />
+      <Stroke d={ticks} at={at + 10} dur={10} width={5} />
+      <Stroke d="M60 200 Q160 150 260 210 Q360 270 470 190" at={at + 20} dur={12} width={4} />
+      <Label x={260} y={140} at={at + 28} size={56} color={MARKER}>0.01 mm</Label>
+      <Label x={360} y={260} at={at + 30} size={34}>hair</Label>
+    </>
+  );
+};
+
+const brickStack: React.FC<P> = ({ at }) => (
+  <>
+    {[0, 1, 2, 3, 4].map((i) => (
+      <Stroke key={i} d={brick(170, 440 - i * 70, 180, 56)} at={at + i * 5} dur={9} width={6} fill={i % 2 ? GREY : "#FFFFFF"} />
+    ))}
+    <Label x={260} y={110} at={at + 30} size={54}>103 million?</Label>
+  </>
+);
+
+const laptop: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${rrect(100, 120, 320, 220, 14)} M60 380 L460 380 L420 340 L100 340 Z`} at={at} dur={18} width={8} fill={GREY} />
+    <Stroke d={rect(124, 144, 272, 172)} at={at + 12} dur={8} width={5} fill="#FFFFFF" />
+    <Label x={260} y={250} at={at + 18} size={44} color={MARKER}>915,103,765</Label>
+    <Label x={260} y={460} at={at + 24} size={40}>ways!</Label>
+  </>
+);
+
+// ---- Episode 7: Buffett ----
+const moneyBag: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M210 150 L310 150 L290 190 Q420 260 400 400 Q380 480 260 480 Q140 480 120 400 Q100 260 230 190 Z" at={at} dur={20} width={8} fill={GREY} />
+    <Stroke d="M220 150 Q260 110 300 150" at={at + 14} dur={6} width={7} />
+    <Label x={260} y={400} at={at + 20} size={130} color={MARKER}>$</Label>
+  </>
+);
+
+const stockChart: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${rect(90, 110, 340, 300)}`} at={at} dur={14} width={8} fill="#FFFFFF" />
+    <Stroke d="M120 370 L190 320 L240 340 L310 240 L360 260 L410 150" at={at + 12} dur={14} width={8} color={MARKER} />
+    <Stroke d={arrow(380, 180, 412, 146)} at={at + 24} dur={4} width={8} color={MARKER} />
+    <Label x={260} y={470} at={at + 26} size={50}>age 11</Label>
+  </>
+);
+
+const house: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M110 260 L260 130 L410 260 M140 240 L140 460 L380 460 L380 240" at={at} dur={18} width={8} />
+    <Stroke d={rect(230, 360, 60, 100)} at={at + 14} dur={6} width={6} fill={MARKER} />
+    <Stroke d={`${rect(170, 290, 50, 46)} ${rect(300, 290, 50, 46)}`} at={at + 18} dur={8} width={6} />
+    <Label x={260} y={110} at={at + 24} size={48}>since 1958</Label>
+  </>
+);
+
+const hourglass: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M160 110 L360 110 M160 470 L360 470 M180 110 Q180 240 260 290 Q340 240 340 110 M180 470 Q180 340 260 290 Q340 340 340 470" at={at} dur={22} width={8} />
+    <Stroke d="M205 160 Q260 230 315 160 Z M200 460 Q260 380 320 460 Z" at={at + 18} dur={10} width={5} fill={MARKER} />
+    <Stroke d="M260 295 L260 400" at={at + 26} dur={8} width={4} color={MARKER} />
+  </>
+);
+
+const growthCurve: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M90 90 L90 450 L470 450" at={at} dur={12} width={8} />
+    <Stroke d="M90 440 Q300 440 360 380 Q420 310 450 100" at={at + 12} dur={16} width={9} color={MARKER} />
+    <Stroke d="M300 450 L300 120" at={at + 24} dur={8} width={5} />
+    <Label x={300} y={500} at={at + 28} size={40}>age 50</Label>
+    <Label x={420} y={480} at={at + 30} size={34}>99%</Label>
+    <Scribble x={310} y={330} w={130} h={100} at={at + 32} />
+  </>
+);
+
+// ---- Episode 8: Japan ----
+const japanFlag: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M120 80 L120 500" at={at} dur={8} width={9} />
+    <Stroke d={rect(120, 90, 300, 200)} at={at + 6} dur={14} width={8} fill="#FFFFFF" />
+    <Stroke d={circ(270, 190, 60)} at={at + 18} dur={10} width={6} fill={MARKER} />
+    <Question at={at + 30} x={360} y={300} size={0.8} />
+  </>
+);
+
+const islands: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M40 420 Q90 400 140 420 Q190 440 240 420 Q290 400 340 420 Q390 440 440 420 Q480 405 500 415" at={at} dur={14} width={6} />
+    {[[110, 330, 50], [250, 300, 70], [390, 340, 40], [180, 380, 26], [330, 390, 22], [450, 300, 22]].map(([x, y, r], i) => (
+      <Stroke key={i} d={`M${x - r} ${y + 20} Q${x} ${y - r} ${x + r} ${y + 20} Z`} at={at + 10 + i * 4} dur={8} width={6} fill={i === 1 ? MARKER : GREY} />
+    ))}
+    <Label x={260} y={180} at={at + 34} size={66} color={MARKER}>14,125</Label>
+  </>
+);
+
+const trainClock: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M40 380 L40 290 L330 290 Q470 290 490 380 Z" at={at} dur={18} width={8} fill={GREY} />
+    <Stroke d="M80 310 L300 310 L300 340 L80 340 Z M360 310 Q430 312 450 350 L360 350 Z" at={at + 12} dur={10} width={5} />
+    <Stroke d="M30 410 L500 410" at={at + 16} dur={6} width={6} />
+    <Stroke d={circ(390, 150, 80)} at={at + 20} dur={12} width={8} fill="#FFFFFF" />
+    <Stroke d="M390 150 L390 95 M390 150 L430 170" at={at + 30} dur={5} width={7} color={MARKER} />
+    <Label x={160} y={170} at={at + 32} size={48} color={MARKER}>-20 sec</Label>
+  </>
+);
+
+const vending: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={rrect(150, 80, 230, 420, 16)} at={at} dur={18} width={8} fill={GREY} />
+    <Stroke d={rect(175, 105, 180, 220)} at={at + 12} dur={8} width={6} fill="#FFFFFF" />
+    <Stroke d={[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => rrect(188 + c * 42, 120 + r * 70, 26, 52, 8)).join(" ")).join(" ")} at={at + 18} dur={14} width={4} />
+    <Stroke d={`${rect(180, 400, 120, 50)} ${rect(320, 350, 34, 50)}`} at={at + 28} dur={8} width={6} fill={MARKER} />
+  </>
+);
+
+const temple: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M90 220 Q260 150 430 220 L380 220 M140 220 L140 470 M380 220 L380 470" at={at} dur={16} width={8} />
+    <Stroke d="M120 140 Q260 80 400 140 L350 140 L170 140 Z" at={at + 10} dur={12} width={7} fill={MARKER} />
+    <Stroke d="M60 470 L460 470 M210 470 L210 330 L310 330 L310 470" at={at + 18} dur={12} width={7} />
+    <Label x={260} y={60} at={at + 28} size={52}>578 AD</Label>
+  </>
+);
+
+const wallet: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${rrect(100, 200, 320, 220, 24)} M100 270 L420 270`} at={at} dur={18} width={8} fill={GREY} />
+    <Stroke d={rrect(330, 290, 90, 60, 14)} at={at + 12} dur={6} width={6} fill="#FFFFFF" />
+    <Stroke d={`${circ(170, 140, 40)} ${circ(270, 120, 40)}`} at={at + 18} dur={12} width={6} fill={MARKER} />
+    <Label x={170} y={155} at={at + 26} size={42}>¥</Label>
+    <Label x={270} y={135} at={at + 26} size={42}>¥</Label>
+    <Label x={260} y={500} at={at + 30} size={44}>handed in!</Label>
+  </>
+);
+
+const comments: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${rrect(70, 120, 260, 130, 30)} M130 250 L110 300 L180 250`} at={at} dur={14} width={8} fill="#FFFFFF" />
+    <Stroke d={`${rrect(200, 300, 260, 130, 30)} M400 430 L420 480 L350 430`} at={at + 12} dur={14} width={8} fill={MARKER} />
+    <Label x={200} y={205} at={at + 18} size={48}>1? 2?</Label>
+    <Label x={330} y={385} at={at + 24} size={48}>5!!</Label>
+  </>
+);
+
+// ---- Episode 9: BMW facts (no logos) ----
+const fastCar: React.FC<P> = ({ at }) => (
+  <>
+    <Car at={at} />
+    <Stroke d="M10 210 L-60 210 M20 260 L-80 260 M10 310 L-50 310" at={at + 30} dur={8} width={7} color={MARKER} />
+    <Question at={at + 34} x={300} y={-10} size={0.9} />
+  </>
+);
+
+const plane: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M90 280 Q120 240 200 240 L420 250 Q470 255 470 280 Q470 305 420 310 L200 320 Q120 320 90 280 Z" at={at} dur={18} width={8} fill={GREY} />
+    <Stroke d="M220 250 L160 110 L260 110 L300 250 M220 320 L160 450 L260 450 L300 315" at={at + 12} dur={14} width={7} />
+    <Stroke d="M90 280 L60 280 M60 190 L60 370" at={at + 22} dur={8} width={9} color={MARKER} />
+    <Label x={300} y={80} at={at + 30} size={50}>1916</Label>
+  </>
+);
+
+const bavariaFlag: React.FC<P> = ({ at }) => {
+  let d = "";
+  for (let i = 0; i < 6; i++) d += ` M${120 + i * 50} 120 L${120 + i * 50 + 120} 360`;
+  for (let i = 0; i < 6; i++) d += ` M${120 + i * 50} 360 L${120 + i * 50 + 120} 120`;
+  return (
+    <>
+      <Stroke d="M100 80 L100 500" at={at} dur={8} width={9} />
+      <Stroke d={rect(100, 100, 340, 280)} at={at + 6} dur={14} width={8} fill="#FFFFFF" />
+      <g clipPath="url(#flagclip)">
+        <defs>
+          <clipPath id="flagclip">
+            <rect x={100} y={100} width={340} height={280} />
+          </clipPath>
+        </defs>
+        <Stroke d={d} at={at + 18} dur={14} width={5} color={MARKER} />
+      </g>
+      <Label x={270} y={450} at={at + 30} size={50}>Bavaria</Label>
+    </>
+  );
+};
+
+const fourCylinders: React.FC<P> = ({ at }) => (
+  <>
+    {[0, 1, 2, 3].map((i) => (
+      <Stroke key={i} d={rrect(110 + i * 80, 120 + (i % 2) * 20, 70, 340 - (i % 2) * 20, 35)} at={at + i * 5} dur={12} width={7} fill={i === 1 ? MARKER : GREY} />
+    ))}
+    <Stroke d="M80 470 L460 470" at={at + 24} dur={6} width={7} />
+    <Label x={270} y={90} at={at + 28} size={46}>Munich HQ</Label>
+  </>
+);
+
+const brandFamily: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M60 320 L60 270 Q70 230 120 225 L150 190 L220 190 L250 225 Q280 232 285 270 L285 320 Z" at={at} dur={16} width={7} fill={MARKER} />
+    <Stroke d={`${circ(110, 320, 24)} ${circ(235, 320, 24)}`} at={at + 12} dur={8} width={6} fill="#FFFFFF" />
+    <Stroke d="M300 340 L300 220 L340 220 L360 160 L470 160 L490 220 L500 220 L500 340 Z" at={at + 14} dur={16} width={7} fill={GREY} />
+    <Stroke d={`${circ(345, 340, 28)} ${circ(460, 340, 28)}`} at={at + 24} dur={8} width={6} fill="#FFFFFF" />
+    <Label x={170} y={430} at={at + 28} size={46}>MINI</Label>
+    <Label x={400} y={430} at={at + 30} size={40}>Rolls-Royce</Label>
+  </>
+);
+
+const propellerNo: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M260 280 Q240 160 260 90 Q290 160 260 280 Q380 300 450 280 Q380 250 260 280 Q280 400 260 470 Q230 400 260 280 Q140 260 70 280 Q140 310 260 280 Z" at={at} dur={22} width={7} fill={GREY} />
+    <Stroke d={circ(260, 280, 20)} at={at + 16} dur={5} width={7} fill={INK} />
+    <Stroke d="M90 110 L430 450 M430 110 L90 450" at={at + 24} dur={10} width={16} color={MARKER} />
+  </>
+);
+
+export const PROPS2: Record<string, React.FC<P>> = {
+  jeans: ({ at }) => (
+    <>
+      <Jeans at={at} />
+      <Question at={at + 32} x={360} y={-30} size={0.8} />
+    </>
+  ),
+  "jeans-pocket": ({ at }) => <Jeans at={at} mark />,
+  patent: ({ at }) => <Patent at={at} />,
+  "pocket-watch": ({ at }) => <Watch at={at} />,
+  "watch-in-pocket": ({ at }) => <WatchInPocket at={at} />,
+  "pen-cap": ({ at }) => (
+    <>
+      <Cap at={at} />
+      <Question at={at + 24} x={360} y={60} size={0.8} />
+    </>
+  ),
+  "cap-chewed": capChewed,
+  "cap-air": capAir,
+  "iso-doc": isoDoc,
+  "cap-zoom": capZoom,
+  onion: ({ at }) => (
+    <>
+      <Onion at={at} />
+      <Question at={at + 28} x={380} y={60} size={0.8} />
+    </>
+  ),
+  "onion-knife": onionKnife,
+  "onion-gas": onionGas,
+  "eye-tears": eyeTears,
+  fridge,
+  "six-bricks": sixBricks,
+  "play-well": playWell,
+  "brick-click": brickClick,
+  "hair-ruler": hairRuler,
+  "brick-stack": brickStack,
+  laptop,
+  "money-bag": moneyBag,
+  "stock-chart": stockChart,
+  house,
+  hourglass,
+  "growth-curve": growthCurve,
+  "japan-flag": japanFlag,
+  islands,
+  "train-clock": trainClock,
+  vending,
+  temple,
+  wallet,
+  comments,
+  "fast-car": fastCar,
+  plane,
+  "bavaria-flag": bavariaFlag,
+  "four-cylinders": fourCylinders,
+  "brand-family": brandFamily,
+  "propeller-no": propellerNo,
+};

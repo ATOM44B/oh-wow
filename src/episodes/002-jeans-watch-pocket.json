@@ -64,5 +64,15 @@
         "seconds": 1.776
       }
     ]
+  },
+  "style": "doodle",
+  "doodles": {
+    "hook": "jeans",
+    "beats": [
+      "patent",
+      "pocket-watch",
+      "watch-in-pocket"
+    ],
+    "reveal": "jeans-pocket"
   }
 }

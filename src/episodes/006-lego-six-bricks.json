@@ -73,5 +73,16 @@
       }
     ]
   },
-  "caption": "6 LEGO bricks. 915,103,765 ways to build. 🤯🧱 #ohwow #didyouknow #lego #math #todayilearned"
+  "caption": "6 LEGO bricks. 915,103,765 ways to build. 🤯🧱 #ohwow #didyouknow #lego #math #todayilearned",
+  "style": "doodle",
+  "doodles": {
+    "hook": "six-bricks",
+    "beats": [
+      "play-well",
+      "brick-click",
+      "hair-ruler",
+      "brick-stack"
+    ],
+    "reveal": "laptop"
+  }
 }

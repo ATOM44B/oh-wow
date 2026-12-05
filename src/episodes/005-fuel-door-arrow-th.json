@@ -38,5 +38,15 @@
       "reveal": "ไม่ต้องเดาอีกต่อไปเวลาเข้าปั๊ม แม้จะขับรถเช่าก็ตาม โอ้ว้าว!",
       "outro": "กดติดตาม Oh Wow ไว้ มีเรื่องใหม่ทุกวัน!"
     }
+  },
+  "style": "doodle",
+  "doodles": {
+    "hook": "car",
+    "beats": [
+      "gauge-pump",
+      "gauge-arrow-th",
+      "car-door-th"
+    ],
+    "reveal": "pump"
   }
 }

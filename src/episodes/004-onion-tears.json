@@ -64,5 +64,15 @@
         "seconds": 1.776
       }
     ]
+  },
+  "style": "doodle",
+  "doodles": {
+    "hook": "onion",
+    "beats": [
+      "onion-knife",
+      "onion-gas",
+      "eye-tears"
+    ],
+    "reveal": "fridge"
   }
 }

@@ -6,7 +6,7 @@ import { HAND_FONT, INK, MARKER, Scribble, Stroke } from "./ink";
 
 type P = { at: number };
 
-const Label: React.FC<{ x: number; y: number; at: number; size?: number; color?: string; children: string; anchor?: "start" | "middle" | "end" }> = ({
+export const Label: React.FC<{ x: number; y: number; at: number; size?: number; color?: string; children: string; anchor?: "start" | "middle" | "end" }> = ({
   x,
   y,
   at,
@@ -30,7 +30,7 @@ const pumpIcon = (x: number, y: number, s: number) =>
   `M${x + 6 * s} ${y + 8 * s} L${x + 28 * s} ${y + 8 * s} L${x + 28 * s} ${y + 22 * s} L${x + 6 * s} ${y + 22 * s} Z ` +
   `M${x + 34 * s} ${y + 12 * s} L${x + 46 * s} ${y + 20 * s} L${x + 46 * s} ${y + 46 * s} Q${x + 46 * s} ${y + 54 * s} ${x + 40 * s} ${y + 50 * s}`;
 
-const Car: React.FC<P & { door?: boolean }> = ({ at, door }) => (
+export const Car: React.FC<P & { door?: boolean; doorLabel?: string }> = ({ at, door, doorLabel = "fuel door" }) => (
   <>
     <Stroke d="M40 330 L40 280 Q44 250 90 244 L150 236 L205 175 Q215 166 235 166 L360 166 Q380 166 392 180 L440 238 Q482 246 486 280 L486 330 Z" at={at} dur={22} width={8} fill="#F4F4F5" />
     <Stroke d="M222 236 L250 188 L300 188 L300 236 Z" at={at + 14} dur={8} width={6} />
@@ -44,7 +44,7 @@ const Car: React.FC<P & { door?: boolean }> = ({ at, door }) => (
         <Stroke d="M418 252 L452 252 L452 282 L418 282 Z" at={at + 30} dur={8} width={6} fill={MARKER} />
         <Stroke d="M470 120 Q500 180 448 238" at={at + 38} dur={10} width={7} color={MARKER} />
         <Stroke d="M448 238 L446 214 M448 238 L470 228" at={at + 46} dur={5} width={7} color={MARKER} />
-        <Label x={470} y={104} at={at + 40} color={MARKER}>fuel door</Label>
+        <Label x={470} y={104} at={at + 40} color={MARKER}>{doorLabel}</Label>
       </>
     ) : null}
   </>
@@ -70,13 +70,13 @@ const Gauge: React.FC<P & { focus?: "pump" | "arrow" }> = ({ at, focus }) => (
   </>
 );
 
-const GaugeZoom: React.FC<P> = ({ at }) => (
+const GaugeZoom: React.FC<P & { left?: string; right?: string }> = ({ at, left = "LEFT", right = "or RIGHT" }) => (
   <>
     <Stroke d={pumpIcon(150, 150, 3.2)} at={at} dur={22} width={9} />
     <Stroke d="M80 260 L30 300 L80 340 Z" at={at + 20} dur={10} width={8} fill={MARKER} />
     <Stroke d="M440 260 L490 300 L440 340 Z" at={at + 26} dur={10} width={6} color="#A1A1AA" />
-    <Label x={60} y={410} at={at + 30} color={MARKER} size={42}>LEFT</Label>
-    <Label x={462} y={410} at={at + 34} color="#A1A1AA" size={42}>or RIGHT</Label>
+    <Label x={60} y={410} at={at + 30} color={MARKER} size={42}>{left}</Label>
+    <Label x={462} y={410} at={at + 34} color="#A1A1AA" size={42}>{right}</Label>
   </>
 );
 
@@ -91,7 +91,7 @@ const Pump: React.FC<P> = ({ at }) => (
   </>
 );
 
-const Question: React.FC<P & { x?: number; y?: number; size?: number }> = ({ at, x = 0, y = 0, size = 1 }) => (
+export const Question: React.FC<P & { x?: number; y?: number; size?: number }> = ({ at, x = 0, y = 0, size = 1 }) => (
   <g transform={`translate(${x} ${y}) scale(${size})`}>
     <Stroke d="M20 40 Q20 0 60 0 Q100 0 100 36 Q100 64 60 74 L60 104" at={at} dur={12} width={10} color={MARKER} />
     <Stroke d="M60 132 L60 136" at={at + 12} dur={3} width={14} color={MARKER} />
@@ -118,6 +118,8 @@ export const PROPS: Record<string, React.FC<P>> = {
   gauge: ({ at }) => <Gauge at={at} />,
   "gauge-pump": ({ at }) => <Gauge at={at} focus="pump" />,
   "gauge-arrow": ({ at }) => <GaugeZoom at={at} />,
+  "gauge-arrow-th": ({ at }) => <GaugeZoom at={at} left="ซ้าย" right="หรือ ขวา" />,
+  "car-door-th": ({ at }) => <Car at={at} door doorLabel="ฝาถังน้ำมัน" />,
   pump: ({ at }) => <Pump at={at} />,
   question: ({ at }) => <Question at={at} x={200} y={150} size={1.6} />,
   scribble: ({ at }) => <Scribble x={60} y={200} w={400} h={120} at={at} />,
