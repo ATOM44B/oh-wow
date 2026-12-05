@@ -1,0 +1,89 @@
+{
+  "id": "ipod-five-facts",
+  "number": 12,
+  "language": "en",
+  "theme": "brand",
+  "style": "doodle",
+  "kicker": "Retro tech",
+  "hook": "5 iPod facts that sound *made up*",
+  "emoji": "🎵",
+  "beats": [
+    {
+      "text": "The first iPod in 2001 promised *1,000 songs* in your pocket.",
+      "emoji": "🎶"
+    },
+    {
+      "text": "It cost $399 and worked *only with Macs*.",
+      "emoji": "🖥️"
+    },
+    {
+      "text": "Its secret was a *tiny hard drive*, just 1.8 inches wide.",
+      "emoji": "💽"
+    },
+    {
+      "text": "Apple sold over *400 million* iPods before ending it in 2022.",
+      "emoji": "📦"
+    }
+  ],
+  "reveal": "The name came from a *spaceship pod* in the film 2001: A Space Odyssey!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "Apple Newsroom (2001); MacRumors; The Register; Statista; Cult of Mac; Computerworld",
+  "sfx": true,
+  "doodles": {
+    "hook": "ipod",
+    "beats": [
+      "pod-songs",
+      "mac-only",
+      "hard-drive",
+      "pod-stack"
+    ],
+    "reveal": "space-pod"
+  },
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Five iPod facts that sound made up, but they're all true!",
+      "beats": [
+        "Number one. In two thousand and one, Apple promised a thousand songs in your pocket. That was the very first iPod.",
+        "Number two. It cost three hundred and ninety-nine dollars, and it only worked with Mac computers.",
+        "Number three. Its secret was a tiny Toshiba hard drive, just one point eight inches wide.",
+        "Number four. Apple sold more than four hundred million iPods, before saying goodbye in twenty twenty-two."
+      ],
+      "reveal": "And number five. The name came from the movie, two thousand and one, A Space Odyssey, and its famous line: open the pod bay doors! Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/ipod-five-facts/00-hook.mp3",
+        "seconds": 3.135
+      },
+      {
+        "src": "voiceover/ipod-five-facts/01-beat1.mp3",
+        "seconds": 6.531
+      },
+      {
+        "src": "voiceover/ipod-five-facts/02-beat2.mp3",
+        "seconds": 4.989
+      },
+      {
+        "src": "voiceover/ipod-five-facts/03-beat3.mp3",
+        "seconds": 5.146
+      },
+      {
+        "src": "voiceover/ipod-five-facts/04-beat4.mp3",
+        "seconds": 5.982
+      },
+      {
+        "src": "voiceover/ipod-five-facts/05-reveal.mp3",
+        "seconds": 7.863
+      },
+      {
+        "src": "voiceover/ipod-five-facts/06-outro.mp3",
+        "seconds": 1.75
+      }
+    ]
+  },
+  "caption": "5 iPod facts that sound made up 🎵🤯 #ohwow #ipod #retrotech #didyouknow #todayilearned"
+}

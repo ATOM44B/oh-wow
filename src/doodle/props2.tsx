@@ -564,6 +564,87 @@ const tapeStack: React.FC<P> = ({ at }) => (
   </>
 );
 
+
+// ---- Episode 12: iPod ----
+/** A generic white pocket music player with a wheel. Body spans x 180–340, y 140–440 at scale 1. */
+const Pod: React.FC<P & { x?: number; y?: number; s?: number }> = ({ at, x = 0, y = 0, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <Stroke d={rrect(180, 140, 160, 300, 22)} at={at} dur={16} width={8} fill="#FFFFFF" />
+    <Stroke d={rrect(200, 162, 120, 96, 8)} at={at + 10} dur={8} width={6} fill={GREY} />
+    <Stroke d={circ(260, 352, 56)} at={at + 14} dur={10} width={7} />
+    <Stroke d={circ(260, 352, 20)} at={at + 20} dur={5} width={6} fill={MARKER} />
+    <Stroke d="M214 190 L296 190 M214 214 L276 214 M214 236 L286 236" at={at + 22} dur={6} width={4} />
+  </g>
+);
+
+const ipod: React.FC<P> = ({ at }) => (
+  <>
+    <Pod at={at} />
+    <Stroke d="M220 440 Q200 500 130 470 M300 440 Q320 500 390 470" at={at + 26} dur={10} width={5} />
+    <Stroke d={`${circ(125, 466, 14)} ${circ(395, 466, 14)}`} at={at + 32} dur={5} width={6} fill="#FFFFFF" />
+    <Question at={at + 34} x={360} y={60} size={0.8} />
+  </>
+);
+
+const podSongs: React.FC<P> = ({ at }) => (
+  <>
+    <Pod at={at} x={30} y={40} s={0.85} />
+    <Stroke d={`${note(110, 200)} ${note(400, 170)} ${note(430, 330)}`} at={at + 22} dur={14} width={6} color={MARKER} />
+    <Stroke d={`${circ(110, 200, 15)} ${circ(400, 170, 15)} ${circ(430, 330, 15)}`} at={at + 28} dur={4} width={6} color={MARKER} fill={MARKER} />
+    <Label x={260} y={505} at={at + 34} size={58} color={MARKER}>1,000 songs</Label>
+  </>
+);
+
+const macOnly: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${rrect(40, 110, 270, 200, 16)} M140 310 L130 370 M210 310 L220 370 M100 370 L250 370`} at={at} dur={18} width={8} fill={GREY} />
+    <Stroke d={rect(62, 132, 226, 150)} at={at + 12} dur={8} width={5} fill="#FFFFFF" />
+    <Pod at={at + 10} x={270} y={150} s={0.6} />
+    <Stroke d="M290 300 Q330 420 426 414" at={at + 26} dur={10} width={6} color={MARKER} />
+    <Stroke d={`M60 400 L200 400 L230 440 L200 480 L60 480 Z ${circ(205, 440, 7)}`} at={at + 30} dur={10} width={6} fill={MARKER} />
+    <Label x={128} y={457} at={at + 36} size={44}>$399</Label>
+    <Label x={175} y={220} at={at + 36} size={40}>Mac only</Label>
+  </>
+);
+
+const hardDrive: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={rrect(120, 120, 280, 330, 20)} at={at} dur={16} width={8} fill={GREY} />
+    <Stroke d={circ(260, 270, 110)} at={at + 10} dur={14} width={7} fill="#FFFFFF" />
+    <Stroke d={`${circ(260, 270, 22)} ${circ(260, 270, 70)}`} at={at + 18} dur={8} width={5} />
+    <Stroke d="M370 410 L300 310" at={at + 24} dur={6} width={12} color={MARKER} />
+    <Stroke d={`${arrow(260, 485, 400, 485)} ${arrow(260, 485, 120, 485)}`} at={at + 30} dur={8} width={6} color={MARKER} />
+    <Label x={260} y={90} at={at + 34} size={56} color={MARKER}>1.8 inches</Label>
+  </>
+);
+
+const podStack: React.FC<P> = ({ at }) => (
+  <>
+    {[-2, -1, 0, 1, 2].map((k, i) => (
+      <g key={k} transform={`rotate(${k * 15} 260 560)`}>
+        <Pod at={at + i * 4} x={104} y={110} s={0.6} />
+      </g>
+    ))}
+    <Label x={260} y={110} at={at + 30} size={64} color={MARKER}>400,000,000+</Label>
+    <Label x={260} y={505} at={at + 36} size={44}>iPods sold</Label>
+  </>
+);
+
+const spacePod: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`M40 300 L300 300 ${circ(370, 300, 90)}`} at={at} dur={18} width={8} fill={GREY} />
+    <Stroke d={`M40 300 L40 260 L120 260 L120 340 L40 340 Z M300 300 L300 240`} at={at + 10} dur={10} width={6} />
+    <Stroke d={rect(330, 340, 80, 40)} at={at + 16} dur={6} width={6} fill={INK} />
+    <Stroke d={circ(200, 440, 42)} at={at + 22} dur={10} width={7} fill={MARKER} />
+    <Stroke d={arrow(250, 430, 345, 390)} at={at + 30} dur={8} width={6} color={MARKER} />
+    <Label x={90} y={455} at={at + 34} size={52}>pod</Label>
+    <Label x={260} y={120} at={at + 38} size={50} color={MARKER}>"pod bay doors"</Label>
+    {[[70, 180], [460, 160], [200, 200], [470, 470]].map(([x, y], i) => (
+      <Stroke key={i} d={`M${x - 10} ${y} L${x + 10} ${y} M${x} ${y - 10} L${x} ${y + 10}`} at={at + 40 + i * 2} dur={4} width={5} />
+    ))}
+  </>
+);
+
 export const PROPS2: Record<string, React.FC<P>> = {
   jeans: ({ at }) => (
     <>
@@ -630,4 +711,10 @@ export const PROPS2: Record<string, React.FC<P>> = {
   hotline,
   "name-tags": nameTags,
   "tape-stack": tapeStack,
+  ipod,
+  "pod-songs": podSongs,
+  "mac-only": macOnly,
+  "hard-drive": hardDrive,
+  "pod-stack": podStack,
+  "space-pod": spacePod,
 };
