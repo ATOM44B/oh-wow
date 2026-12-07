@@ -645,6 +645,86 @@ const spacePod: React.FC<P> = ({ at }) => (
   </>
 );
 
+
+// ---- Episode 13: Starbucks (generic drawings, no logos) ----
+/** A takeaway coffee cup with lid and sleeve. Base width ~ 2*w at the top. */
+const cupPath = (cx: number, top: number, h: number, w: number) => {
+  const bw = w * 0.78;
+  return `M${cx - w} ${top} L${cx - bw} ${top + h} L${cx + bw} ${top + h} L${cx + w} ${top}`;
+};
+const Cup: React.FC<P & { cx?: number; top?: number; h?: number; w?: number; sleeve?: boolean; fill?: string }> = ({ at, cx = 260, top = 170, h = 280, w = 100, sleeve = true, fill = "#FFFFFF" }) => (
+  <>
+    <Stroke d={`${cupPath(cx, top, h, w)} Z`} at={at} dur={14} width={8} fill={fill} />
+    <Stroke d={`${rrect(cx - w - 14, top - 34, (w + 14) * 2, 34, 10)} ${rect(cx - w * 0.6, top - 52, w * 1.2, 18)}`} at={at + 10} dur={8} width={7} fill={GREY} />
+    {sleeve ? <Stroke d={`M${cx - w * 0.93} ${top + h * 0.3} L${cx + w * 0.93} ${top + h * 0.3} L${cx + w * 0.88} ${top + h * 0.6} L${cx - w * 0.88} ${top + h * 0.6} Z`} at={at + 16} dur={8} width={6} fill={MARKER} /> : null}
+  </>
+);
+
+const coffeeCup: React.FC<P> = ({ at }) => (
+  <>
+    <Cup at={at} />
+    <Stroke d="M225 110 Q205 80 225 50 Q245 20 225 -5 M290 110 Q270 80 290 50 Q310 20 290 -5" at={at + 22} dur={12} width={6} />
+    <Question at={at + 30} x={370} y={90} size={0.8} />
+  </>
+);
+
+const bean = (x: number, y: number, r = 18) => `M${x} ${y - r} Q${x + r * 1.2} ${y} ${x} ${y + r} Q${x - r * 1.2} ${y} ${x} ${y - r} Z M${x} ${y - r * 0.7} Q${x - r * 0.3} ${y} ${x} ${y + r * 0.7}`;
+
+const beansOnly: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M90 200 L110 470 L320 470 L340 200 Q300 170 215 170 Q130 170 90 200 Z" at={at} dur={16} width={8} fill={GREY} />
+    <Stroke d="M120 200 L310 200" at={at + 10} dur={5} width={6} />
+    <Label x={215} y={350} at={at + 14} size={52}>BEANS</Label>
+    <Stroke d={[bean(150, 150), bean(200, 135), bean(250, 150), bean(300, 140), bean(175, 105)].join(" ")} at={at + 18} dur={12} width={5} fill={MARKER} />
+    <g transform="translate(305 110) scale(0.42)"><Cup at={at + 24} sleeve={false} /></g>
+    <Stroke d="M345 140 L485 300 M485 140 L345 300" at={at + 36} dur={8} width={12} color={MARKER} />
+    <Label x={260} y={530} at={at + 40} size={44}>no drinks!</Label>
+  </>
+);
+
+const sirenBook: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M260 170 Q170 130 60 160 L60 460 Q170 430 260 470 Q350 430 460 460 L460 160 Q350 130 260 170 Z M260 170 L260 470" at={at} dur={18} width={8} fill="#FFFFFF" />
+    <Stroke d="M90 220 L230 220 M90 260 L210 260 M90 300 L225 300 M90 340 L200 340 M90 380 L220 380" at={at + 14} dur={10} width={4} />
+    <Stroke d={circ(360, 215, 22)} at={at + 18} dur={6} width={6} />
+    <Stroke d="M360 237 L360 320 M360 262 L310 288 M360 262 L410 288" at={at + 22} dur={8} width={6} />
+    <Stroke d="M360 320 Q295 365 300 272 M300 272 L280 254 M300 272 L320 252 M360 320 Q425 365 420 272 M420 272 L400 252 M420 272 L440 254" at={at + 26} dur={12} width={7} color={MARKER} />
+    <Stroke d="M290 430 Q310 415 330 430 Q350 445 370 430 Q390 415 410 430" at={at + 30} dur={8} width={5} />
+    <Label x={260} y={110} at={at + 34} size={50} color={MARKER}>twin tails</Label>
+  </>
+);
+
+const ventiCup: React.FC<P> = ({ at }) => (
+  <>
+    <Cup at={at} top={170} h={300} w={110} sleeve={false} />
+    <Label x={260} y={360} at={at + 20} size={120} color={MARKER}>20</Label>
+    <Label x={260} y={95} at={at + 28} size={50}>venti = twenty</Label>
+  </>
+);
+
+const shortCup: React.FC<P> = ({ at }) => (
+  <>
+    <Cup at={at} cx={400} top={170} h={300} w={80} sleeve={false} />
+    <Cup at={at + 6} cx={245} top={230} h={240} w={68} sleeve={false} />
+    <Cup at={at + 12} cx={105} top={310} h={160} w={55} sleeve={false} fill={MARKER} />
+    <Label x={105} y={420} at={at + 28} size={34}>8 oz</Label>
+    <Label x={105} y={220} at={at + 32} size={42} color={MARKER}>secret!</Label>
+    <Label x={245} y={380} at={at + 30} size={32}>tall</Label>
+    <Label x={400} y={350} at={at + 30} size={32}>grande</Label>
+  </>
+);
+
+const pequod: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M60 330 L460 330 L410 410 L110 410 Z" at={at} dur={14} width={8} fill={GREY} />
+    <Stroke d="M200 330 L200 110 M320 330 L320 140" at={at + 10} dur={8} width={7} />
+    <Stroke d="M205 120 Q280 170 205 230 Z M325 150 Q395 195 325 250 Z" at={at + 14} dur={12} width={6} fill="#FFFFFF" />
+    <Stroke d="M30 440 Q80 420 130 440 Q180 460 230 440 Q280 420 330 440 Q380 460 430 440 Q470 425 500 440" at={at + 20} dur={10} width={6} />
+    <Label x={260} y={385} at={at + 26} size={44}>PEQUOD</Label>
+    <Label x={260} y={530} at={at + 36} size={44} color={MARKER}>almost the name!</Label>
+  </>
+);
+
 export const PROPS2: Record<string, React.FC<P>> = {
   jeans: ({ at }) => (
     <>
@@ -717,4 +797,10 @@ export const PROPS2: Record<string, React.FC<P>> = {
   "hard-drive": hardDrive,
   "pod-stack": podStack,
   "space-pod": spacePod,
+  "coffee-cup": coffeeCup,
+  "beans-only": beansOnly,
+  "siren-book": sirenBook,
+  "venti-cup": ventiCup,
+  "short-cup": shortCup,
+  pequod,
 };

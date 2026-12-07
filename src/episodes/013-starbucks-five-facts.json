@@ -1,0 +1,89 @@
+{
+  "id": "starbucks-five-facts",
+  "number": 13,
+  "language": "en",
+  "theme": "brand",
+  "style": "doodle",
+  "kicker": "Coffee facts",
+  "hook": "5 Starbucks facts you'll *love*",
+  "emoji": "☕",
+  "beats": [
+    {
+      "text": "For 10 years, Starbucks sold *only coffee beans*, no drinks.",
+      "emoji": "🫘"
+    },
+    {
+      "text": "Its logo is a *twin-tailed siren* found in old sea books.",
+      "emoji": "🧜"
+    },
+    {
+      "text": "\"Venti\" is Italian for *twenty*: a hot venti holds 20 ounces.",
+      "emoji": "🥤"
+    },
+    {
+      "text": "There's a *secret Short* size, 8 ounces, not on the menu.",
+      "emoji": "🤫"
+    }
+  ],
+  "reveal": "It's named after a sailor in Moby-Dick, and was almost called *Pequod*!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "HistoryLink.org; HISTORY.com; Starbucks; Tasting Table; Reader's Digest",
+  "sfx": true,
+  "doodles": {
+    "hook": "coffee-cup",
+    "beats": [
+      "beans-only",
+      "siren-book",
+      "venti-cup",
+      "short-cup"
+    ],
+    "reveal": "pequod"
+  },
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Five Starbucks facts you're going to love!",
+      "beats": [
+        "Number one. For about ten years, Starbucks only sold coffee beans. No coffee drinks at all!",
+        "Number two. The logo is a twin-tailed siren, a sea creature found in old marine books.",
+        "Number three. Venti means twenty in Italian, because a hot venti holds twenty ounces.",
+        "Number four. There's a secret size called short. It's eight ounces, and it's not even on the menu."
+      ],
+      "reveal": "And number five. The name comes from Starbuck, a sailor in the novel Moby-Dick. And it was almost called Pequod! Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/starbucks-five-facts/00-hook.mp3",
+        "seconds": 1.672
+      },
+      {
+        "src": "voiceover/starbucks-five-facts/01-beat1.mp3",
+        "seconds": 5.172
+      },
+      {
+        "src": "voiceover/starbucks-five-facts/02-beat2.mp3",
+        "seconds": 5.094
+      },
+      {
+        "src": "voiceover/starbucks-five-facts/03-beat3.mp3",
+        "seconds": 4.65
+      },
+      {
+        "src": "voiceover/starbucks-five-facts/04-beat4.mp3",
+        "seconds": 4.963
+      },
+      {
+        "src": "voiceover/starbucks-five-facts/05-reveal.mp3",
+        "seconds": 6.844
+      },
+      {
+        "src": "voiceover/starbucks-five-facts/06-outro.mp3",
+        "seconds": 1.75
+      }
+    ]
+  },
+  "caption": "5 Starbucks facts you'll love ☕🤯 #ohwow #starbucks #coffeefacts #didyouknow #todayilearned"
+}
