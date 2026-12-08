@@ -1,0 +1,89 @@
+{
+  "id": "first-electric-cars",
+  "number": 14,
+  "language": "en",
+  "theme": "brand",
+  "style": "doodle",
+  "kicker": "Car history",
+  "hook": "Electric cars are way *older* than you think",
+  "emoji": "⚡",
+  "beats": [
+    {
+      "text": "The first electric carriage was built in the *1830s*!",
+      "emoji": "🐎"
+    },
+    {
+      "text": "By 1900, about *one in three* US cars was electric.",
+      "emoji": "🚗"
+    },
+    {
+      "text": "New York had *electric taxis* back in 1897.",
+      "emoji": "🚕"
+    },
+    {
+      "text": "Ferdinand Porsche's very first car was *electric*.",
+      "emoji": "🔌"
+    }
+  ],
+  "reveal": "The first car to beat *100 km/h* was electric, in 1899!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "U.S. Department of Energy; HISTORY.com; Scientific American; Porsche Newsroom",
+  "sfx": true,
+  "doodles": {
+    "hook": "ev-hook",
+    "beats": [
+      "carriage-1830",
+      "one-in-three",
+      "ev-taxi",
+      "p1-car"
+    ],
+    "reveal": "torpedo-car"
+  },
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Electric cars are way older than you think. Here are five facts!",
+      "beats": [
+        "Number one. A Scottish inventor, Robert Anderson, built a crude electric carriage way back in the eighteen thirties.",
+        "Number two. By nineteen hundred, about one in three cars on American roads was electric.",
+        "Number three. New York City had a fleet of electric taxis in eighteen ninety-seven!",
+        "Number four. Ferdinand Porsche's very first car, the P1 from eighteen ninety-eight, was fully electric."
+      ],
+      "reveal": "And number five. The first car ever to go faster than one hundred kilometres per hour was electric. It was called La Jamais Contente, in eighteen ninety-nine! Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/first-electric-cars/00-hook.mp3",
+        "seconds": 3.5
+      },
+      {
+        "src": "voiceover/first-electric-cars/01-beat1.mp3",
+        "seconds": 6.217
+      },
+      {
+        "src": "voiceover/first-electric-cars/02-beat2.mp3",
+        "seconds": 4.833
+      },
+      {
+        "src": "voiceover/first-electric-cars/03-beat3.mp3",
+        "seconds": 4.467
+      },
+      {
+        "src": "voiceover/first-electric-cars/04-beat4.mp3",
+        "seconds": 5.616
+      },
+      {
+        "src": "voiceover/first-electric-cars/05-reveal.mp3",
+        "seconds": 9.927
+      },
+      {
+        "src": "voiceover/first-electric-cars/06-outro.mp3",
+        "seconds": 1.75
+      }
+    ]
+  },
+  "caption": "Electric cars are older than you think ⚡🚗 #ohwow #electriccar #ev #carhistory #didyouknow"
+}

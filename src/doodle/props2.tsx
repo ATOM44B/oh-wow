@@ -725,6 +725,82 @@ const pequod: React.FC<P> = ({ at }) => (
   </>
 );
 
+
+// ---- Episode 14: first electric cars ----
+const spokeWheel = (x: number, y: number, r: number) =>
+  `${circ(x, y, r)} ${circ(x, y, r * 0.18)} M${x - r} ${y} L${x + r} ${y} M${x} ${y - r} L${x} ${y + r} M${x - r * 0.7} ${y - r * 0.7} L${x + r * 0.7} ${y + r * 0.7} M${x + r * 0.7} ${y - r * 0.7} L${x - r * 0.7} ${y + r * 0.7}`;
+const bolt = (x: number, y: number, s = 1) =>
+  `M${x + 10 * s} ${y - 40 * s} L${x - 18 * s} ${y + 4 * s} L${x + 2 * s} ${y + 4 * s} L${x - 10 * s} ${y + 40 * s} L${x + 20 * s} ${y - 6 * s} L${x} ${y - 6 * s} Z`;
+
+/** Old horseless carriage: box body, bench, big rear wheel, smaller front wheel. */
+const Carriage: React.FC<P & { x?: number; y?: number; s?: number; body?: string }> = ({ at, x = 0, y = 0, s = 1, body = GREY }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <Stroke d={`${rrect(110, 230, 300, 120, 14)} M150 230 L170 160 L300 160 L310 230`} at={at} dur={16} width={8} fill={body} />
+    <Stroke d="M380 230 L420 170 L450 170" at={at + 10} dur={6} width={7} />
+    <Stroke d={`${spokeWheel(170, 380, 62)} ${spokeWheel(370, 395, 48)}`} at={at + 12} dur={14} width={6} fill="#FFFFFF" />
+  </g>
+);
+
+const evHook: React.FC<P> = ({ at }) => (
+  <>
+    <Carriage at={at} y={20} />
+    <Stroke d={bolt(260, 310, 1.1)} at={at + 26} dur={8} width={6} fill={MARKER} />
+    <Question at={at + 34} x={360} y={10} size={0.8} />
+  </>
+);
+
+const carriage1830: React.FC<P> = ({ at }) => (
+  <>
+    <Carriage at={at} y={30} />
+    <Stroke d={`${rect(200, 290, 120, 60)} M225 290 L225 276 L245 276 L245 290 M275 290 L275 276 L295 276 L295 290`} at={at + 22} dur={10} width={6} fill={MARKER} />
+    <Label x={260} y={330} at={at + 30} size={30}>+  -</Label>
+    <Label x={260} y={110} at={at + 34} size={64} color={MARKER}>1830s</Label>
+  </>
+);
+
+const oneInThree: React.FC<P> = ({ at }) => (
+  <>
+    {[0, 1, 2].map((i) => (
+      <Carriage key={i} at={at + i * 6} x={-25 + i * 150} y={190} s={0.4} body={i === 1 ? MARKER : GREY} />
+    ))}
+    <Stroke d={bolt(260, 170, 0.9)} at={at + 30} dur={8} width={6} fill={MARKER} />
+    <Label x={260} y={450} at={at + 36} size={72} color={MARKER}>1 in 3</Label>
+    <Label x={260} y={515} at={at + 40} size={40}>cars in 1900</Label>
+  </>
+);
+
+const evTaxi: React.FC<P> = ({ at }) => (
+  <>
+    <Carriage at={at} y={40} />
+    <Stroke d={rrect(185, 140, 120, 44, 10)} at={at + 20} dur={8} width={6} fill={MARKER} />
+    <Label x={245} y={172} at={at + 26} size={32}>TAXI</Label>
+    <Stroke d={bolt(260, 330, 0.9)} at={at + 28} dur={8} width={6} fill="#FFFFFF" />
+    <Label x={260} y={95} at={at + 34} size={56} color={MARKER}>New York 1897</Label>
+  </>
+);
+
+const p1Car: React.FC<P> = ({ at }) => (
+  <>
+    <Carriage at={at} y={40} />
+    <Stroke d={rrect(210, 300, 100, 50, 8)} at={at + 20} dur={6} width={6} fill="#FFFFFF" />
+    <Label x={260} y={338} at={at + 26} size={38}>P1</Label>
+    <Stroke d={bolt(90, 190, 1)} at={at + 28} dur={8} width={6} fill={MARKER} />
+    <Label x={260} y={110} at={at + 34} size={64} color={MARKER}>1898</Label>
+  </>
+);
+
+const torpedoCar: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M110 300 Q130 230 260 230 Q420 230 470 300 Q420 340 260 340 Q130 340 110 300 Z" at={at} dur={16} width={8} fill={GREY} />
+    <Stroke d={`M235 230 L245 195 L285 195 ${circ(265, 180, 18)}`} at={at + 10} dur={8} width={6} />
+    <Stroke d={`${spokeWheel(170, 360, 42)} ${spokeWheel(380, 360, 42)}`} at={at + 14} dur={12} width={6} fill="#FFFFFF" />
+    <Stroke d="M20 250 L80 250 M10 300 L85 300 M30 350 L80 350" at={at + 22} dur={8} width={7} color={MARKER} />
+    <Stroke d={bolt(330, 285, 0.7)} at={at + 26} dur={6} width={5} fill={MARKER} />
+    <Label x={260} y={110} at={at + 30} size={64} color={MARKER}>100+ km/h</Label>
+    <Label x={260} y={480} at={at + 36} size={46}>1899</Label>
+  </>
+);
+
 export const PROPS2: Record<string, React.FC<P>> = {
   jeans: ({ at }) => (
     <>
@@ -803,4 +879,10 @@ export const PROPS2: Record<string, React.FC<P>> = {
   "venti-cup": ventiCup,
   "short-cup": shortCup,
   pequod,
+  "ev-hook": evHook,
+  "carriage-1830": carriage1830,
+  "one-in-three": oneInThree,
+  "ev-taxi": evTaxi,
+  "p1-car": p1Car,
+  "torpedo-car": torpedoCar,
 };
