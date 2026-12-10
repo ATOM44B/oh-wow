@@ -872,6 +872,86 @@ const charcoal: React.FC<P> = ({ at }) => (
   </>
 );
 
+
+// ---- Episode 16: Volkswagen (generic drawings, no logos or car designs) ----
+/** A plain generic hatchback in side view. Spans x 60–460, y 230–410 at scale 1. */
+const Hatch: React.FC<P & { x?: number; y?: number; s?: number; body?: string }> = ({ at, x = 0, y = 0, s = 1, body = GREY }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <Stroke d="M60 370 L60 310 Q70 290 130 285 L180 235 L340 235 L400 290 Q450 295 460 320 L460 370 Z" at={at} dur={16} width={8} fill={body} />
+    <Stroke d="M195 250 L250 250 L250 288 L160 288 Z M270 250 L330 250 L375 288 L270 288 Z" at={at + 10} dur={8} width={6} fill="#FFFFFF" />
+    <Stroke d={`${circ(140, 375, 36)} ${circ(380, 375, 36)} ${circ(140, 375, 12)} ${circ(380, 375, 12)}`} at={at + 14} dur={10} width={7} fill="#FFFFFF" />
+  </g>
+);
+
+const vwHook: React.FC<P> = ({ at }) => (
+  <>
+    <Hatch at={at} y={20} />
+    <Question at={at + 30} x={360} y={20} size={0.8} />
+  </>
+);
+
+const peoplesCar: React.FC<P> = ({ at }) => (
+  <>
+    <Hatch at={at} x={60} y={110} s={0.75} />
+    {[90, 160, 230].map((x, i) => (
+      <Stroke key={x} d={`${circ(x, 150, 18)} M${x} 168 L${x} 220 M${x} 185 L${x - 20} 205 M${x} 185 L${x + 20} 205 M${x} 220 L${x - 16} 255 M${x} 220 L${x + 16} 255`} at={at + 18 + i * 4} dur={8} width={5} />
+    ))}
+    <Label x={160} y={100} at={at + 30} size={40} color={MARKER}>Volks = people</Label>
+    <Label x={330} y={520} at={at + 36} size={40} color={MARKER}>Wagen = car</Label>
+  </>
+);
+
+const timeline65: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M50 300 L470 300" at={at} dur={12} width={8} />
+    <Stroke d={`${circ(70, 300, 18)} ${circ(450, 300, 18)}`} at={at + 8} dur={6} width={7} fill={MARKER} />
+    <Label x={70} y={370} at={at + 14} size={48}>1938</Label>
+    <Label x={450} y={370} at={at + 16} size={48}>2003</Label>
+    <Stroke d="M90 260 Q260 150 430 260" at={at + 20} dur={10} width={6} color={MARKER} />
+    <Label x={260} y={170} at={at + 26} size={76} color={MARKER}>65 years</Label>
+    <Label x={260} y={460} at={at + 32} size={40}>of one car model!</Label>
+  </>
+);
+
+const millionCars: React.FC<P> = ({ at }) => (
+  <>
+    {[0, 1, 2, 3].map((r) =>
+      [0, 1, 2, 3].map((c) => (
+        <Stroke key={`${r}-${c}`} d={`M${70 + c * 100} ${250 + r * 55} Q${70 + c * 100} ${222 + r * 55} ${110 + c * 100} ${222 + r * 55} Q${150 + c * 100} ${222 + r * 55} ${150 + c * 100} ${250 + r * 55} Z ${circ(88 + c * 100, 252 + r * 55, 8)} ${circ(132 + c * 100, 252 + r * 55, 8)}`} at={at + (r * 4 + c) * 2} dur={6} width={4} fill={(r + c) % 5 === 0 ? MARKER : GREY} />
+      ))
+    )}
+    <Label x={260} y={150} at={at + 34} size={74} color={MARKER}>21.5 million</Label>
+    <Label x={260} y={500} at={at + 40} size={40}>original Beetles</Label>
+  </>
+);
+
+const vwBrands: React.FC<P> = ({ at }) => {
+  const rows: [string, number][] = [["Lamborghini", 110], ["Bentley", 230], ["Ducati", 350]];
+  return (
+    <>
+      {rows.map(([name, y], i) => (
+        <React.Fragment key={name}>
+          <Stroke d={rrect(80, y, 360, 95, 22)} at={at + i * 10} dur={12} width={7} fill={i === 2 ? MARKER : GREY} />
+          <Label x={260} y={y + 62} at={at + i * 10 + 8} size={50}>{name}</Label>
+        </React.Fragment>
+      ))}
+      <Label x={260} y={70} at={at + 34} size={40} color={MARKER}>all VW family!</Label>
+    </>
+  );
+};
+
+const vwSausage: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M60 330 Q60 280 120 280 L330 280 Q390 280 390 330 Q390 380 330 380 L120 380 Q60 380 60 330 Z" at={at} dur={16} width={8} fill={MARKER} />
+    <Stroke d="M130 300 Q150 330 130 360 M210 300 Q230 330 210 360 M290 300 Q310 330 290 360" at={at + 12} dur={8} width={5} />
+    <Stroke d="M420 230 L420 200 L450 200 L450 230 L470 250 L470 400 L400 400 L400 250 Z" at={at + 18} dur={12} width={7} fill="#FFFFFF" />
+    <Stroke d="M402 300 L468 300 L468 360 L402 360" at={at + 24} dur={6} width={5} fill={MARKER} />
+    <Stroke d={`${rrect(80, 130, 330, 80, 14)} ${circ(100, 170, 7)} M100 170 L70 240`} at={at + 28} dur={10} width={6} fill="#FFFFFF" />
+    <Label x={258} y={182} at={at + 34} size={36}>199 398 500 A</Label>
+    <Label x={225} y={470} at={at + 40} size={44} color={MARKER}>part number!</Label>
+  </>
+);
+
 export const PROPS2: Record<string, React.FC<P>> = {
   jeans: ({ at }) => (
     <>
@@ -962,4 +1042,10 @@ export const PROPS2: Record<string, React.FC<P>> = {
   "five-dollar": fiveDollar,
   "truck-49": truck49,
   charcoal,
+  "vw-hook": vwHook,
+  "peoples-car": peoplesCar,
+  "timeline-65": timeline65,
+  "million-cars": millionCars,
+  "vw-brands": vwBrands,
+  "vw-sausage": vwSausage,
 };

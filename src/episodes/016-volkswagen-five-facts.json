@@ -1,0 +1,89 @@
+{
+  "id": "volkswagen-five-facts",
+  "number": 16,
+  "language": "en",
+  "theme": "brand",
+  "style": "doodle",
+  "kicker": "Car facts",
+  "hook": "5 Volkswagen facts you'll *love*",
+  "emoji": "🚗",
+  "beats": [
+    {
+      "text": "Volkswagen literally means *people's car* in German.",
+      "emoji": "👨‍👩‍👧"
+    },
+    {
+      "text": "The original Beetle was made for *65 years*: 1938 to 2003.",
+      "emoji": "📅"
+    },
+    {
+      "text": "Over *21.5 million* original Beetles were built.",
+      "emoji": "🐞"
+    },
+    {
+      "text": "VW also owns *Lamborghini*, Bentley and even Ducati.",
+      "emoji": "🏎️"
+    }
+  ],
+  "reveal": "VW makes its own *sausages*, with a real part number!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "Volkswagen Newsroom; HISTORY.com; Volkswagen Group; Audi; Autocar",
+  "sfx": true,
+  "doodles": {
+    "hook": "vw-hook",
+    "beats": [
+      "peoples-car",
+      "timeline-65",
+      "million-cars",
+      "vw-brands"
+    ],
+    "reveal": "vw-sausage"
+  },
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Five Volkswagen facts you're going to love!",
+      "beats": [
+        "Number one. Volkswagen literally means people's car in German.",
+        "Number two. The original Beetle was made for sixty-five years, from nineteen thirty-eight until two thousand and three.",
+        "Number three. More than twenty-one and a half million original Beetles were built. The last one rolled off the line in Mexico.",
+        "Number four. The Volkswagen Group also owns Lamborghini, Bentley, and even Ducati motorcycles."
+      ],
+      "reveal": "And number five. Volkswagen makes its own currywurst sausages, with an official part number: one nine nine, three nine eight, five hundred A! Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/volkswagen-five-facts/00-hook.mp3",
+        "seconds": 1.829
+      },
+      {
+        "src": "voiceover/volkswagen-five-facts/01-beat1.mp3",
+        "seconds": 3.344
+      },
+      {
+        "src": "voiceover/volkswagen-five-facts/02-beat2.mp3",
+        "seconds": 6.269
+      },
+      {
+        "src": "voiceover/volkswagen-five-facts/03-beat3.mp3",
+        "seconds": 6.531
+      },
+      {
+        "src": "voiceover/volkswagen-five-facts/04-beat4.mp3",
+        "seconds": 5.956
+      },
+      {
+        "src": "voiceover/volkswagen-five-facts/05-reveal.mp3",
+        "seconds": 8.882
+      },
+      {
+        "src": "voiceover/volkswagen-five-facts/06-outro.mp3",
+        "seconds": 1.75
+      }
+    ]
+  },
+  "caption": "5 Volkswagen facts you'll love 🚗🤯 #ohwow #volkswagen #vw #carfacts #didyouknow"
+}
