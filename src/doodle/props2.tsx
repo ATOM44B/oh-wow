@@ -801,6 +801,77 @@ const torpedoCar: React.FC<P> = ({ at }) => (
   </>
 );
 
+
+// ---- Episode 15: Ford (generic drawings, no logos) ----
+const fordHook: React.FC<P> = ({ at }) => (
+  <>
+    <Carriage at={at} y={30} />
+    <Question at={at + 32} x={360} y={10} size={0.8} />
+  </>
+);
+
+const shedWall: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M40 470 L40 200 L200 110 L360 200 L360 470" at={at} dur={16} width={8} fill={GREY} />
+    <Stroke d="M40 250 L360 250 M40 300 L140 300 M40 350 L130 350 M40 400 L135 400 M120 250 L120 300 M80 300 L80 350 M110 350 L110 400" at={at + 10} dur={10} width={4} />
+    <Stroke d="M150 470 L140 380 L170 330 L160 290 L250 280 L290 320 L280 380 L300 470 Z" at={at + 16} dur={10} width={6} fill="#FFFFFF" />
+    <Stroke d={`${circ(230, 440, 34)} ${circ(370, 440, 34)} M230 440 L300 390 L370 440 M300 390 L300 350 L330 350`} at={at + 22} dur={12} width={6} />
+    <Stroke d="M400 470 L460 320 M445 335 Q500 315 495 370 L462 330 Z" at={at + 30} dur={8} width={8} color={MARKER} fill={MARKER} />
+    <Stroke d="M290 300 L320 280 M300 330 L335 330 M290 360 L320 380" at={at + 36} dur={5} width={5} color={MARKER} />
+  </>
+);
+
+const assemblyLine: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${rrect(30, 350, 460, 40, 20)} ${circ(60, 370, 12)} ${circ(160, 370, 12)} ${circ(260, 370, 12)} ${circ(360, 370, 12)} ${circ(460, 370, 12)}`} at={at} dur={14} width={6} />
+    {[0, 1, 2].map((i) => (
+      <Stroke key={i} d={`${rrect(55 + i * 150, 290, 110, 50, 10)} M75 ${290} L90 260 L140 260 L150 290`.replace(/M75 /, `M${75 + i * 150} `).replace(/L90 /, `L${90 + i * 150} `).replace(/L140 /, `L${140 + i * 150} `).replace(/L150 290/, `L${150 + i * 150} 290`)} at={at + 8 + i * 4} dur={10} width={6} fill={i === 1 ? MARKER : GREY} />
+    ))}
+    <Stroke d={arrow(60, 440, 460, 440)} at={at + 24} dur={8} width={6} color={MARKER} />
+    <Label x={260} y={110} at={at + 28} size={40}>12½ hours</Label>
+    <Stroke d="M165 98 L355 98" at={at + 32} dur={4} width={8} color={MARKER} />
+    <Label x={260} y={210} at={at + 34} size={72} color={MARKER}>93 min</Label>
+  </>
+);
+
+const fiveDollar: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={rrect(60, 180, 400, 200, 16)} at={at} dur={14} width={8} fill={GREY} />
+    <Stroke d={`${rrect(80, 200, 360, 160, 10)} ${circ(260, 280, 55)}`} at={at + 10} dur={12} width={5} fill="#FFFFFF" />
+    <Label x={260} y={305} at={at + 18} size={72} color={MARKER}>$5</Label>
+    <Label x={120} y={240} at={at + 22} size={30}>5</Label>
+    <Label x={400} y={350} at={at + 22} size={30}>5</Label>
+    <Label x={260} y={130} at={at + 26} size={60} color={MARKER}>pay x2</Label>
+    <Label x={260} y={460} at={at + 32} size={46}>1914</Label>
+  </>
+);
+
+const truck49: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M40 360 L40 290 L250 290 L250 210 L360 210 L410 290 L480 300 L480 360 Z" at={at} dur={18} width={8} fill={GREY} />
+    <Stroke d="M265 225 L345 225 L385 285 L265 285 Z" at={at + 12} dur={8} width={6} fill="#FFFFFF" />
+    <Stroke d={`${circ(130, 370, 42)} ${circ(390, 370, 42)} ${circ(130, 370, 14)} ${circ(390, 370, 14)}`} at={at + 16} dur={12} width={7} fill="#FFFFFF" />
+    <Stroke d="M60 300 L230 300" at={at + 22} dur={4} width={5} />
+    <Label x={260} y={130} at={at + 26} size={72} color={MARKER}>49 years</Label>
+    <Label x={260} y={480} at={at + 32} size={42}>America's #1 truck</Label>
+  </>
+);
+
+const charcoal: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${rect(40, 150, 150, 26)} ${rect(55, 190, 150, 26)} ${rect(35, 230, 150, 26)}`} at={at} dur={12} width={6} fill={GREY} />
+    <Label x={120} y={300} at={at + 10} size={36}>wood scraps</Label>
+    <Stroke d={arrow(205, 210, 255, 210)} at={at + 14} dur={8} width={7} color={MARKER} />
+    <g transform="translate(-50 0)">
+    <Stroke d="M310 250 Q330 380 410 380 Q490 380 510 250 Z M300 250 L520 250" at={at + 18} dur={14} width={8} fill={GREY} />
+    <Stroke d="M360 380 L330 480 M460 380 L490 480 M410 380 L410 480" at={at + 26} dur={8} width={7} />
+    <Stroke d={`${rrect(330, 220, 40, 30, 12)} ${rrect(380, 215, 40, 34, 12)} ${rrect(430, 220, 40, 30, 12)} ${rrect(355, 195, 40, 30, 12)} ${rrect(410, 195, 40, 30, 12)}`} at={at + 30} dur={10} width={5} fill={INK} />
+    <Stroke d="M370 170 Q355 140 370 110 M420 170 Q405 140 420 110 M470 170 Q455 140 470 110" at={at + 38} dur={8} width={5} color={MARKER} />
+    <Label x={410} y={80} at={at + 40} size={44} color={MARKER}>charcoal!</Label>
+    </g>
+  </>
+);
+
 export const PROPS2: Record<string, React.FC<P>> = {
   jeans: ({ at }) => (
     <>
@@ -885,4 +956,10 @@ export const PROPS2: Record<string, React.FC<P>> = {
   "ev-taxi": evTaxi,
   "p1-car": p1Car,
   "torpedo-car": torpedoCar,
+  "ford-hook": fordHook,
+  "shed-wall": shedWall,
+  "assembly-line": assemblyLine,
+  "five-dollar": fiveDollar,
+  "truck-49": truck49,
+  charcoal,
 };

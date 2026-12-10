@@ -1,0 +1,89 @@
+{
+  "id": "ford-five-facts",
+  "number": 15,
+  "language": "en",
+  "theme": "brand",
+  "style": "doodle",
+  "kicker": "Car facts",
+  "hook": "5 Ford facts that will *surprise* you",
+  "emoji": "🚙",
+  "beats": [
+    {
+      "text": "Henry Ford's first car was *too wide* for his shed door!",
+      "emoji": "🪓"
+    },
+    {
+      "text": "The assembly line cut a Model T's build time to *93 minutes*.",
+      "emoji": "🏭"
+    },
+    {
+      "text": "In 1914, Ford *doubled* workers' pay to $5 a day.",
+      "emoji": "💵"
+    },
+    {
+      "text": "The F-Series has been America's top truck for *49 years*.",
+      "emoji": "🛻"
+    }
+  ],
+  "reveal": "Kingsford charcoal started as *Ford's wood scraps*!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "HISTORY.com; The Henry Ford; Ford Motor Company; Kingsford",
+  "sfx": true,
+  "doodles": {
+    "hook": "ford-hook",
+    "beats": [
+      "shed-wall",
+      "assembly-line",
+      "five-dollar",
+      "truck-49"
+    ],
+    "reveal": "charcoal"
+  },
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Five Ford facts that will surprise you!",
+      "beats": [
+        "Number one. Henry Ford's first car was too wide for his shed door, so he smashed the brick wall with an axe!",
+        "Number two. The moving assembly line cut the time to build a Model T from twelve and a half hours to just ninety-three minutes.",
+        "Number three. In nineteen fourteen, Ford doubled his workers' pay to five dollars a day.",
+        "Number four. The Ford F-Series has been America's best-selling truck for forty-nine years in a row."
+      ],
+      "reveal": "And number five. Kingsford charcoal, the stuff on your barbecue, started as wood scraps from Ford's car factories! Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/ford-five-facts/00-hook.mp3",
+        "seconds": 1.829
+      },
+      {
+        "src": "voiceover/ford-five-facts/01-beat1.mp3",
+        "seconds": 5.721
+      },
+      {
+        "src": "voiceover/ford-five-facts/02-beat2.mp3",
+        "seconds": 6.661
+      },
+      {
+        "src": "voiceover/ford-five-facts/03-beat3.mp3",
+        "seconds": 4.598
+      },
+      {
+        "src": "voiceover/ford-five-facts/04-beat4.mp3",
+        "seconds": 5.277
+      },
+      {
+        "src": "voiceover/ford-five-facts/05-reveal.mp3",
+        "seconds": 7.027
+      },
+      {
+        "src": "voiceover/ford-five-facts/06-outro.mp3",
+        "seconds": 1.75
+      }
+    ]
+  },
+  "caption": "5 Ford facts that will surprise you 🚙🤯 #ohwow #ford #carfacts #didyouknow #todayilearned"
+}
