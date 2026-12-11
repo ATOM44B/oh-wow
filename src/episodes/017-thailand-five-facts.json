@@ -1,0 +1,89 @@
+{
+  "id": "thailand-five-facts",
+  "number": 17,
+  "language": "en",
+  "theme": "brand",
+  "style": "doodle",
+  "kicker": "Did you know?",
+  "hook": "5 Thailand facts you'll *love*",
+  "emoji": "🇹🇭",
+  "beats": [
+    {
+      "text": "Bangkok's full name is the *world's longest* place name!",
+      "emoji": "📜"
+    },
+    {
+      "text": "Thailand was *never colonized* by a European power.",
+      "emoji": "🏳️"
+    },
+    {
+      "text": "Thailand's calendar is *543 years* ahead: 2026 is 2569!",
+      "emoji": "📅"
+    },
+    {
+      "text": "The Thai alphabet has *44 consonants*!",
+      "emoji": "🔤"
+    }
+  ],
+  "reveal": "Red Bull started in Thailand as *Krating Daeng*!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "Guinness World Records; CIA World Factbook; Expatica; South China Morning Post",
+  "sfx": true,
+  "doodles": {
+    "hook": "th-hook",
+    "beats": [
+      "long-name",
+      "never-colonized",
+      "calendar-2569",
+      "thai-44"
+    ],
+    "reveal": "energy-drink"
+  },
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Five Thailand facts you're going to love!",
+      "beats": [
+        "Number one. Bangkok's full ceremonial name has a hundred and sixty-eight letters. It's the longest place name in the world!",
+        "Number two. Thailand is the only country in Southeast Asia that was never colonized by a European power.",
+        "Number three. Thailand uses the Buddhist calendar, five hundred and forty-three years ahead. So twenty twenty-six is twenty-five sixty-nine!",
+        "Number four. The Thai alphabet has forty-four consonants. English has just twenty-one!"
+      ],
+      "reveal": "And number five. Red Bull started in Thailand! It began in nineteen seventy-six as a Thai energy drink called Krating Daeng. Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/thailand-five-facts/00-hook.mp3",
+        "seconds": 1.593
+      },
+      {
+        "src": "voiceover/thailand-five-facts/01-beat1.mp3",
+        "seconds": 6.792
+      },
+      {
+        "src": "voiceover/thailand-five-facts/02-beat2.mp3",
+        "seconds": 5.956
+      },
+      {
+        "src": "voiceover/thailand-five-facts/03-beat3.mp3",
+        "seconds": 7.732
+      },
+      {
+        "src": "voiceover/thailand-five-facts/04-beat4.mp3",
+        "seconds": 4.702
+      },
+      {
+        "src": "voiceover/thailand-five-facts/05-reveal.mp3",
+        "seconds": 7.993
+      },
+      {
+        "src": "voiceover/thailand-five-facts/06-outro.mp3",
+        "seconds": 1.75
+      }
+    ]
+  },
+  "caption": "5 Thailand facts you'll love 🇹🇭🤯 #ohwow #thailand #amazingthailand #didyouknow #todayilearned"
+}

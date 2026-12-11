@@ -952,6 +952,74 @@ const vwSausage: React.FC<P> = ({ at }) => (
   </>
 );
 
+
+// ---- Episode 17: Thailand (generic drawings, no logos) ----
+const elephant = `M120 380 L120 300 Q120 220 210 210 Q300 205 330 250 Q360 240 380 270 Q395 300 380 340 Q375 380 395 420 Q380 430 365 415 Q345 380 350 340 L340 330 L340 380 L300 380 L300 330 L180 330 L180 380 Z`;
+const thHook: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={elephant} at={at} dur={20} width={8} fill={GREY} />
+    <Stroke d={`M265 225 Q220 240 235 295 Q265 305 290 275 ${circ(345, 265, 6)} M120 300 Q95 310 100 340`} at={at + 14} dur={10} width={6} />
+    <Question at={at + 30} x={360} y={30} size={0.8} />
+  </>
+);
+
+const longName: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M30 200 L490 200 L490 330 L30 330 Z M30 200 Q10 265 30 330 M490 200 Q510 265 490 330" at={at} dur={16} width={7} fill="#FFFFFF" />
+    <Label x={260} y={245} at={at + 10} size={25}>Krung Thep Maha Nakhon Amon</Label>
+    <Label x={260} y={283} at={at + 14} size={25}>Rattanakosin Mahinthara ...</Label>
+    <Label x={260} y={318} at={at + 18} size={24}>...and much more!</Label>
+    <Label x={260} y={130} at={at + 24} size={72} color={MARKER}>168 letters</Label>
+    <Label x={260} y={420} at={at + 30} size={44}>Bangkok's full name</Label>
+  </>
+);
+
+const neverColonized: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M90 470 L90 110" at={at} dur={8} width={9} />
+    {[0, 1, 2, 3, 4].map((i) => (
+      <Stroke key={i} d={rect(96, 120 + [0, 36, 72, 144, 180][i], 300, i === 2 ? 72 : 36)} at={at + 6 + i * 3} dur={6} width={5} fill={[MARKER, "#FFFFFF", INK, "#FFFFFF", MARKER][i]} />
+    ))}
+    <Stroke d="M300 400 L340 440 L430 340" at={at + 28} dur={8} width={14} color={MARKER} />
+    <Label x={250} y={520} at={at + 34} size={46} color={MARKER}>never colonized!</Label>
+  </>
+);
+
+const calendar2569: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${rrect(110, 140, 300, 300, 22)} M110 210 L410 210 M180 120 L180 160 M340 120 L340 160`} at={at} dur={16} width={8} fill="#FFFFFF" />
+    <Stroke d={rect(110, 140, 300, 70)} at={at + 10} dur={6} width={8} fill={MARKER} />
+    <Label x={260} y={290} at={at + 14} size={56}>2026</Label>
+    <Stroke d="M175 272 L345 272" at={at + 20} dur={4} width={9} color={MARKER} />
+    <Label x={260} y={395} at={at + 24} size={92} color={MARKER}>2569</Label>
+    <Label x={260} y={110} at={at + 30} size={48} color={MARKER}>+543 years</Label>
+  </>
+);
+
+const thai44: React.FC<P> = ({ at }) => {
+  const letters = "กขฃคฅฆงจฉชซฌญฎฏฐ".split("");
+  return (
+    <>
+      {letters.map((ch, i) => (
+        <Label key={i} x={110 + (i % 4) * 100} y={190 + Math.floor(i / 4) * 80} at={at + i * 2} size={60} color={i % 5 === 0 ? MARKER : INK}>{ch}</Label>
+      ))}
+      <Label x={260} y={110} at={at + 34} size={64} color={MARKER}>44 consonants</Label>
+      <Label x={260} y={520} at={at + 40} size={40}>...and that's not all!</Label>
+    </>
+  );
+};
+
+const energyDrink: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M120 470 L120 270 Q120 230 145 215 L145 160 L195 160 L195 215 Q220 230 220 270 L220 470 Z" at={at} dur={16} width={8} fill={INK} />
+    <Stroke d={rect(132, 300, 76, 90)} at={at + 10} dur={6} width={5} fill={MARKER} />
+    <Stroke d={`${rrect(290, 220, 140, 250, 20)} M290 250 L430 250 M290 440 L430 440`} at={at + 14} dur={14} width={8} fill={GREY} />
+    <Stroke d={bolt(360, 345, 1.4)} at={at + 22} dur={8} width={6} fill={MARKER} />
+    <Label x={260} y={130} at={at + 28} size={56} color={MARKER}>Krating Daeng</Label>
+    <Label x={260} y={530} at={at + 34} size={44}>Thailand, 1976</Label>
+  </>
+);
+
 export const PROPS2: Record<string, React.FC<P>> = {
   jeans: ({ at }) => (
     <>
@@ -1048,4 +1116,10 @@ export const PROPS2: Record<string, React.FC<P>> = {
   "million-cars": millionCars,
   "vw-brands": vwBrands,
   "vw-sausage": vwSausage,
+  "th-hook": thHook,
+  "long-name": longName,
+  "never-colonized": neverColonized,
+  "calendar-2569": calendar2569,
+  "thai-44": thai44,
+  "energy-drink": energyDrink,
 };
