@@ -1,0 +1,89 @@
+{
+  "id": "lexus-five-facts",
+  "number": 18,
+  "language": "en",
+  "theme": "brand",
+  "style": "doodle",
+  "kicker": "Car facts",
+  "hook": "5 Lexus facts that sound *unreal*",
+  "emoji": "🚘",
+  "beats": [
+    {
+      "text": "Lexus began as Toyota's top-secret *project F1* in 1983.",
+      "emoji": "🤫"
+    },
+    {
+      "text": "Out of 219 ideas, the brand was almost called *Alexis*!",
+      "emoji": "🏷️"
+    },
+    {
+      "text": "In its first ad, *champagne glasses* stayed put at 145 mph!",
+      "emoji": "🥂"
+    },
+    {
+      "text": "Master craftsmen must fold an *origami cat* with their weaker hand!",
+      "emoji": "🐱"
+    }
+  ],
+  "reveal": "Lexus built a real, working *hoverboard*!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "Lexus UK Magazine; Lexus Pressroom; Lexus Europe; Wikipedia (Balance advertisement)",
+  "sfx": true,
+  "doodles": {
+    "hook": "lx-hook",
+    "beats": [
+      "secret-f1",
+      "name-alexis",
+      "champagne-tower",
+      "origami-cat"
+    ],
+    "reveal": "hoverboard"
+  },
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Five Lexus facts that sound unreal, but they're all true!",
+      "beats": [
+        "Number one. Lexus started in nineteen eighty-three as Toyota's top secret project, code-named F1, for Flagship One.",
+        "Number two. Out of two hundred and nineteen name ideas, the brand was almost called Alexis!",
+        "Number three. In its very first TV ad, a pyramid of champagne glasses sat on the hood while the car hit a hundred and forty-five miles per hour on rollers. Not a drop spilled!",
+        "Number four. To become a Takumi master craftsman, you must fold an origami cat with your weaker hand, in under ninety seconds!"
+      ],
+      "reveal": "And number five. In twenty fifteen, Lexus built a real, working hoverboard that floats on magnets! Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/lexus-five-facts/00-hook.mp3",
+        "seconds": 3.004
+      },
+      {
+        "src": "voiceover/lexus-five-facts/01-beat1.mp3",
+        "seconds": 7.262
+      },
+      {
+        "src": "voiceover/lexus-five-facts/02-beat2.mp3",
+        "seconds": 4.859
+      },
+      {
+        "src": "voiceover/lexus-five-facts/03-beat3.mp3",
+        "seconds": 10.475
+      },
+      {
+        "src": "voiceover/lexus-five-facts/04-beat4.mp3",
+        "seconds": 7.079
+      },
+      {
+        "src": "voiceover/lexus-five-facts/05-reveal.mp3",
+        "seconds": 6.374
+      },
+      {
+        "src": "voiceover/lexus-five-facts/06-outro.mp3",
+        "seconds": 1.75
+      }
+    ]
+  },
+  "caption": "5 Lexus facts that sound unreal 🚘🤯 #ohwow #lexus #carfacts #didyouknow #todayilearned"
+}

@@ -1020,6 +1020,78 @@ const energyDrink: React.FC<P> = ({ at }) => (
   </>
 );
 
+
+// ---- Episode 18: Lexus (generic drawings, no logos) ----
+const lxHook: React.FC<P> = ({ at }) => (
+  <>
+    <Hatch at={at} y={20} />
+    <Question at={at + 30} x={360} y={20} size={0.8} />
+  </>
+);
+
+const secretF1: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M70 170 L200 170 L230 200 L450 200 L450 450 L70 450 Z" at={at} dur={16} width={8} fill={GREY} />
+    <Stroke d="M110 260 L390 260 L390 345 L110 345 Z" at={at + 12} dur={8} width={7} color={MARKER} />
+    <Label x={250} y={316} at={at + 18} size={38} color={MARKER}>TOP SECRET</Label>
+    <Label x={260} y={420} at={at + 24} size={50}>project F1</Label>
+    <Label x={260} y={120} at={at + 30} size={64} color={MARKER}>1983</Label>
+  </>
+);
+
+const nameAlexis: React.FC<P> = ({ at }) => {
+  const names: [string, number][] = [["Vectre", 170], ["Verone", 240], ["Calibre", 310], ["Alexis", 390]];
+  return (
+    <>
+      <Stroke d={`${rrect(110, 110, 300, 340, 18)}`} at={at} dur={14} width={7} fill="#FFFFFF" />
+      {names.map(([n, y], i) => (
+        <Label key={n} x={260} y={y} at={at + 8 + i * 4} size={i === 3 ? 56 : 42} color={i === 3 ? MARKER : INK}>{n}</Label>
+      ))}
+      <Stroke d="M190 160 L330 160 M190 230 L330 230 M180 300 L340 300" at={at + 26} dur={6} width={6} />
+      <Stroke d="M150 370 Q260 320 370 370 Q390 420 260 420 Q130 420 150 370" at={at + 30} dur={10} width={6} color={MARKER} />
+      <Label x={260} y={510} at={at + 36} size={42}>219 name ideas</Label>
+    </>
+  );
+};
+
+const champagneTower: React.FC<P> = ({ at }) => {
+  const glass = (x: number, y: number) => `M${x - 18} ${y - 50} L${x + 18} ${y - 50} L${x + 10} ${y - 22} L${x} ${y - 18} L${x} ${y - 4} M${x - 12} ${y} L${x + 12} ${y} M${x - 10} ${y - 22} L${x - 18} ${y - 50}`;
+  const rows = [[0, 1, 2], [0.5, 1.5], [1]];
+  return (
+    <>
+      <Hatch at={at} x={10} y={80} />
+      {rows.map((r, ri) => r.map((c, ci) => (
+        <Stroke key={`${ri}-${ci}`} d={glass(200 + c * 50, 300 - ri * 56)} at={at + 18 + ri * 5 + ci * 2} dur={6} width={5} fill={MARKER} />
+      )))}
+      <Label x={260} y={110} at={at + 36} size={66} color={MARKER}>145 mph</Label>
+      <Label x={260} y={545} at={at + 40} size={40}>not a drop spilled!</Label>
+    </>
+  );
+};
+
+const origamiCat: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M140 200 L170 130 L210 190 L290 190 L330 130 L360 200 L360 300 L250 380 L140 300 Z" at={at} dur={18} width={8} fill="#FFFFFF" />
+    <Stroke d="M140 200 L360 200 M250 380 L250 200 M210 250 L215 250 M290 250 L295 250 M235 300 L250 315 L265 300" at={at + 14} dur={10} width={6} />
+    <Stroke d={`${circ(440, 110, 50)} M440 110 L440 76 M440 110 L466 126`} at={at + 22} dur={10} width={7} color={MARKER} fill="#FFFFFF" />
+    <Label x={440} y={205} at={at + 30} size={40} color={MARKER}>90 sec</Label>
+    <Label x={250} y={450} at={at + 34} size={40}>weaker hand!</Label>
+  </>
+);
+
+const hoverboard: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M60 450 L460 450" at={at} dur={8} width={8} />
+    <Stroke d="M70 470 L120 470 M170 470 L220 470 M270 470 L320 470 M370 470 L420 470" at={at + 4} dur={6} width={6} color={MARKER} />
+    <Stroke d="M90 300 Q90 270 130 270 L390 270 Q430 270 430 300 Q430 330 390 330 L130 330 Q90 330 90 300 Z" at={at + 10} dur={14} width={8} fill={GREY} />
+    <Stroke d="M150 290 Q170 280 190 290 M330 290 Q350 280 370 290" at={at + 18} dur={6} width={5} />
+    <Stroke d="M130 360 Q150 380 130 400 M260 360 Q280 380 260 400 M390 360 Q410 380 390 400" at={at + 22} dur={8} width={6} color={MARKER} />
+    <Stroke d="M150 250 Q140 230 150 210 M370 250 Q360 230 370 210" at={at + 26} dur={6} width={4} />
+    <Label x={260} y={150} at={at + 30} size={64} color={MARKER}>it floats!</Label>
+    <Label x={260} y={530} at={at + 36} size={40}>2015, magnets</Label>
+  </>
+);
+
 export const PROPS2: Record<string, React.FC<P>> = {
   jeans: ({ at }) => (
     <>
@@ -1122,4 +1194,10 @@ export const PROPS2: Record<string, React.FC<P>> = {
   "calendar-2569": calendar2569,
   "thai-44": thai44,
   "energy-drink": energyDrink,
+  "lx-hook": lxHook,
+  "secret-f1": secretF1,
+  "name-alexis": nameAlexis,
+  "champagne-tower": champagneTower,
+  "origami-cat": origamiCat,
+  hoverboard,
 };
