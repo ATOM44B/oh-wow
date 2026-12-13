@@ -1092,6 +1092,80 @@ const hoverboard: React.FC<P> = ({ at }) => (
   </>
 );
 
+
+// ---- Episode 19: Toyota Supra (generic drawings, no logos or film cars) ----
+/** A generic low sports coupe in side view. Spans x 50–470, y 250–410 at scale 1. */
+const Coupe: React.FC<P & { x?: number; y?: number; s?: number; body?: string }> = ({ at, x = 0, y = 0, s = 1, body = GREY }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <Stroke d="M50 370 L55 330 Q70 315 140 305 L215 262 Q260 250 320 262 L390 300 Q455 308 470 335 L470 370 Z" at={at} dur={16} width={8} fill={body} />
+    <Stroke d="M225 275 L265 268 L265 302 L170 304 Z M280 268 Q315 270 360 300 L280 302 Z" at={at + 10} dur={8} width={6} fill="#FFFFFF" />
+    <Stroke d={`${circ(135, 375, 34)} ${circ(385, 375, 34)} ${circ(135, 375, 12)} ${circ(385, 375, 12)}`} at={at + 14} dur={10} width={7} fill="#FFFFFF" />
+  </g>
+);
+
+const supraHook: React.FC<P> = ({ at }) => (
+  <>
+    <Coupe at={at} y={30} />
+    <Stroke d="M10 330 L40 330 M0 360 L35 360" at={at + 24} dur={6} width={6} color={MARKER} />
+    <Question at={at + 30} x={360} y={30} size={0.8} />
+  </>
+);
+
+const latinSupra: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${rrect(90, 250, 340, 130, 18)}`} at={at} dur={12} width={8} fill="#FFFFFF" />
+    <Label x={260} y={335} at={at + 10} size={80}>SUPRA</Label>
+    <Stroke d={arrow(260, 230, 260, 120)} at={at + 18} dur={8} width={8} color={MARKER} />
+    <Label x={260} y={95} at={at + 24} size={52} color={MARKER}>to go beyond</Label>
+    <Label x={260} y={450} at={at + 30} size={40}>(Latin)</Label>
+  </>
+);
+
+const celica1978: React.FC<P> = ({ at }) => (
+  <>
+    <Coupe at={at} x={10} y={30} s={0.5} />
+    <Label x={130} y={150} at={at + 18} size={38}>Celica</Label>
+    <Coupe at={at + 10} x={170} y={160} s={0.68} body={MARKER} />
+    <Label x={330} y={290} at={at + 26} size={44} color={MARKER}>Supra</Label>
+    <Stroke d={arrow(200, 230, 260, 290)} at={at + 30} dur={6} width={6} />
+    <Label x={260} y={90} at={at + 34} size={60} color={MARKER}>1978</Label>
+  </>
+);
+
+const gap17: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M50 320 L470 320" at={at} dur={12} width={8} />
+    <Stroke d={`${circ(70, 320, 18)} ${circ(450, 320, 18)}`} at={at + 8} dur={6} width={7} fill={MARKER} />
+    <Label x={70} y={390} at={at + 12} size={48}>2002</Label>
+    <Label x={450} y={390} at={at + 14} size={48}>2019</Label>
+    <Label x={260} y={290} at={at + 18} size={46}>z z z ...</Label>
+    <Label x={260} y={170} at={at + 24} size={80} color={MARKER}>17 years</Label>
+    <Label x={260} y={470} at={at + 30} size={40}>no new Supra!</Label>
+  </>
+);
+
+const twinCars: React.FC<P> = ({ at }) => (
+  <>
+    <Coupe at={at} x={-20} y={90} s={0.5} />
+    <Coupe at={at + 8} x={225} y={90} s={0.5} body={MARKER} />
+    <Label x={110} y={335} at={at + 18} size={40}>Toyota</Label>
+    <Label x={355} y={335} at={at + 20} size={40}>BMW</Label>
+    <Label x={232} y={290} at={at + 24} size={60} color={MARKER}>=</Label>
+    <Label x={260} y={110} at={at + 28} size={56} color={MARKER}>twins!</Label>
+    <Label x={260} y={430} at={at + 34} size={40}>made in Austria</Label>
+  </>
+);
+
+const auctionGavel: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M130 260 L260 130 L310 180 L180 310 Z" at={at} dur={12} width={8} fill={GREY} />
+    <Stroke d="M245 245 L420 420" at={at + 10} dur={8} width={14} />
+    <Stroke d={rrect(60, 420, 220, 50, 12)} at={at + 16} dur={8} width={7} fill={INK} />
+    <Label x={260} y={90} at={at + 26} size={68} color={MARKER}>$550,000</Label>
+    <Label x={410} y={250} at={at + 32} size={52}>SOLD!</Label>
+  </>
+);
+
 export const PROPS2: Record<string, React.FC<P>> = {
   jeans: ({ at }) => (
     <>
@@ -1200,4 +1274,10 @@ export const PROPS2: Record<string, React.FC<P>> = {
   "champagne-tower": champagneTower,
   "origami-cat": origamiCat,
   hoverboard,
+  "supra-hook": supraHook,
+  "latin-supra": latinSupra,
+  "celica-1978": celica1978,
+  "gap-17": gap17,
+  "twin-cars": twinCars,
+  "auction-gavel": auctionGavel,
 };
