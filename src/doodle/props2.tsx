@@ -1166,6 +1166,96 @@ const auctionGavel: React.FC<P> = ({ at }) => (
   </>
 );
 
+
+// ---- Episode 20: what is Bitcoin ----
+/** A generic coin with a hand-drawn "B" and two ticks (the public-domain bitcoin sign idea, no logo). */
+const Coin: React.FC<P & { cx?: number; cy?: number; r?: number }> = ({ at, cx = 260, cy = 270, r = 150 }) => (
+  <>
+    <Stroke d={circ(cx, cy, r)} at={at} dur={14} width={8} fill={MARKER} />
+    <Stroke d={circ(cx, cy, r * 0.8)} at={at + 8} dur={10} width={5} />
+    <Stroke
+      d={`M${cx - r * 0.25} ${cy - r * 0.45} L${cx - r * 0.25} ${cy + r * 0.45} M${cx - r * 0.25} ${cy - r * 0.45} L${cx + r * 0.08} ${cy - r * 0.45} Q${cx + r * 0.32} ${cy - r * 0.45} ${cx + r * 0.32} ${cy - r * 0.23} Q${cx + r * 0.32} ${cy} ${cx + r * 0.05} ${cy} L${cx - r * 0.25} ${cy} M${cx + r * 0.05} ${cy} L${cx + r * 0.12} ${cy} Q${cx + r * 0.4} ${cy} ${cx + r * 0.4} ${cy + r * 0.23} Q${cx + r * 0.4} ${cy + r * 0.45} ${cx + r * 0.12} ${cy + r * 0.45} L${cx - r * 0.25} ${cy + r * 0.45} M${cx - r * 0.12} ${cy - r * 0.6} L${cx - r * 0.12} ${cy - r * 0.45} M${cx + r * 0.05} ${cy - r * 0.6} L${cx + r * 0.05} ${cy - r * 0.45} M${cx - r * 0.12} ${cy + r * 0.45} L${cx - r * 0.12} ${cy + r * 0.6} M${cx + r * 0.05} ${cy + r * 0.45} L${cx + r * 0.05} ${cy + r * 0.6}`}
+      at={at + 14}
+      dur={16}
+      width={Math.max(5, r * 0.07)}
+      color="#FFFFFF"
+    />
+  </>
+);
+
+const btcHook: React.FC<P> = ({ at }) => (
+  <>
+    <Coin at={at} cx={240} cy={290} r={160} />
+    <Question at={at + 30} x={360} y={-10} size={0.8} />
+    <Label x={420} y={480} at={at + 34} size={44}>30 sec</Label>
+  </>
+);
+
+const noBank: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={rrect(40, 140, 170, 300, 26)} at={at} dur={12} width={8} fill={GREY} />
+    <Coin at={at + 8} cx={125} cy={280} r={60} />
+    <Stroke d={`M290 230 L400 170 L510 230 Z ${rect(300, 390, 200, 24)} M320 240 L320 390 M370 240 L370 390 M430 240 L430 390 M480 240 L480 390`} at={at + 18} dur={14} width={7} />
+    <Stroke d="M280 160 L515 430 M515 160 L280 430" at={at + 30} dur={10} width={12} color={MARKER} />
+    <Label x={125} y={500} at={at + 36} size={44}>digital</Label>
+    <Label x={400} y={500} at={at + 40} size={44}>no bank!</Label>
+  </>
+);
+
+const ledgerChain: React.FC<P> = ({ at }) => (
+  <>
+    {[0, 1, 2].map((i) => {
+      const x = 20 + i * 172;
+      return (
+        <React.Fragment key={i}>
+          <Stroke d={rrect(x, 190, 140, 160, 14)} at={at + i * 8} dur={10} width={7} fill={i === 2 ? MARKER : GREY} />
+          <Stroke d={`M${x + 22} 235 L${x + 118} 235 M${x + 22} 270 L${x + 118} 270 M${x + 22} 305 L${x + 90} 305`} at={at + i * 8 + 6} dur={8} width={5} />
+          {i < 2 ? <Stroke d={`${circ(x + 156, 255, 14)} ${circ(x + 156, 285, 14)}`} at={at + i * 8 + 10} dur={8} width={6} /> : null}
+        </React.Fragment>
+      );
+    })}
+    <Label x={260} y={120} at={at + 32} size={64} color={MARKER}>blockchain</Label>
+    <Label x={260} y={440} at={at + 38} size={42}>a public list of payments</Label>
+  </>
+);
+
+const Monitor = (x: number, y: number) => `${rrect(x, y, 130, 95, 10)} M${x + 65} ${y + 95} L${x + 65} ${y + 120} M${x + 35} ${y + 122} L${x + 95} ${y + 122}`;
+const miningPcs: React.FC<P> = ({ at }) => (
+  <>
+    {[0, 1, 2].map((i) => (
+      <React.Fragment key={i}>
+        <Stroke d={Monitor(25 + i * 170, 250)} at={at + i * 6} dur={10} width={7} fill={GREY} />
+        <Stroke d={`M${60 + i * 170} 300 L${85 + i * 170} 322 L${125 + i * 170} 275`} at={at + 18 + i * 4} dur={6} width={9} color={MARKER} />
+      </React.Fragment>
+    ))}
+    <Coin at={at + 26} cx={110} cy={140} r={55} />
+    <Coin at={at + 30} cx={240} cy={110} r={55} />
+    <Label x={400} y={135} at={at + 36} size={52} color={MARKER}>+ new!</Label>
+    <Label x={260} y={470} at={at + 40} size={46}>"mining"</Label>
+  </>
+);
+
+const coin21m: React.FC<P> = ({ at }) => (
+  <>
+    {[0, 1, 2, 3, 4, 5].map((i) => (
+      <Stroke key={i} d={`M150 ${430 - i * 40} Q260 ${470 - i * 40} 370 ${430 - i * 40} L370 ${400 - i * 40} Q260 ${360 - i * 40} 150 ${400 - i * 40} Z`} at={at + i * 4} dur={8} width={6} fill={i % 2 ? GREY : MARKER} />
+    ))}
+    <Label x={260} y={110} at={at + 30} size={70} color={MARKER}>21,000,000</Label>
+    <Label x={450} y={215} at={at + 36} size={46}>MAX</Label>
+  </>
+);
+
+const satoshiMystery: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${circ(260, 200, 80)}`} at={at} dur={12} width={8} fill={GREY} />
+    <Stroke d="M170 210 Q170 90 260 90 Q350 90 350 210 L370 300 Q260 270 150 300 Z" at={at + 8} dur={14} width={8} fill={INK} />
+    <Label x={260} y={235} at={at + 20} size={90} color="#FFFFFF">?</Label>
+    <Stroke d="M200 300 Q260 280 320 300 L360 440 L160 440 Z" at={at + 16} dur={12} width={8} fill={INK} />
+    <Label x={260} y={500} at={at + 30} size={44} color={MARKER}>Satoshi Nakamoto</Label>
+    <Label x={90} y={110} at={at + 36} size={48}>who??</Label>
+  </>
+);
+
 export const PROPS2: Record<string, React.FC<P>> = {
   jeans: ({ at }) => (
     <>
@@ -1280,4 +1370,10 @@ export const PROPS2: Record<string, React.FC<P>> = {
   "gap-17": gap17,
   "twin-cars": twinCars,
   "auction-gavel": auctionGavel,
+  "btc-hook": btcHook,
+  "no-bank": noBank,
+  "ledger-chain": ledgerChain,
+  "mining-pcs": miningPcs,
+  "coin-21m": coin21m,
+  "satoshi-mystery": satoshiMystery,
 };
