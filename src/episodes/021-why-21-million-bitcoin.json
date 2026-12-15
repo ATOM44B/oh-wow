@@ -1,0 +1,89 @@
+{
+  "id": "why-21-million-bitcoin",
+  "number": 21,
+  "language": "en",
+  "theme": "brand",
+  "style": "doodle",
+  "kicker": "In 30 seconds",
+  "hook": "Why only *21 million* bitcoins?",
+  "emoji": "🧮",
+  "beats": [
+    {
+      "text": "At the start, every new block paid *50 bitcoins*.",
+      "emoji": "🧱"
+    },
+    {
+      "text": "Every 210,000 blocks, that reward is *cut in half*.",
+      "emoji": "✂️"
+    },
+    {
+      "text": "50 + 25 + 12.5… halved forever only adds up to *100*.",
+      "emoji": "➗"
+    },
+    {
+      "text": "210,000 blocks × 100 = *21,000,000* bitcoins!",
+      "emoji": "🟰"
+    }
+  ],
+  "reveal": "The very last bitcoin arrives around *2140*!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "Bitcoin Core source code; Blockstream; Bitcoin Wiki; CoinGecko",
+  "sfx": true,
+  "doodles": {
+    "hook": "math-hook",
+    "beats": [
+      "block-50",
+      "halving-bars",
+      "sum-100",
+      "times-100"
+    ],
+    "reveal": "year-2140"
+  },
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Why only twenty-one million bitcoins? Here's the math!",
+      "beats": [
+        "When Bitcoin started, every new block paid fifty bitcoins.",
+        "Every two hundred ten thousand blocks, about four years, that reward is cut in half.",
+        "Fifty, plus twenty-five, plus twelve and a half... halve it forever, and it only adds up to one hundred.",
+        "So two hundred ten thousand, times one hundred, equals twenty-one million!"
+      ],
+      "reveal": "And the very last bitcoin should be mined around the year twenty-one forty! Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/why-21-million-bitcoin/00-hook.mp3",
+        "seconds": 2.795
+      },
+      {
+        "src": "voiceover/why-21-million-bitcoin/01-beat1.mp3",
+        "seconds": 3.213
+      },
+      {
+        "src": "voiceover/why-21-million-bitcoin/02-beat2.mp3",
+        "seconds": 4.415
+      },
+      {
+        "src": "voiceover/why-21-million-bitcoin/03-beat3.mp3",
+        "seconds": 5.486
+      },
+      {
+        "src": "voiceover/why-21-million-bitcoin/04-beat4.mp3",
+        "seconds": 3.971
+      },
+      {
+        "src": "voiceover/why-21-million-bitcoin/05-reveal.mp3",
+        "seconds": 4.284
+      },
+      {
+        "src": "voiceover/why-21-million-bitcoin/06-outro.mp3",
+        "seconds": 1.75
+      }
+    ]
+  },
+  "caption": "Why can only 21 million bitcoins exist? The math in 30 seconds 🧮 #ohwow #bitcoin #crypto #math #didyouknow"
+}

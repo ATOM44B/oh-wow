@@ -365,5 +365,22 @@
     "video": "videos/020-what-is-bitcoin.mp4",
     "youtube": "https://youtube.com/shorts/Tfp4-vfO-dE",
     "scheduled": "2026-12-15T18:00:00+07:00"
+  },
+  {
+    "file": "021-why-21-million-bitcoin.mp4",
+    "title": "Why Only 21 Million Bitcoin? The Math in 30 Seconds 🧮",
+    "description": "Why can only 21 million bitcoins ever exist? Here's the math in 30 seconds 🧮\n\n1️⃣ When Bitcoin started in 2009, every new block paid miners 50 bitcoins.\n2️⃣ Every 210,000 blocks (about 4 years), that reward is cut in half: 50 → 25 → 12.5 → 6.25 → 3.125…\n3️⃣ 50 + 25 + 12.5 + … halved forever only adds up to 100.\n4️⃣ 210,000 blocks × 100 = 21,000,000 bitcoins!\n5️⃣ The very last bitcoin should be mined around the year 2140 🤯\n\nBonus: because rewards are rounded to the smallest unit (1 satoshi), the real total is a tiny bit under 21 million: about 20,999,999.98.\n\nJust facts, not financial advice.\nSources: Bitcoin Core source code, Blockstream, Bitcoin Wiki, CoinGecko\n\nFollow Oh Wow! for a new everyday fact every day 🧡\n\n#Shorts #OhWow #Bitcoin #Crypto #Math #DidYouKnow #TodayILearned #OhWowFacts",
+    "tags": [
+      "why 21 million bitcoin",
+      "bitcoin supply",
+      "bitcoin halving",
+      "bitcoin math",
+      "21 million bitcoin",
+      "bitcoin explained",
+      "bitcoin 2140",
+      "crypto for beginners",
+      "oh wow"
+    ],
+    "video": "videos/021-why-21-million-bitcoin.mp4"
   }
 ]

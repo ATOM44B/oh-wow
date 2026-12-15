@@ -1256,6 +1256,88 @@ const satoshiMystery: React.FC<P> = ({ at }) => (
   </>
 );
 
+
+// ---- Episode 21: why only 21 million bitcoins ----
+const mathHook: React.FC<P> = ({ at }) => (
+  <>
+    <Coin at={at} cx={200} cy={300} r={130} />
+    <Label x={260} y={110} at={at + 26} size={66} color={MARKER}>21,000,000</Label>
+    <Question at={at + 32} x={340} y={150} size={0.7} />
+  </>
+);
+
+const block50: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${rect(60, 220, 180, 180)} M60 220 L110 170 L290 170 L240 220 M240 400 L290 350 L290 170`} at={at} dur={14} width={8} fill={GREY} />
+    <Label x={150} y={325} at={at + 12} size={44}>block</Label>
+    <Stroke d={arrow(300, 290, 360, 290)} at={at + 18} dur={6} width={7} />
+    <Coin at={at + 22} cx={430} cy={290} r={70} />
+    <Label x={430} y={420} at={at + 32} size={64} color={MARKER}>50</Label>
+    <Label x={260} y={110} at={at + 36} size={44}>reward per block</Label>
+  </>
+);
+
+const halvingBars: React.FC<P> = ({ at }) => {
+  const vals = ["50", "25", "12.5", "6.25"];
+  return (
+    <>
+      {vals.map((v, i) => {
+        const h = 260 / Math.pow(2, i);
+        const x = 40 + i * 120;
+        return (
+          <React.Fragment key={v}>
+            <Stroke d={rect(x, 420 - h, 90, h)} at={at + i * 8} dur={8} width={7} fill={i === 0 ? MARKER : GREY} />
+            <Label x={x + 45} y={405 - h} at={at + i * 8 + 6} size={40}>{v}</Label>
+          </React.Fragment>
+        );
+      })}
+      <Label x={260} y={480} at={at + 40} size={40}>every 210,000 blocks</Label>
+      <Label x={340} y={225} at={at + 34} size={40} color={MARKER}>half, half, half…</Label>
+    </>
+  );
+};
+
+const sum100: React.FC<P> = ({ at }) => {
+  const parts: React.ReactNode[] = [];
+  let x = 40;
+  let w = 220;
+  for (let i = 0; i < 6; i++) {
+    parts.push(<Stroke key={i} d={rect(x, 200, w, 200)} at={at + i * 5} dur={6} width={6} fill={i % 2 ? GREY : MARKER} />);
+    x += w;
+    w /= 2;
+  }
+  return (
+    <>
+      <Stroke d={rect(40, 200, 440, 200)} at={at} dur={10} width={9} />
+      {parts}
+      <Label x={150} y={315} at={at + 14} size={52} color="#FFFFFF">50</Label>
+      <Label x={315} y={315} at={at + 18} size={40}>25</Label>
+      <Label x={260} y={140} at={at + 32} size={72} color={MARKER}>= 100</Label>
+      <Label x={260} y={470} at={at + 38} size={40}>never more than 100!</Label>
+    </>
+  );
+};
+
+const times100: React.FC<P> = ({ at }) => (
+  <>
+    <Label x={260} y={140} at={at} size={72}>210,000</Label>
+    <Label x={260} y={240} at={at + 10} size={72}>× 100</Label>
+    <Stroke d="M80 280 L440 280" at={at + 18} dur={8} width={9} />
+    <Label x={260} y={380} at={at + 24} size={80} color={MARKER}>21,000,000</Label>
+    <Label x={260} y={460} at={at + 32} size={40}>bitcoins, max!</Label>
+  </>
+);
+
+const year2140: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={rrect(70, 150, 260, 280, 20)} at={at} dur={12} width={8} fill={GREY} />
+    <Stroke d={`${rect(70, 150, 260, 70)} M130 130 L130 170 M270 130 L270 170`} at={at + 8} dur={10} width={8} fill={MARKER} />
+    <Label x={200} y={350} at={at + 16} size={84}>2140</Label>
+    <Coin at={at + 24} cx={430} cy={310} r={65} />
+    <Label x={435} y={210} at={at + 34} size={40}>last one!</Label>
+  </>
+);
+
 export const PROPS2: Record<string, React.FC<P>> = {
   jeans: ({ at }) => (
     <>
@@ -1376,4 +1458,10 @@ export const PROPS2: Record<string, React.FC<P>> = {
   "mining-pcs": miningPcs,
   "coin-21m": coin21m,
   "satoshi-mystery": satoshiMystery,
+  "math-hook": mathHook,
+  "block-50": block50,
+  "halving-bars": halvingBars,
+  "sum-100": sum100,
+  "times-100": times100,
+  "year-2140": year2140,
 };
