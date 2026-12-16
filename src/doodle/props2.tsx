@@ -1338,6 +1338,77 @@ const year2140: React.FC<P> = ({ at }) => (
   </>
 );
 
+
+// ---- Episode 22: Lexus LFA ----
+const lfaHook: React.FC<P> = ({ at }) => (
+  <>
+    <Coupe at={at} y={30} body={MARKER} />
+    <Stroke d="M10 330 L40 330 M0 360 L35 360 M5 390 L38 390" at={at + 24} dur={6} width={6} color={MARKER} />
+    <Label x={260} y={120} at={at + 28} size={76}>LFA</Label>
+    <Label x={430} y={200} at={at + 34} size={44} color={MARKER}>V10</Label>
+  </>
+);
+
+const only500: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${circ(260, 250, 150)}`} at={at} dur={14} width={9} fill={MARKER} />
+    <Stroke d="M180 385 L150 480 L200 455 L230 495 L245 400 M340 385 L370 480 L320 455 L290 495 L275 400" at={at + 10} dur={10} width={7} fill={GREY} />
+    <Label x={260} y={225} at={at + 16} size={44} color="#FFFFFF">only</Label>
+    <Label x={260} y={300} at={at + 20} size={96} color="#FFFFFF">500</Label>
+    <Label x={260} y={70} at={at + 28} size={42}>2010 – 2012</Label>
+  </>
+);
+
+const musicTeam: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${rect(40, 300, 260, 110)} M73 300 L73 410 M106 300 L106 410 M139 300 L139 410 M172 300 L172 410 M205 300 L205 410 M238 300 L238 410 M271 300 L271 410`} at={at} dur={14} width={7} fill="#FFFFFF" />
+    <Stroke d={`${rect(62, 300, 20, 62)} ${rect(95, 300, 20, 62)} ${rect(161, 300, 20, 62)} ${rect(194, 300, 20, 62)} ${rect(227, 300, 20, 62)}`} at={at + 8} dur={8} width={5} fill={INK} />
+    <Stroke d={`${rrect(330, 270, 150, 90, 14)} M480 300 L510 300 M480 330 L510 330`} at={at + 14} dur={10} width={7} fill={GREY} />
+    <Label x={405} y={330} at={at + 18} size={44}>V10</Label>
+    <Stroke d="M150 240 L150 150 L200 140 L200 225 M150 240 m-18 0 a18 14 0 1 0 36 0 a18 14 0 1 0 -36 0 M200 225 m-18 0 a18 14 0 1 0 36 0 a18 14 0 1 0 -36 0" at={at + 22} dur={10} width={7} color={MARKER} />
+    <Stroke d="M330 200 Q360 170 390 200 Q420 230 450 200" at={at + 28} dur={8} width={7} color={MARKER} />
+    <Label x={260} y={480} at={at + 34} size={42}>tuned like music</Label>
+  </>
+);
+
+const carbonLoom: React.FC<P> = ({ at }) => {
+  const lines: string[] = [];
+  for (let i = 0; i <= 8; i++) { lines.push(`M${120 + i * 35} 150 L${120 + i * 35} 430`); lines.push(`M120 ${150 + i * 35} L400 ${150 + i * 35}`); }
+  return (
+    <>
+      <Stroke d={rect(100, 130, 320, 320)} at={at} dur={10} width={9} fill={GREY} />
+      <Stroke d={lines.join(' ')} at={at + 6} dur={18} width={5} color={INK} />
+      <Stroke d="M60 160 L100 160 M60 420 L100 420 M420 160 L460 160 M420 420 L460 420" at={at + 20} dur={6} width={8} color={MARKER} />
+      <Label x={260} y={90} at={at + 26} size={52} color={MARKER}>carbon fiber</Label>
+      <Label x={260} y={500} at={at + 32} size={42}>woven like cloth</Label>
+    </>
+  );
+};
+
+const price375: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M80 200 L150 130 L460 130 L460 330 L150 330 Z" at={at} dur={14} width={8} fill={MARKER} />
+    <Stroke d={circ(150, 230, 16)} at={at + 8} dur={6} width={6} fill="#FFFFFF" />
+    <Stroke d="M134 230 Q60 260 40 360" at={at + 12} dur={8} width={5} />
+    <Label x={315} y={250} at={at + 16} size={56} color="#FFFFFF">$375,000</Label>
+    <Label x={300} y={420} at={at + 26} size={44}>brand new, in the US</Label>
+  </>
+);
+
+const digitalTach: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${circ(170, 270, 130)}`} at={at} dur={14} width={8} fill={GREY} />
+    <Stroke d="M80 340 A110 110 0 1 1 260 340" at={at + 6} dur={10} width={6} />
+    <Stroke d="M170 270 L95 320" at={at + 12} dur={6} width={8} color={INK} />
+    <Label x={170} y={235} at={at + 16} size={48} color={MARKER}>?!</Label>
+    <Stroke d={rrect(330, 200, 160, 120, 14)} at={at + 18} dur={10} width={8} fill={INK} />
+    <Label x={410} y={278} at={at + 24} size={52} color={MARKER}>9000</Label>
+    <Label x={410} y={380} at={at + 28} size={48}>0.6 sec</Label>
+    <Stroke d={arrow(290, 260, 325, 260)} at={at + 30} dur={6} width={7} color={MARKER} />
+    <Label x={260} y={480} at={at + 34} size={42}>so they went digital!</Label>
+  </>
+);
+
 export const PROPS2: Record<string, React.FC<P>> = {
   jeans: ({ at }) => (
     <>
@@ -1464,4 +1535,10 @@ export const PROPS2: Record<string, React.FC<P>> = {
   "sum-100": sum100,
   "times-100": times100,
   "year-2140": year2140,
+  "lfa-hook": lfaHook,
+  "only-500": only500,
+  "music-team": musicTeam,
+  "carbon-loom": carbonLoom,
+  "price-375k": price375,
+  "digital-tach": digitalTach,
 };

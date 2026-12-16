@@ -1,0 +1,89 @@
+{
+  "id": "lexus-lfa-five-facts",
+  "number": 22,
+  "language": "en",
+  "theme": "brand",
+  "style": "doodle",
+  "kicker": "Car facts",
+  "hook": "5 Lexus LFA facts you'll *love*",
+  "emoji": "🏁",
+  "beats": [
+    {
+      "text": "Only *500* LFAs were ever built.",
+      "emoji": "🔢"
+    },
+    {
+      "text": "Yamaha's *music team* tuned its V10 sound.",
+      "emoji": "🎹"
+    },
+    {
+      "text": "Its carbon body used Toyota's *loom-making* skills.",
+      "emoji": "🧵"
+    },
+    {
+      "text": "New, it cost about *$375,000* in the US.",
+      "emoji": "💰"
+    }
+  ],
+  "reveal": "It revs so fast a *needle couldn't keep up*!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "Toyota Global Newsroom; Lexus UK Media; Autoblog; Popular Science; Cars.com; CarBuzz",
+  "sfx": true,
+  "doodles": {
+    "hook": "lfa-hook",
+    "beats": [
+      "only-500",
+      "music-team",
+      "carbon-loom",
+      "price-375k"
+    ],
+    "reveal": "digital-tach"
+  },
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Five Lexus LFA facts you're going to love!",
+      "beats": [
+        "Number one. Only five hundred LFAs were ever built, between twenty ten and twenty twelve.",
+        "Number two. Yamaha helped build its V10, and Yamaha's musical instrument experts tuned how it sounds!",
+        "Number three. Toyota started out making weaving looms, and it used that weaving know-how to build the LFA's carbon fiber body.",
+        "Number four. Brand new in America, it cost about three hundred seventy-five thousand dollars."
+      ],
+      "reveal": "And number five. Its V10 revs from idle to nine thousand r p m in just zero point six seconds. That's so fast, a normal needle couldn't keep up, so Lexus gave it a digital rev counter! Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/lexus-lfa-five-facts/00-hook.mp3",
+        "seconds": 2.09
+      },
+      {
+        "src": "voiceover/lexus-lfa-five-facts/01-beat1.mp3",
+        "seconds": 4.963
+      },
+      {
+        "src": "voiceover/lexus-lfa-five-facts/02-beat2.mp3",
+        "seconds": 5.982
+      },
+      {
+        "src": "voiceover/lexus-lfa-five-facts/03-beat3.mp3",
+        "seconds": 7.184
+      },
+      {
+        "src": "voiceover/lexus-lfa-five-facts/04-beat4.mp3",
+        "seconds": 5.094
+      },
+      {
+        "src": "voiceover/lexus-lfa-five-facts/05-reveal.mp3",
+        "seconds": 12.591
+      },
+      {
+        "src": "voiceover/lexus-lfa-five-facts/06-outro.mp3",
+        "seconds": 1.75
+      }
+    ]
+  },
+  "caption": "5 Lexus LFA facts you'll love 🏁🤯 #ohwow #lexuslfa #lexus #carfacts #didyouknow"
+}
