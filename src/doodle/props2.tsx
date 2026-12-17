@@ -1409,6 +1409,85 @@ const digitalTach: React.FC<P> = ({ at }) => (
   </>
 );
 
+
+// ---- Episode 23: iPhone ----
+const PURPLE = "#7B3FE4";
+/** A generic touchscreen phone (no logos). */
+const Phone: React.FC<P & { x?: number; y?: number; w?: number; h?: number; screen?: string }> = ({ at, x = 170, y = 80, w = 180, h = 360, screen = "#FFFFFF" }) => (
+  <>
+    <Stroke d={rrect(x, y, w, h, 30)} at={at} dur={12} width={8} fill={INK} />
+    <Stroke d={rrect(x + 12, y + 40, w - 24, h - 90, 8)} at={at + 6} dur={8} width={4} fill={screen} />
+    <Stroke d={circ(x + w / 2, y + h - 25, 12)} at={at + 10} dur={5} width={4} color="#FFFFFF" />
+  </>
+);
+
+const iphoneHook: React.FC<P> = ({ at }) => (
+  <>
+    <Phone at={at} x={150} y={90} w={190} h={380} />
+    <Question at={at + 22} x={350} y={10} size={0.8} />
+    <Label x={245} y={300} at={at + 18} size={60} color={MARKER}>5</Label>
+  </>
+);
+
+const projectPurple: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M60 170 L200 170 L230 200 L460 200 L460 440 L60 440 Z" at={at} dur={14} width={8} fill={GREY} />
+    <Stroke d={rect(120, 250, 280, 70)} at={at + 10} dur={8} width={7} fill="#FFFFFF" />
+    <Label x={260} y={300} at={at + 16} size={50} color={PURPLE}>PURPLE</Label>
+    <Stroke d={`M110 350 L410 420 M110 420 L410 350`} at={at + 22} dur={4} width={0} />
+    <Label x={260} y={390} at={at + 22} size={40} color={MARKER}>TOP SECRET</Label>
+    <Label x={260} y={110} at={at + 28} size={44}>code name</Label>
+  </>
+);
+
+const keysScratch: React.FC<P> = ({ at }) => (
+  <>
+    <Phone at={at} x={50} y={100} w={160} h={320} />
+    <Stroke d="M80 180 L170 230 M75 260 L180 300 M100 330 L160 210" at={at + 14} dur={8} width={4} color={MARKER} />
+    <Stroke d={`${circ(320, 170, 30)} M342 192 L410 260 L395 275 M385 250 L370 265`} at={at + 18} dur={10} width={7} />
+    <Stroke d={arrow(240, 360, 320, 360)} at={at + 26} dur={6} width={8} color={MARKER} />
+    <Stroke d={rrect(340, 290, 130, 150, 18)} at={at + 30} dur={10} width={7} fill="#E8F4FF" />
+    <Stroke d="M360 310 L400 350 M390 305 L450 365" at={at + 36} dur={6} width={5} color="#FFFFFF" />
+    <Label x={405} y={480} at={at + 38} size={44} color={MARKER}>glass!</Label>
+    <Label x={130} y={480} at={at + 34} size={40}>plastic</Label>
+  </>
+);
+
+const noAppStore: React.FC<P> = ({ at }) => {
+  const icons: string[] = [];
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) icons.push(rrect(108 + c * 38, 150 + r * 42, 28, 28, 6));
+  return (
+    <>
+      <Phone at={at} x={90} y={100} w={150} h={320} />
+      <Stroke d={icons.join(' ')} at={at + 12} dur={10} width={4} fill={GREY} />
+      <Stroke d={rrect(275, 180, 225, 110, 20)} at={at + 18} dur={10} width={7} fill="#FFFFFF" />
+      <Label x={388} y={248} at={at + 22} size={38}>App Store</Label>
+      <Stroke d="M265 170 L510 300 M510 170 L265 300" at={at + 28} dur={8} width={10} color={MARKER} />
+      <Label x={395} y={365} at={at + 32} size={40}>came in 2008</Label>
+    </>
+  );
+};
+
+const threeBillion: React.FC<P> = ({ at }) => (
+  <>
+    {[0, 1, 2, 3, 4].map((i) => (
+      <Stroke key={i} d={rrect(30 + i * 26, 220 - i * 18, 110, 210, 18)} at={at + i * 4} dur={8} width={6} fill={i % 2 ? GREY : INK} />
+    ))}
+    <Label x={365} y={260} at={at + 26} size={48} color={MARKER}>3 billion</Label>
+    <Label x={365} y={322} at={at + 32} size={42}>sold!</Label>
+    <Label x={230} y={480} at={at + 36} size={40}>3,000,000,000</Label>
+  </>
+);
+
+const clock941: React.FC<P> = ({ at }) => (
+  <>
+    <Phone at={at} x={150} y={70} w={220} h={420} />
+    <Label x={260} y={220} at={at + 18} size={84}>9:41</Label>
+    <Label x={260} y={270} at={at + 24} size={24}>Tuesday, Jan 9</Label>
+    <Stroke d={`${circ(75, 130, 50)} M75 130 L75 95 M75 130 L103 130`} at={at + 28} dur={10} width={6} color={MARKER} />
+  </>
+);
+
 export const PROPS2: Record<string, React.FC<P>> = {
   jeans: ({ at }) => (
     <>
@@ -1541,4 +1620,10 @@ export const PROPS2: Record<string, React.FC<P>> = {
   "carbon-loom": carbonLoom,
   "price-375k": price375,
   "digital-tach": digitalTach,
+  "iphone-hook": iphoneHook,
+  "project-purple": projectPurple,
+  "keys-scratch": keysScratch,
+  "no-app-store": noAppStore,
+  "three-billion": threeBillion,
+  "clock-941": clock941,
 };

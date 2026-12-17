@@ -1,0 +1,89 @@
+{
+  "id": "iphone-five-facts",
+  "number": 23,
+  "language": "en",
+  "theme": "brand",
+  "style": "doodle",
+  "kicker": "Tech facts",
+  "hook": "5 iPhone facts you'll *love*",
+  "emoji": "📱",
+  "beats": [
+    {
+      "text": "Its top-secret code name was *Project Purple*.",
+      "emoji": "🟣"
+    },
+    {
+      "text": "Keys scratched the plastic screen, so it got *glass*.",
+      "emoji": "🔑"
+    },
+    {
+      "text": "The first iPhone had *no App Store*.",
+      "emoji": "🚫"
+    },
+    {
+      "text": "Apple has sold over *3 billion* iPhones.",
+      "emoji": "📈"
+    }
+  ],
+  "reveal": "Apple ads show *9:41*, near the moment it was revealed!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "Fortune; Corning; The New York Times via Daring Fireball; Apple Newsroom; MacRumors; 9to5Mac; Business Insider; SlashGear",
+  "sfx": true,
+  "doodles": {
+    "hook": "iphone-hook",
+    "beats": [
+      "project-purple",
+      "keys-scratch",
+      "no-app-store",
+      "three-billion"
+    ],
+    "reveal": "clock-941"
+  },
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Five iPhone facts you're going to love!",
+      "beats": [
+        "Number one. While it was being built, the iPhone's top-secret code name was Project Purple.",
+        "Number two. The prototype had a plastic screen. Steve Jobs found it scratched by the keys in his pocket, so just before launch, Apple switched to glass!",
+        "Number three. The first iPhone had no App Store. It only arrived a year later, in two thousand eight, with five hundred apps.",
+        "Number four. Apple has now sold more than three billion iPhones!"
+      ],
+      "reveal": "And number five. Ever noticed the phones in Apple's ads almost always show nine forty-one? It's a nod to the first iPhone's big reveal on stage, at about that time in the morning! Oh wow!",
+      "outro": "Follow Oh Wow for a new one every day!"
+    },
+    "clips": [
+      {
+        "src": "voiceover/iphone-five-facts/00-hook.mp3",
+        "seconds": 1.698
+      },
+      {
+        "src": "voiceover/iphone-five-facts/01-beat1.mp3",
+        "seconds": 4.911
+      },
+      {
+        "src": "voiceover/iphone-five-facts/02-beat2.mp3",
+        "seconds": 8.411
+      },
+      {
+        "src": "voiceover/iphone-five-facts/03-beat3.mp3",
+        "seconds": 6.896
+      },
+      {
+        "src": "voiceover/iphone-five-facts/04-beat4.mp3",
+        "seconds": 3.5
+      },
+      {
+        "src": "voiceover/iphone-five-facts/05-reveal.mp3",
+        "seconds": 11.389
+      },
+      {
+        "src": "voiceover/iphone-five-facts/06-outro.mp3",
+        "seconds": 1.75
+      }
+    ]
+  },
+  "caption": "5 iPhone facts you'll love 📱🤯 #ohwow #iphone #apple #techfacts #didyouknow"
+}
