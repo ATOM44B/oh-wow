@@ -1,0 +1,80 @@
+{
+  "id": "digital-camera-sensor",
+  "number": 25,
+  "language": "en",
+  "theme": "brand",
+  "style": "classic",
+  "scene3d": "camera-sensor",
+  "kicker": "Inside your camera",
+  "hook": "How a camera turns light into a *file*",
+  "emoji": "📷",
+  "beats": [
+    {
+      "text": "Light hits the *image sensor*, a grid of tiny photosites.",
+      "emoji": "🔲"
+    },
+    {
+      "text": "Each photosite turns light into *electric charge*.",
+      "emoji": "⚡"
+    },
+    {
+      "text": "A converter turns every charge into a *number*.",
+      "emoji": "🔢"
+    },
+    {
+      "text": "The processor saves them as *1s and 0s*.",
+      "emoji": "💾"
+    }
+  ],
+  "reveal": "Each photosite sees one colour, and half see *green*!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "MIT CSAIL; Fujifilm; HowStuffWorks; RED; Fstoppers",
+  "sfx": true,
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "How does your camera turn light into a digital photo? Let's zoom inside!",
+      "beats": [
+        "Light comes in through the lens and lands on the image sensor, a grid of millions of tiny light buckets called photosites.",
+        "Each photosite turns the light it catches into a tiny electric charge. More light, more charge.",
+        "A converter then turns every charge into a number. Your photo is now millions of numbers!",
+        "The camera's processor turns those numbers into colours, and saves them as a file of ones and zeros on your memory card."
+      ],
+      "reveal": "And here's the wild part. Each photosite only sees red, green or blue, and half of them see green, because our eyes are most sensitive to green! Oh wow!",
+      "outro": "Follow Oh Wow! for a new fact every day."
+    },
+    "clips": [
+      {
+        "src": "voiceover/digital-camera-sensor/00-hook.mp3",
+        "seconds": 3.762
+      },
+      {
+        "src": "voiceover/digital-camera-sensor/01-beat1.mp3",
+        "seconds": 6.818
+      },
+      {
+        "src": "voiceover/digital-camera-sensor/02-beat2.mp3",
+        "seconds": 5.669
+      },
+      {
+        "src": "voiceover/digital-camera-sensor/03-beat3.mp3",
+        "seconds": 5.068
+      },
+      {
+        "src": "voiceover/digital-camera-sensor/04-beat4.mp3",
+        "seconds": 6.635
+      },
+      {
+        "src": "voiceover/digital-camera-sensor/05-reveal.mp3",
+        "seconds": 9.169
+      },
+      {
+        "src": "voiceover/digital-camera-sensor/06-outro.mp3",
+        "seconds": 2.011
+      }
+    ]
+  },
+  "caption": "How does a camera turn light into a digital file? 📷🤯 #ohwow #camera #photography #howitworks #didyouknow"
+}

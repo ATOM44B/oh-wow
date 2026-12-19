@@ -480,5 +480,23 @@
       "3d animation"
     ],
     "video": "videos/024-airplane-window-hole-3d.mp4"
+  },
+  {
+    "file": "025-digital-camera-sensor-3d.mp4",
+    "title": "How Your Camera Turns Light Into a File, in 3D 📷 Oh Wow!",
+    "description": "How does a digital camera turn light into a photo file? Let's zoom inside, in 3D 📷\n\n🔲 Light from the lens hits the image sensor, a grid of millions of tiny photosites.\n⚡ Each photosite turns the light it catches into electric charge: more light, more charge.\n🔢 An analog-to-digital converter turns every charge into a number.\n💾 The processor turns those numbers into a picture and saves it as 1s and 0s on your memory card.\n\n🟩 Oh wow: each photosite sees only one colour through a tiny filter, and half of them see green, because our eyes are most sensitive to green 🤯\n\nDid you know your camera sees mostly green? Tell us in the comments 👇\n\nA new Oh Wow! fact every day. Subscribe so you don't miss one 👀\n\nSources: MIT CSAIL; Fujifilm; HowStuffWorks; RED; Fstoppers\n\n#ohwow #camera #photography #howitworks #didyouknow #shorts",
+    "tags": [
+      "oh wow",
+      "camera",
+      "digital camera",
+      "image sensor",
+      "photography",
+      "how it works",
+      "bayer filter",
+      "did you know",
+      "3d animation",
+      "shorts"
+    ],
+    "video": "videos/025-digital-camera-sensor-3d.mp4"
   }
 ]

@@ -9,6 +9,7 @@ import { buildTimeline, HEIGHT, VO_DELAY, WIDTH } from "../timing";
 import { DoodleText } from "../doodle/DoodleText";
 import { HAND_FONT, INK, MARKER, PAPER } from "../doodle/ink";
 import { AirplaneWindowScene } from "./AirplaneWindow3D";
+import { CameraSensorScene } from "./CameraSensor3D";
 
 const CAPTION_BOTTOM = 790;
 
@@ -85,6 +86,7 @@ const RevealStamp: React.FC = () => {
 
 const SCENES: Record<string, React.FC<{ segments: ReturnType<typeof buildTimeline>["segments"] }>> = {
   "airplane-window": AirplaneWindowScene,
+  "camera-sensor": CameraSensorScene,
 };
 
 export const OhWow3D: React.FC<Episode> = (ep) => {
