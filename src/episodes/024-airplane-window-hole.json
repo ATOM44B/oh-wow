@@ -1,0 +1,80 @@
+{
+  "id": "airplane-window-hole",
+  "number": 24,
+  "language": "en",
+  "theme": "brand",
+  "style": "doodle",
+  "scene3d": "airplane-window",
+  "kicker": "Did you know?",
+  "hook": "Why plane windows have a *tiny hole*",
+  "emoji": "✈️",
+  "beats": [
+    {
+      "text": "That tiny hole is *meant to be there*.",
+      "emoji": "🕳️"
+    },
+    {
+      "text": "Plane windows have *three panes*. The hole is in the middle one.",
+      "emoji": "🪟"
+    },
+    {
+      "text": "It lets the strong *outer pane* take the cabin pressure.",
+      "emoji": "💪"
+    }
+  ],
+  "reveal": "It also lets moisture out, so windows *don't fog up*!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "Gizmodo; Business Insider (FAA); KLM Blog; AFAR; Mental Floss",
+  "sfx": true,
+  "doodles": {
+    "hook": "window-hook",
+    "beats": [
+      "tiny-hole",
+      "three-panes",
+      "outer-pressure"
+    ],
+    "reveal": "no-fog"
+  },
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Next time you fly, look closely at your window.",
+      "beats": [
+        "See that tiny hole? Don't panic, it's meant to be there!",
+        "Plane windows have three panes, and the hole sits in the middle one.",
+        "It lets the strong outer pane take the cabin pressure,"
+      ],
+      "reveal": "and it lets moisture escape so your window doesn't fog up. Oh wow!",
+      "outro": "Follow Oh Wow! for a new fact every day."
+    },
+    "clips": [
+      {
+        "src": "voiceover/airplane-window-hole/00-hook.mp3",
+        "seconds": 2.194
+      },
+      {
+        "src": "voiceover/airplane-window-hole/01-beat1.mp3",
+        "seconds": 2.56
+      },
+      {
+        "src": "voiceover/airplane-window-hole/02-beat2.mp3",
+        "seconds": 3.318
+      },
+      {
+        "src": "voiceover/airplane-window-hole/03-beat3.mp3",
+        "seconds": 2.429
+      },
+      {
+        "src": "voiceover/airplane-window-hole/04-reveal.mp3",
+        "seconds": 3.605
+      },
+      {
+        "src": "voiceover/airplane-window-hole/05-outro.mp3",
+        "seconds": 2.011
+      }
+    ]
+  },
+  "caption": "Why is there a tiny hole in plane windows? ✈️🤯 #ohwow #travel #aviation #didyouknow #todayilearned"
+}

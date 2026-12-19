@@ -1488,6 +1488,69 @@ const clock941: React.FC<P> = ({ at }) => (
   </>
 );
 
+
+// ---- Episode 24: airplane window hole ----
+const SKY = "#CFE8FF";
+/** A rounded airplane window (frame + glass) centred at cx,cy. */
+const PlaneWindow = (cx: number, cy: number, w: number, h: number) => rrect(cx - w / 2, cy - h / 2, w, h, w * 0.45);
+const windowHook: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={rect(40, 90, 440, 400)} at={at} dur={8} width={6} fill={GREY} />
+    <Stroke d={PlaneWindow(250, 290, 230, 320)} at={at + 6} dur={12} width={12} fill="#FFFFFF" />
+    <Stroke d={PlaneWindow(250, 290, 180, 270)} at={at + 12} dur={10} width={6} fill={SKY} />
+    <Stroke d="M190 250 Q210 230 235 250 Q255 230 280 250 Q300 250 300 265 L185 265 Q175 255 190 250 Z" at={at + 18} dur={8} width={4} fill="#FFFFFF" />
+    <Question at={at + 26} x={360} y={30} size={0.7} />
+  </>
+);
+
+const tinyHole: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={PlaneWindow(200, 280, 230, 320)} at={at} dur={12} width={12} fill="#FFFFFF" />
+    <Stroke d={PlaneWindow(200, 280, 180, 270)} at={at + 6} dur={10} width={6} fill={SKY} />
+    <Stroke d={circ(200, 385, 7)} at={at + 14} dur={4} width={5} fill={INK} />
+    <Stroke d={`${circ(200, 385, 30)} M222 407 L300 470`} at={at + 18} dur={8} width={6} color={MARKER} />
+    <Label x={420} y={250} at={at + 26} size={46} color={MARKER}>don't</Label>
+    <Label x={420} y={305} at={at + 28} size={46} color={MARKER}>panic!</Label>
+  </>
+);
+
+const threePanes: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M120 100 Q90 280 120 460" at={at} dur={10} width={14} color={INK} />
+    <Stroke d="M250 100 Q220 280 250 460" at={at + 8} dur={10} width={11} color={MARKER} />
+    <Stroke d="M380 100 Q350 280 380 460" at={at + 16} dur={10} width={8} color="#7FB8E6" />
+    <Stroke d={circ(229, 380, 9)} at={at + 22} dur={4} width={4} fill="#FFFFFF" />
+    <Label x={105} y={505} at={at + 26} size={36}>outer</Label>
+    <Label x={240} y={505} at={at + 30} size={36} color={MARKER}>middle</Label>
+    <Label x={375} y={505} at={at + 34} size={36}>inner</Label>
+    <Label x={300} y={370} at={at + 38} size={34} color={MARKER}>← hole</Label>
+  </>
+);
+
+const outerPressure: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M110 90 Q80 270 110 450" at={at} dur={10} width={16} color={INK} />
+    <Stroke d="M240 90 Q210 270 240 450" at={at + 6} dur={8} width={9} color={MARKER} />
+    <Stroke d={circ(219, 360, 8)} at={at + 10} dur={4} width={4} fill="#FFFFFF" />
+    <Stroke d={`${arrow(440, 360, 240, 360)}`} at={at + 14} dur={8} width={8} color={MARKER} />
+    <Stroke d={`${arrow(205, 160, 130, 160)} ${arrow(200, 260, 117, 260)} ${arrow(205, 360, 130, 360)}`} at={at + 22} dur={8} width={7} color={MARKER} />
+    <Label x={360} y={320} at={at + 26} size={36}>cabin air</Label>
+    <Label x={110} y={500} at={at + 30} size={40} color={MARKER}>strong!</Label>
+  </>
+);
+
+const noFog: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={PlaneWindow(200, 270, 230, 320)} at={at} dur={12} width={12} fill="#FFFFFF" />
+    <Stroke d={PlaneWindow(200, 270, 180, 270)} at={at + 6} dur={10} width={6} fill={SKY} />
+    <Stroke d={circ(200, 375, 7)} at={at + 12} dur={4} width={5} fill={INK} />
+    <Stroke d="M215 365 Q260 330 300 345 M222 380 Q280 380 320 360 M212 392 Q260 420 305 410" at={at + 16} dur={10} width={5} color={MARKER} />
+    <Stroke d={`${circ(330, 335, 9)} ${circ(350, 365, 7)} ${circ(330, 405, 8)}`} at={at + 22} dur={6} width={4} fill="#9CCBF0" />
+    <Label x={200} y={90} at={at + 28} size={48} color={MARKER}>no fog!</Label>
+    <Label x={210} y={490} at={at + 32} size={38}>moisture escapes</Label>
+  </>
+);
+
 export const PROPS2: Record<string, React.FC<P>> = {
   jeans: ({ at }) => (
     <>
@@ -1626,4 +1689,9 @@ export const PROPS2: Record<string, React.FC<P>> = {
   "no-app-store": noAppStore,
   "three-billion": threeBillion,
   "clock-941": clock941,
+  "window-hook": windowHook,
+  "tiny-hole": tinyHole,
+  "three-panes": threePanes,
+  "outer-pressure": outerPressure,
+  "no-fog": noFog,
 };

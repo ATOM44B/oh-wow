@@ -69,3 +69,18 @@ white card and stay clear of the bottom ~420px and right ~150px (TikTok/Reels bu
 Template code lives in `src/` (`scenes/Scenes.tsx`, `components/`, `theme.ts`). For Remotion API questions,
 use the official Remotion skills (`/remotion-best-practices`) if installed (`npm run skills`).
 Keep everything frame-driven (`useCurrentFrame`, `interpolate`, `spring`): never CSS transitions or `setTimeout`.
+
+## 3D version (optional)
+
+Some episodes also get a 3D cut. Add `"scene3d": "<key>"` to the episode JSON and a matching scene in
+`src/three/` (registered in `SCENES` in `src/three/OhWow3D.tsx`). That adds an `<id>-3d` composition that
+reuses the same captions, narration and timing. Drive every animation from `useCurrentFrame()` (never `useFrame`).
+
+```bash
+npx remotion still src/index.ts <id>-3d out/check3d.png --frame=200 --gl=swangle    # quick look
+npx remotion render src/index.ts <id>-3d out/3d/<id>.mp4 --gl=swangle --concurrency=1
+python3 scripts/check-frames.py out/3d/<id>.mp4   # must report "bad: 0"
+```
+
+Render 3D with `--concurrency=1`: on this GPU-less machine, two WebGL workers produce scattered broken
+(tiled) frames, which `scripts/check-frames.py` detects.

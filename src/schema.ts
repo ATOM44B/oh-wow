@@ -51,6 +51,8 @@ export const episodeSchema = z.object({
   theme: z.enum(THEME_NAMES).default("brand"),
   /** "classic": bold cards and kinetic text. "doodle": hand-drawn stick-figure explainer on white. */
   style: z.enum(["classic", "doodle"]).default("classic"),
+  /** Optional 3D scene key: also registers an "<id>-3d" composition (see src/three/OhWow3D.tsx). */
+  scene3d: z.string().optional(),
   /** Which doodle props to draw in each scene (doodle style only). */
   doodles: doodleSchema.optional(),
   /** Optional custom accent color, overrides the theme accent. */

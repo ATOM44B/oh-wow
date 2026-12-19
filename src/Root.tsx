@@ -3,6 +3,7 @@ import React from "react";
 import { Composition, Folder, Still, type CalculateMetadataFunction } from "remotion";
 import { episodes } from "./episodes";
 import { OhWow } from "./OhWow";
+import { OhWow3D } from "./three/OhWow3D";
 import { episodeSchema, type Episode } from "./schema";
 import { Thumbnail } from "./Thumbnail";
 import { PropSheet } from "./doodle/PropSheet";
@@ -32,6 +33,24 @@ export const RemotionRoot: React.FC = () => (
           height={HEIGHT}
         />
       ))}
+    </Folder>
+    <Folder name="Episodes-3D">
+      {episodes
+        .filter((ep) => ep.scene3d)
+        .map((ep) => (
+          <Composition
+            key={`${ep.id}-3d`}
+            id={`${ep.id}-3d`}
+            component={OhWow3D}
+            schema={episodeSchema}
+            defaultProps={ep}
+            calculateMetadata={calculateMetadata}
+            durationInFrames={300}
+            fps={FPS}
+            width={WIDTH}
+            height={HEIGHT}
+          />
+        ))}
     </Folder>
     <Composition
       id="doodle-props"
