@@ -479,7 +479,10 @@
       "oh wow",
       "3d animation"
     ],
-    "video": "videos/024-airplane-window-hole-3d.mp4"
+    "video": "videos/024-airplane-window-hole-3d.mp4",
+    "youtube": "4Z1rNzLuHQg",
+    "scheduled": "2026-12-20T18:00:00+07:00",
+    "facebook_scheduled": "2027-01-07T08:00:00+07:00"
   },
   {
     "file": "025-digital-camera-sensor-3d.mp4",
@@ -497,6 +500,9 @@
       "3d animation",
       "shorts"
     ],
-    "video": "videos/025-digital-camera-sensor-3d.mp4"
+    "video": "videos/025-digital-camera-sensor-3d.mp4",
+    "youtube": "bSpenv34Fxc",
+    "scheduled": "2026-12-21T18:00:00+07:00",
+    "facebook_scheduled": "2027-01-08T08:00:00+07:00"
   }
 ]
