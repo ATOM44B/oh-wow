@@ -1,0 +1,80 @@
+{
+  "id": "film-camera",
+  "number": 26,
+  "language": "en",
+  "theme": "brand",
+  "style": "classic",
+  "scene3d": "film-camera",
+  "kicker": "Inside a film camera",
+  "hook": "How a film camera catches *light*",
+  "emoji": "🎞️",
+  "beats": [
+    {
+      "text": "Press the button and the *shutter* opens.",
+      "emoji": "📸"
+    },
+    {
+      "text": "The lens makes a tiny picture, *upside down*.",
+      "emoji": "🔄"
+    },
+    {
+      "text": "The film is coated with tiny *silver crystals*.",
+      "emoji": "✨"
+    },
+    {
+      "text": "Developing turns hit crystals black: a *negative*.",
+      "emoji": "🧪"
+    }
+  ],
+  "reveal": "Before developing, the picture is *invisible*!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "Wikipedia (Photographic film; Latent image); HowStuffWorks; Explain that Stuff; UW–Madison Physics",
+  "sfx": true,
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "How does a film camera take a photo using just light and chemistry? Let's look inside!",
+      "beats": [
+        "When you press the button, the shutter flicks open for a split second to let light in.",
+        "The lens bends that light into a tiny picture on the film, and it lands upside down!",
+        "The film is coated with millions of tiny silver crystals that change when light hits them.",
+        "When the film is developed, chemicals turn every crystal that was hit by light into black silver. That's your negative!"
+      ],
+      "reveal": "And here's the twist. Before the film is developed, the picture on it is completely invisible! It's called a latent image. Oh wow!",
+      "outro": "Follow Oh Wow! for a new fact every day."
+    },
+    "clips": [
+      {
+        "src": "voiceover/film-camera/00-hook.mp3",
+        "seconds": 4.833
+      },
+      {
+        "src": "voiceover/film-camera/01-beat1.mp3",
+        "seconds": 4.023
+      },
+      {
+        "src": "voiceover/film-camera/02-beat2.mp3",
+        "seconds": 4.676
+      },
+      {
+        "src": "voiceover/film-camera/03-beat3.mp3",
+        "seconds": 4.624
+      },
+      {
+        "src": "voiceover/film-camera/04-beat4.mp3",
+        "seconds": 5.878
+      },
+      {
+        "src": "voiceover/film-camera/05-reveal.mp3",
+        "seconds": 7.21
+      },
+      {
+        "src": "voiceover/film-camera/06-outro.mp3",
+        "seconds": 2.011
+      }
+    ]
+  },
+  "caption": "How does a film camera capture a photo with just light and chemistry? 🎞️🤯 #ohwow #filmcamera #filmphotography #howitworks #didyouknow"
+}
