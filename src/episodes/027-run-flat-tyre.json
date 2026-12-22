@@ -1,0 +1,80 @@
+{
+  "id": "run-flat-tyre",
+  "number": 27,
+  "language": "en",
+  "theme": "brand",
+  "style": "classic",
+  "scene3d": "run-flat",
+  "kicker": "Ever wondered?",
+  "hook": "How can a tyre drive with *no air*?",
+  "emoji": "🛞",
+  "beats": [
+    {
+      "text": "A normal tyre needs *air pressure* to hold the car up.",
+      "emoji": "🎈"
+    },
+    {
+      "text": "Lose the air, and its sidewalls *fold flat*.",
+      "emoji": "💥"
+    },
+    {
+      "text": "Run-flat tyres have extra-thick, *stiff sidewalls*.",
+      "emoji": "💪"
+    },
+    {
+      "text": "They hold up the car's weight with *zero air*.",
+      "emoji": "🚗"
+    }
+  ],
+  "reveal": "You can still drive up to *80 km* on a flat!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "Bridgestone; Wikipedia (Run-flat tire); Autocar; Kelley Blue Book; Motor1",
+  "sfx": true,
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "How can a tyre keep driving with no air inside? Let's find out!",
+      "beats": [
+        "A normal tyre is a bit like a balloon. The air pressure inside is what holds your car up.",
+        "Get a puncture, the air rushes out, and the soft sidewalls fold flat under the weight.",
+        "Run-flat tyres have extra thick, reinforced sidewalls made of tough rubber.",
+        "So even with zero air, those stiff sidewalls hold up the car's weight all on their own."
+      ],
+      "reveal": "That means you can keep driving up to eighty kilometres, at up to eighty kilometres an hour, to reach a safe place! Oh wow!",
+      "outro": "Follow Oh Wow! for a new fact every day."
+    },
+    "clips": [
+      {
+        "src": "voiceover/run-flat-tyre/00-hook.mp3",
+        "seconds": 3.37
+      },
+      {
+        "src": "voiceover/run-flat-tyre/01-beat1.mp3",
+        "seconds": 4.807
+      },
+      {
+        "src": "voiceover/run-flat-tyre/02-beat2.mp3",
+        "seconds": 4.127
+      },
+      {
+        "src": "voiceover/run-flat-tyre/03-beat3.mp3",
+        "seconds": 4.075
+      },
+      {
+        "src": "voiceover/run-flat-tyre/04-beat4.mp3",
+        "seconds": 4.598
+      },
+      {
+        "src": "voiceover/run-flat-tyre/05-reveal.mp3",
+        "seconds": 6.687
+      },
+      {
+        "src": "voiceover/run-flat-tyre/06-outro.mp3",
+        "seconds": 2.011
+      }
+    ]
+  },
+  "caption": "How can a tyre keep driving with no air inside? 🛞🤯 #ohwow #runflat #tyres #cars #didyouknow"
+}
