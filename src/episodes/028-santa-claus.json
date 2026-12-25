@@ -1,0 +1,80 @@
+{
+  "id": "santa-claus",
+  "number": 28,
+  "language": "en",
+  "theme": "brand",
+  "style": "classic",
+  "scene3d": "santa",
+  "kicker": "Merry Christmas!",
+  "hook": "Where did *Santa Claus* come from?",
+  "emoji": "🎅",
+  "beats": [
+    {
+      "text": "He began as *Saint Nicholas*, a bishop in today's Turkey.",
+      "emoji": "⛪"
+    },
+    {
+      "text": "His name comes from the Dutch *Sinterklaas*.",
+      "emoji": "🇳🇱"
+    },
+    {
+      "text": "An 1823 poem gave him a sleigh and *eight reindeer*.",
+      "emoji": "🦌"
+    },
+    {
+      "text": "He wore red long before *Coca-Cola* ads.",
+      "emoji": "🎅"
+    }
+  ],
+  "reveal": "A wrong phone number started the *Santa Tracker*!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "History.com; Wikipedia (Saint Nicholas); PBS; Coca-Cola Company; Public Domain Review; NPR; Smithsonian",
+  "sfx": true,
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Where did Santa Claus actually come from? Let's unwrap it!",
+      "beats": [
+        "Santa began as Saint Nicholas, a kind bishop who lived about seventeen hundred years ago in what is now Turkey, famous for giving secret gifts.",
+        "Dutch settlers in New York called him Sinterklaas, and that slowly turned into Santa Claus.",
+        "Then an eighteen twenty-three poem gave him a flying sleigh, pulled by eight tiny reindeer.",
+        "And his red suit? He was already wearing red long before Coca-Cola ads made that look famous."
+      ],
+      "reveal": "And here's the best part. In nineteen fifty-five, a newspaper ad printed the wrong phone number, so kids calling Santa reached a US air defense base. The colonel played along, and that's how the Santa Tracker began! Oh wow!",
+      "outro": "Follow Oh Wow! for a new fact every day."
+    },
+    "clips": [
+      {
+        "src": "voiceover/santa-claus/00-hook.mp3",
+        "seconds": 3.004
+      },
+      {
+        "src": "voiceover/santa-claus/01-beat1.mp3",
+        "seconds": 8.333
+      },
+      {
+        "src": "voiceover/santa-claus/02-beat2.mp3",
+        "seconds": 4.937
+      },
+      {
+        "src": "voiceover/santa-claus/03-beat3.mp3",
+        "seconds": 4.467
+      },
+      {
+        "src": "voiceover/santa-claus/04-beat4.mp3",
+        "seconds": 5.12
+      },
+      {
+        "src": "voiceover/santa-claus/05-reveal.mp3",
+        "seconds": 13.192
+      },
+      {
+        "src": "voiceover/santa-claus/06-outro.mp3",
+        "seconds": 2.011
+      }
+    ]
+  },
+  "caption": "Where did Santa Claus really come from? 🎅🤯 #ohwow #santa #christmas #history #didyouknow"
+}
