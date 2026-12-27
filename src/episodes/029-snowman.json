@@ -1,0 +1,89 @@
+{
+  "id": "snowman",
+  "number": 29,
+  "language": "en",
+  "theme": "brand",
+  "style": "doodle",
+  "kicker": "Did you know?",
+  "hook": "Snowmen have a *wild* history!",
+  "emoji": "⛄",
+  "beats": [
+    {
+      "text": "The oldest known snowman drawing is from *1380*.",
+      "emoji": "✏️"
+    },
+    {
+      "text": "In 1511, Brussels built *110 snowmen* as a protest.",
+      "emoji": "🏰"
+    },
+    {
+      "text": "In Japan, snowmen are just *two balls*, not three.",
+      "emoji": "🇯🇵"
+    },
+    {
+      "text": "Snow just above *0°C* packs best: water acts like glue.",
+      "emoji": "💧"
+    }
+  ],
+  "reveal": "The record snowman is a *snowwoman*, 37 m tall!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "Guinness World Records; Bob Eckstein, The History of the Snowman; Atlas Obscura; Wikipedia; BBC Science Focus",
+  "sfx": true,
+  "doodles": {
+    "hook": "snow-hook",
+    "beats": [
+      "book-1380",
+      "brussels-110",
+      "japan-two",
+      "glue-snow"
+    ],
+    "reveal": "snowwoman-37m"
+  },
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Snowmen look cute, but they have a wild history! Let's dig in.",
+      "beats": [
+        "The oldest known drawing of a snowman is from thirteen eighty, doodled in the margin of a medieval prayer book.",
+        "In fifteen eleven, during a freezing winter, people in Brussels built about a hundred and ten snowmen to poke fun at their rulers.",
+        "In Japan, a snowman, called a yuki daruma, is usually just two balls, not three, like a daruma doll.",
+        "And the best snow for building? Snow just above zero degrees, where a little meltwater acts like glue."
+      ],
+      "reveal": "But the biggest one ever? The Guinness record snowman is actually a snowwoman! Olympia, in Maine, stood thirty-seven metres tall! Oh wow!",
+      "outro": "Follow Oh Wow! for a new fact every day."
+    },
+    "clips": [
+      {
+        "src": "voiceover/snowman/00-hook.mp3",
+        "seconds": 3.213
+      },
+      {
+        "src": "voiceover/snowman/01-beat1.mp3",
+        "seconds": 5.851
+      },
+      {
+        "src": "voiceover/snowman/02-beat2.mp3",
+        "seconds": 7.001
+      },
+      {
+        "src": "voiceover/snowman/03-beat3.mp3",
+        "seconds": 6.191
+      },
+      {
+        "src": "voiceover/snowman/04-beat4.mp3",
+        "seconds": 5.355
+      },
+      {
+        "src": "voiceover/snowman/05-reveal.mp3",
+        "seconds": 7.68
+      },
+      {
+        "src": "voiceover/snowman/06-outro.mp3",
+        "seconds": 2.011
+      }
+    ]
+  },
+  "caption": "Snowmen have a wild history! ⛄🤯 #ohwow #snowman #winter #history #didyouknow"
+}

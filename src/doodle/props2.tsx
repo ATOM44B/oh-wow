@@ -1551,6 +1551,96 @@ const noFog: React.FC<P> = ({ at }) => (
   </>
 );
 
+
+// ---- Episode 29: snowman ----
+const SNOW = "#FFFFFF";
+/** A classic three-ball snowman standing on y = base, centred at cx, scaled by s. */
+const snowmanBalls = (cx: number, base: number, s = 1, balls = 3) => {
+  const r1 = 70 * s;
+  const r2 = 52 * s;
+  const r3 = 38 * s;
+  if (balls === 2) return `${circ(cx, base - r1, r1)} ${circ(cx, base - 2 * r1 - r3 * 0.9, r3 * 1.15)}`;
+  return `${circ(cx, base - r1, r1)} ${circ(cx, base - 2 * r1 - r2 + 8 * s, r2)} ${circ(cx, base - 2 * r1 - 2 * r2 - r3 + 16 * s, r3)}`;
+};
+const snowHook: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M30 470 Q260 440 490 470" at={at} dur={8} width={6} />
+    <Stroke d={snowmanBalls(230, 465)} at={at + 4} dur={18} width={8} fill={SNOW} />
+    <Stroke d="M190 155 L270 155 M200 155 L205 95 L255 95 L260 155" at={at + 18} dur={8} width={8} fill={INK} />
+    <Stroke d={`${circ(215, 195, 6)} ${circ(245, 195, 6)}`} at={at + 22} dur={4} width={4} fill={INK} />
+    <Stroke d="M230 210 L280 220 L230 222 Z" at={at + 24} dur={4} width={4} fill={MARKER} />
+    <Stroke d="M180 290 L105 245 L90 220 M105 245 L80 250 M280 290 L355 245 L370 220 M355 245 L380 250" at={at + 26} dur={8} width={6} />
+    <Stroke d={`${circ(230, 290, 6)} ${circ(230, 325, 6)} ${circ(230, 380, 7)}`} at={at + 30} dur={4} width={4} fill={INK} />
+    <Question at={at + 34} x={380} y={40} size={0.7} />
+  </>
+);
+const book1380: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M40 140 Q150 110 255 140 L255 470 Q150 440 40 470 Z M255 140 Q360 110 470 140 L470 470 Q360 440 255 470 Z" at={at} dur={14} width={7} fill="#FFF6E5" />
+    <Stroke d="M80 190 L210 190 M80 225 L200 225 M80 260 L215 260 M80 295 L190 295 M80 330 L210 330 M295 190 L360 190 M295 225 L350 225 M295 260 L365 260 M295 295 L340 295" at={at + 10} dur={10} width={4} color="#B9A98A" />
+    <Stroke d={snowmanBalls(420, 420, 0.42)} at={at + 18} dur={10} width={5} fill={SNOW} />
+    <Stroke d={`${circ(420, 330, 52)}`} at={at + 26} dur={6} width={5} color={MARKER} />
+    <Label x={250} y={90} at={at + 30} size={64} color={MARKER}>1380</Label>
+  </>
+);
+const brussels110: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M30 300 L30 200 L60 200 L60 170 L90 170 L90 200 L120 200 L120 120 L140 80 L160 120 L160 200 L200 200 L200 150 L240 150 L240 200 L270 200 L270 300" at={at} dur={14} width={6} fill={GREY} />
+    <Stroke d="M30 460 L490 460" at={at + 6} dur={6} width={6} />
+    {[70, 170, 270, 370, 460].map((x, i) => (
+      <Stroke key={x} d={snowmanBalls(x, 458, 0.36 + (i % 2) * 0.06)} at={at + 10 + i * 4} dur={8} width={5} fill={SNOW} />
+    ))}
+    <Label x={400} y={170} at={at + 32} size={60} color={MARKER}>1511</Label>
+    <Label x={405} y={230} at={at + 36} size={32}>110 snowmen</Label>
+  </>
+);
+const japanTwo: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M30 440 L490 440" at={at} dur={6} width={6} />
+    <Stroke d={snowmanBalls(140, 438, 1, 2)} at={at + 4} dur={14} width={7} fill={SNOW} />
+    <Stroke d="M95 215 Q140 185 185 215 L178 240 L102 240 Z" at={at + 14} dur={6} width={6} fill="#9CCBF0" />
+    <Stroke d={`${circ(125, 262, 5)} ${circ(155, 262, 5)}`} at={at + 18} dur={4} width={4} fill={INK} />
+    <Stroke d={snowmanBalls(375, 438, 0.78)} at={at + 10} dur={14} width={7} fill={SNOW} />
+    <Label x={140} y={495} at={at + 24} size={42} color={MARKER}>Japan: 2</Label>
+    <Label x={375} y={495} at={at + 28} size={42}>West: 3</Label>
+  </>
+);
+const glueSnow: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d={`${rrect(60, 90, 50, 300, 25)} ${circ(85, 420, 42)}`} at={at} dur={12} width={7} fill={SNOW} />
+    <Stroke d={`M75 420 L75 300 L95 300 L95 420 Z ${circ(85, 420, 28)}`} at={at + 8} dur={8} width={4} fill={MARKER} />
+    <Stroke d="M110 300 L135 300" at={at + 12} dur={4} width={5} />
+    <Label x={175} y={312} at={at + 14} size={38}>0°C</Label>
+    {[
+      [270, 200],
+      [370, 200],
+      [320, 285],
+      [420, 285],
+      [270, 370],
+      [370, 370],
+    ].map(([x, y], i) => (
+      <Stroke key={i} d={`M${x - 34} ${y} L${x + 34} ${y} M${x - 17} ${y - 29} L${x + 17} ${y + 29} M${x + 17} ${y - 29} L${x - 17} ${y + 29}`} at={at + 16 + i * 2} dur={6} width={6} color="#7FB8E6" />
+    ))}
+    <Stroke d={`${circ(320, 242, 10)} ${circ(370, 285, 10)} ${circ(320, 328, 10)} ${circ(420, 242, 9)}`} at={at + 30} dur={6} width={4} fill="#4FA8FF" />
+    <Label x={345} y={470} at={at + 36} size={44} color={MARKER}>water = glue</Label>
+  </>
+);
+const snowwoman37: React.FC<P> = ({ at }) => (
+  <>
+    <Stroke d="M20 490 L500 490" at={at} dur={6} width={6} />
+    <Stroke d={`${circ(250, 395, 95)} ${circ(250, 230, 72)} ${circ(250, 110, 52)}`} at={at + 4} dur={18} width={8} fill={SNOW} />
+    <Stroke d="M200 70 Q250 30 300 70 M215 75 L285 75" at={at + 18} dur={6} width={7} fill={MARKER} />
+    <Stroke d={`${circ(232, 105, 6)} ${circ(268, 105, 6)} M224 95 L218 88 M230 94 L228 86 M262 94 L264 86 M268 95 L274 88`} at={at + 22} dur={6} width={4} fill={INK} />
+    <Stroke d="M236 132 Q250 142 264 132" at={at + 24} dur={4} width={5} color="#E5484D" />
+    <Stroke d="M190 160 Q250 180 310 160 L320 200 Q300 205 296 178" at={at + 26} dur={6} width={6} fill={MARKER} />
+    <Stroke d="M60 488 L60 450 M48 470 L72 470 M60 450 L50 488 M60 450 L70 488" at={at + 30} dur={4} width={4} />
+    <Stroke d={`${circ(60, 440, 9)}`} at={at + 30} dur={3} width={4} />
+    <Stroke d={`${arrow(420, 480, 420, 110)} ${arrow(420, 110, 420, 480)}`} at={at + 34} dur={8} width={6} color={MARKER} />
+    <Label x={420} y={80} at={at + 40} size={52} color={MARKER}>37 m</Label>
+    <Label x={95} y={420} at={at + 42} size={26}>you</Label>
+  </>
+);
+
 export const PROPS2: Record<string, React.FC<P>> = {
   jeans: ({ at }) => (
     <>
@@ -1694,4 +1784,10 @@ export const PROPS2: Record<string, React.FC<P>> = {
   "three-panes": threePanes,
   "outer-pressure": outerPressure,
   "no-fog": noFog,
+  "snow-hook": snowHook,
+  "book-1380": book1380,
+  "brussels-110": brussels110,
+  "japan-two": japanTwo,
+  "glue-snow": glueSnow,
+  "snowwoman-37m": snowwoman37,
 };
