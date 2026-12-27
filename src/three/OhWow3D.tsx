@@ -13,6 +13,7 @@ import { CameraSensorScene } from "./CameraSensor3D";
 import { FilmCameraScene } from "./FilmCamera3D";
 import { RunFlatScene } from "./RunFlat3D";
 import { SantaScene } from "./Santa3D";
+import { SnowmanScene } from "./Snowman3D";
 
 const CAPTION_BOTTOM = 790;
 
@@ -93,6 +94,7 @@ const SCENES: Record<string, React.FC<{ segments: ReturnType<typeof buildTimelin
   "film-camera": FilmCameraScene,
   "run-flat": RunFlatScene,
   santa: SantaScene,
+  snowman: SnowmanScene,
 };
 
 export const OhWow3D: React.FC<Episode> = (ep) => {
