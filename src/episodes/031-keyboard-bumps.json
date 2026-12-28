@@ -1,0 +1,80 @@
+{
+  "id": "keyboard-bumps",
+  "number": 31,
+  "language": "en",
+  "theme": "brand",
+  "style": "classic",
+  "scene3d": "keyboard",
+  "kicker": "Ever wondered?",
+  "hook": "Why do *F and J* have tiny bumps?",
+  "emoji": "⌨️",
+  "beats": [
+    {
+      "text": "Touch typists rest their fingers on the *home row*.",
+      "emoji": "🖐️"
+    },
+    {
+      "text": "The bumps let index fingers find home *without looking*.",
+      "emoji": "👆"
+    },
+    {
+      "text": "From there, every key is a *short reach* away.",
+      "emoji": "🎯"
+    },
+    {
+      "text": "Touch typing goes all the way back to *1888*.",
+      "emoji": "📜"
+    }
+  ],
+  "reveal": "The *5* on your number pad has a bump too!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "Computer Hope; BGR; SlashGear; Mental Floss",
+  "sfx": true,
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Why do the F and J keys have tiny bumps? Let's zoom in!",
+      "beats": [
+        "When you touch type, your fingers rest on the home row. Left hand on A, S, D, F. Right hand on J, K, L and semicolon.",
+        "The bumps are called homing bars. Your index fingers feel them, so you find home without looking down.",
+        "From there, every other key is just a short reach away, so your eyes can stay on the screen.",
+        "Touch typing goes back to eighteen eighty-eight, when typist Frank McGurrin wowed a crowd by typing without looking."
+      ],
+      "reveal": "And there's one more bump! The five on your number pad has one too, so you can punch in numbers without looking. Oh wow!",
+      "outro": "Follow Oh Wow! for a new fact every day."
+    },
+    "clips": [
+      {
+        "src": "voiceover/keyboard-bumps/00-hook.mp3",
+        "seconds": 3.213
+      },
+      {
+        "src": "voiceover/keyboard-bumps/01-beat1.mp3",
+        "seconds": 7.131
+      },
+      {
+        "src": "voiceover/keyboard-bumps/02-beat2.mp3",
+        "seconds": 5.46
+      },
+      {
+        "src": "voiceover/keyboard-bumps/03-beat3.mp3",
+        "seconds": 4.624
+      },
+      {
+        "src": "voiceover/keyboard-bumps/04-beat4.mp3",
+        "seconds": 6.113
+      },
+      {
+        "src": "voiceover/keyboard-bumps/05-reveal.mp3",
+        "seconds": 6.4
+      },
+      {
+        "src": "voiceover/keyboard-bumps/06-outro.mp3",
+        "seconds": 2.011
+      }
+    ]
+  },
+  "caption": "Why do F and J have tiny bumps? ⌨️🤯 #ohwow #keyboard #typing #tech #didyouknow"
+}
