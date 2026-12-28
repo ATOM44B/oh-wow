@@ -305,7 +305,7 @@
     "video": "videos/016-5-volkswagen-facts.mp4",
     "youtube": "https://youtube.com/shorts/qix5FznPMk8",
     "scheduled": "2026-12-11T18:00:00+07:00",
-    "facebook_scheduled": "2026-12-31T08:00:00+07:00"
+    "facebook_scheduled": "2027-01-10T08:00:00+07:00"
   },
   {
     "file": "017-5-thailand-facts.mp4",
@@ -623,6 +623,9 @@
       "3d animation",
       "shorts"
     ],
-    "video": "videos/030-fireworks-colours-3d.mp4"
+    "video": "videos/030-fireworks-colours-3d.mp4",
+    "youtube": "wgSuuMm7OJU",
+    "scheduled": "2026-12-31T18:00:00+07:00",
+    "facebook_scheduled": "2026-12-31T08:00:00+07:00"
   }
 ]
