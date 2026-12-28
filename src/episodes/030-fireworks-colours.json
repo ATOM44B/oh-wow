@@ -1,0 +1,80 @@
+{
+  "id": "fireworks-colours",
+  "number": 30,
+  "language": "en",
+  "theme": "brand",
+  "style": "classic",
+  "scene3d": "fireworks",
+  "kicker": "Ever wondered?",
+  "hook": "Why do fireworks have *different colours*?",
+  "emoji": "🎆",
+  "beats": [
+    {
+      "text": "A *lift charge* blasts the shell into the sky.",
+      "emoji": "🚀"
+    },
+    {
+      "text": "A fuse burns, then the *burst charge* explodes.",
+      "emoji": "💥"
+    },
+    {
+      "text": "It flings out *stars*: pellets packed with metal salts.",
+      "emoji": "✨"
+    },
+    {
+      "text": "Strontium glows red, barium green, *copper blue*.",
+      "emoji": "🌈"
+    }
+  ],
+  "reveal": "Blue is the *hardest* firework colour to make!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "PBS NOVA; USGS; US Dept. of Energy; NBC News (LiveScience); Mental Floss",
+  "sfx": true,
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Why do fireworks have different colours? Let's blast inside!",
+      "beats": [
+        "A firework is a shell in a tube. A lift charge of black powder fires it high into the sky.",
+        "As it flies, a time-delay fuse burns down, until it lights the burst charge inside.",
+        "Boom! The shell flings out stars, little pellets packed with metal salts.",
+        "Each metal glows its own colour. Strontium burns red, barium green, and copper blue."
+      ],
+      "reveal": "And blue is the hardest colour to make! If the flame gets too hot, the copper compound breaks apart, and the blue fades to white. Oh wow!",
+      "outro": "Follow Oh Wow! for a new fact every day."
+    },
+    "clips": [
+      {
+        "src": "voiceover/fireworks-colours/00-hook.mp3",
+        "seconds": 3.187
+      },
+      {
+        "src": "voiceover/fireworks-colours/01-beat1.mp3",
+        "seconds": 5.172
+      },
+      {
+        "src": "voiceover/fireworks-colours/02-beat2.mp3",
+        "seconds": 4.754
+      },
+      {
+        "src": "voiceover/fireworks-colours/03-beat3.mp3",
+        "seconds": 3.762
+      },
+      {
+        "src": "voiceover/fireworks-colours/04-beat4.mp3",
+        "seconds": 4.807
+      },
+      {
+        "src": "voiceover/fireworks-colours/05-reveal.mp3",
+        "seconds": 7.784
+      },
+      {
+        "src": "voiceover/fireworks-colours/06-outro.mp3",
+        "seconds": 2.011
+      }
+    ]
+  },
+  "caption": "Why do fireworks have different colours? 🎆🤯 #ohwow #fireworks #newyear #science #didyouknow"
+}
