@@ -16,6 +16,7 @@ import { SantaScene } from "./Santa3D";
 import { SnowmanScene } from "./Snowman3D";
 import { FireworksScene } from "./Fireworks3D";
 import { KeyboardScene } from "./Keyboard3D";
+import { RotaryScene } from "./Rotary3D";
 
 const CAPTION_BOTTOM = 790;
 
@@ -99,6 +100,7 @@ const SCENES: Record<string, React.FC<{ segments: ReturnType<typeof buildTimelin
   snowman: SnowmanScene,
   fireworks: FireworksScene,
   keyboard: KeyboardScene,
+  rotary: RotaryScene,
 };
 
 export const OhWow3D: React.FC<Episode> = (ep) => {

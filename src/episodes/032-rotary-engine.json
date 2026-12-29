@@ -1,0 +1,80 @@
+{
+  "id": "rotary-engine",
+  "number": 32,
+  "language": "en",
+  "theme": "brand",
+  "style": "classic",
+  "scene3d": "rotary",
+  "kicker": "Wait, what?",
+  "hook": "This car engine has *no pistons* at all!",
+  "emoji": "⚙️",
+  "beats": [
+    {
+      "text": "A *triangle rotor* spins inside an oval housing.",
+      "emoji": "🔺"
+    },
+    {
+      "text": "Each face sucks, squeezes, *fires* and blows out.",
+      "emoji": "🔥"
+    },
+    {
+      "text": "One rotor turn gives *three power pulses*.",
+      "emoji": "💥"
+    },
+    {
+      "text": "The output shaft spins *three times* per rotor turn.",
+      "emoji": "🔄"
+    }
+  ],
+  "reveal": "A rotary Mazda *won Le Mans* in 1991!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "Wikipedia (Wankel engine); Haynes; Mazda; 24h-lemans.com; Hagerty",
+  "sfx": true,
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "This car engine has no pistons at all! Let's spin inside.",
+      "beats": [
+        "Meet the rotary, or Wankel, engine. Instead of pistons, a triangle-shaped rotor spins inside an oval housing.",
+        "As it turns, each of its three faces sucks in air and fuel, squeezes it, fires with a spark, then pushes the exhaust out.",
+        "So every single turn of the rotor gives three power pulses.",
+        "Gears make the output shaft spin three times for every one turn of the rotor."
+      ],
+      "reveal": "And in nineteen ninety-one, the rotary-powered Mazda seven eight seven B won the twenty-four Hours of Le Mans. It's still the only rotary car ever to win it! Oh wow!",
+      "outro": "Follow Oh Wow! for a new fact every day."
+    },
+    "clips": [
+      {
+        "src": "voiceover/rotary-engine/00-hook.mp3",
+        "seconds": 3.213
+      },
+      {
+        "src": "voiceover/rotary-engine/01-beat1.mp3",
+        "seconds": 6.87
+      },
+      {
+        "src": "voiceover/rotary-engine/02-beat2.mp3",
+        "seconds": 6.792
+      },
+      {
+        "src": "voiceover/rotary-engine/03-beat3.mp3",
+        "seconds": 3.109
+      },
+      {
+        "src": "voiceover/rotary-engine/04-beat4.mp3",
+        "seconds": 3.84
+      },
+      {
+        "src": "voiceover/rotary-engine/05-reveal.mp3",
+        "seconds": 9.639
+      },
+      {
+        "src": "voiceover/rotary-engine/06-outro.mp3",
+        "seconds": 2.011
+      }
+    ]
+  },
+  "caption": "This engine has no pistons! ⚙️🤯 #ohwow #rotary #mazda #carfacts #didyouknow"
+}
