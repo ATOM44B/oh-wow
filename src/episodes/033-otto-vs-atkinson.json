@@ -1,0 +1,80 @@
+{
+  "id": "otto-vs-atkinson",
+  "number": 33,
+  "language": "en",
+  "theme": "brand",
+  "style": "classic",
+  "scene3d": "atkinson",
+  "kicker": "Ever wondered?",
+  "hook": "Otto vs Atkinson: which engine *wastes less*?",
+  "emoji": "⚙️",
+  "beats": [
+    {
+      "text": "Otto engines squeeze and push *equally far*.",
+      "emoji": "⚖️"
+    },
+    {
+      "text": "Atkinson engines push *longer* than they squeeze.",
+      "emoji": "📏"
+    },
+    {
+      "text": "Hybrids leave the *intake valve* open a bit late.",
+      "emoji": "🔓"
+    },
+    {
+      "text": "Less fuel wasted, but *less power*.",
+      "emoji": "⛽"
+    }
+  ],
+  "reveal": "Atkinson's engine did all *4 strokes* in one turn!",
+  "revealIsFact": true,
+  "handle": "@ohwow",
+  "source": "Wikipedia (Atkinson cycle); Motor1; Car and Driver; Gas Engine Magazine; Grace's Guide",
+  "sfx": true,
+  "narration": {
+    "voice": "am_michael:0.6+am_puck:0.4",
+    "speed": 1.18,
+    "lines": {
+      "hook": "Otto versus Atkinson. Which engine wastes less fuel? Let's look inside!",
+      "beats": [
+        "Most car engines run the Otto cycle. The piston squeezes the fuel and air, then the bang pushes it back down the same distance.",
+        "In an Atkinson engine, the push is longer than the squeeze, so the hot gas keeps pushing the piston for longer.",
+        "Hybrids like the Toyota Prius fake it. They leave the intake valve open a little late, so some air gets pushed back out before the squeeze.",
+        "That gets more work from every drop of fuel, but makes less power, so the electric motor helps out."
+      ],
+      "reveal": "And James Atkinson's original engine from the eighteen eighties used a clever linkage to do all four strokes in a single turn of the crankshaft! Oh wow!",
+      "outro": "Follow Oh Wow! for a new fact every day."
+    },
+    "clips": [
+      {
+        "src": "voiceover/otto-vs-atkinson/00-hook.mp3",
+        "seconds": 4.206
+      },
+      {
+        "src": "voiceover/otto-vs-atkinson/01-beat1.mp3",
+        "seconds": 7.314
+      },
+      {
+        "src": "voiceover/otto-vs-atkinson/02-beat2.mp3",
+        "seconds": 5.878
+      },
+      {
+        "src": "voiceover/otto-vs-atkinson/03-beat3.mp3",
+        "seconds": 7.523
+      },
+      {
+        "src": "voiceover/otto-vs-atkinson/04-beat4.mp3",
+        "seconds": 5.277
+      },
+      {
+        "src": "voiceover/otto-vs-atkinson/05-reveal.mp3",
+        "seconds": 8.647
+      },
+      {
+        "src": "voiceover/otto-vs-atkinson/06-outro.mp3",
+        "seconds": 2.011
+      }
+    ]
+  },
+  "caption": "Otto vs Atkinson: which engine wastes less fuel? ⚙️🤯 #ohwow #engine #hybrid #carfacts #didyouknow"
+}
