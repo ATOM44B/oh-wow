@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Oh Wow! EP.29 snowman (3D)</title>
+    <script src="lib/gsap.min.js"></script>
+    <script>
+      // The 3D scene module resolves this once fonts are in and its shaders are compiled.
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["snow3d"] = new Promise((r) => (window.__snowReady = r));
+    </script>
+    <style>
+      @font-face { font-family: "Mali"; font-weight: 600; src: url("assets/fonts/mali-latin-600-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Mali"; font-weight: 700; src: url("assets/fonts/mali-latin-700-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Kanit"; font-weight: 800; src: url("assets/fonts/kanit-latin-800-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Kanit"; font-weight: 900; src: url("assets/fonts/kanit-latin-900-normal.woff2") format("woff2"); }
+      :root { --ink: #0b0b0c; --marker: #ff6b00; --paper: #ffffff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #eceae5; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Mali", sans-serif; }
+      .clip { position: absolute; inset: 0; }
+      #gl { width: 1080px; height: 1920px; display: block; z-index: 0; }
+      #wash { z-index: 1; background: linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.88) 34%, rgba(255,255,255,0) 46%); }
+      .cap { z-index: 2; }
+      .fade { position: absolute; inset: 0; }
+      .caption { position: absolute; top: 270px; left: 80px; right: 110px; height: 500px; display: flex; flex-direction: column;
+        justify-content: center; align-items: center; gap: 30px; }
+      .kicker { font-weight: 700; font-size: 40px; color: var(--paper); background: var(--ink); padding: 6px 26px; border-radius: 999px; transform: rotate(-3deg); }
+      .chip { font-weight: 700; font-size: 44px; color: var(--ink); border: 5px solid var(--ink); background: var(--marker); padding: 2px 24px; border-radius: 999px; transform: rotate(4deg); }
+      .doodle { font-weight: 700; line-height: 1.28; color: var(--ink); text-align: center; }
+      .w { display: inline-block; }
+      .w.hl { display: inline; }
+      .mk { background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-size: 0% 42%;
+        background-position: 0 88%; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0.08em; }
+      .stamp { font-weight: 700; font-size: 150px; line-height: 1; color: var(--marker); -webkit-text-stroke: 6px var(--ink);
+        paint-order: stroke fill; white-space: nowrap; transform: rotate(-6deg); }
+      .logo { font-family: "Kanit", sans-serif; font-weight: 900; line-height: 1; display: flex; align-items: baseline; white-space: nowrap; }
+      .logo .wow { color: var(--ink); background: var(--marker); transform: rotate(-4deg); display: inline-block; text-shadow: none; }
+      .handle { font-weight: 700; font-size: 40px; color: var(--ink); }
+      .source { font-weight: 600; font-size: 26px; color: #52525b; text-align: center; }
+      #brand { z-index: 3; }
+      #brand .chipwrap { position: absolute; top: 150px; left: 80px; }
+      #brand .bar { position: absolute; top: 70px; left: 80px; right: 80px; height: 12px; border-radius: 6px; background: #e4e4e7; overflow: hidden; }
+      #brand .fill { width: 100%; height: 100%; border-radius: 6px; background: var(--marker); transform-origin: 0 50%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40.9333" data-width="1080" data-height="1920">
+      <canvas id="gl" class="clip" width="1080" height="1920" data-start="0" data-duration="40.9333" data-track-index="0" data-track-kind="graphics"></canvas>
+      <div id="wash" class="clip" data-start="0" data-duration="40.9333" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="cap-hook" class="clip cap" data-start="0" data-duration="3.7333" data-track-index="2" data-track-kind="captions">
+        <div class="fade"><div class="caption"><div class="pop" data-pop="soft"><div class="kicker">Did you know?</div></div><div class="doodle" style="font-size:94px"><span class="w" data-at="6.0">Snowmen</span> <span class="w" data-at="8.4">have</span> <span class="w" data-at="10.8">a</span> <span class="w hl" data-at="13.2"><span class="mk">wild</span></span> <span class="w" data-at="18.2">history!</span></div></div></div>
+      </div>
+      <div id="cap-beat1" class="clip cap" data-start="3.7333" data-duration="6.3667" data-track-index="2" data-track-kind="captions">
+        <div class="fade"><div class="caption"><div class="pop" data-pop="bouncy"><div class="chip">1 / 5</div></div><div class="doodle" style="font-size:78px"><span class="w" data-at="6.0">The</span> <span class="w" data-at="8.4">oldest</span> <span class="w" data-at="10.8">known</span> <span class="w" data-at="13.2">snowman</span> <span class="w" data-at="15.6">drawing</span> <span class="w" data-at="18.0">is</span> <span class="w" data-at="20.4">from</span> <span class="w hl" data-at="22.8"><span class="mk">1380</span>.</span></div></div></div>
+      </div>
+      <div id="cap-beat2" class="clip cap" data-start="10.1" data-duration="7.5333" data-track-index="2" data-track-kind="captions">
+        <div class="fade"><div class="caption"><div class="pop" data-pop="bouncy"><div class="chip">2 / 5</div></div><div class="doodle" style="font-size:78px"><span class="w" data-at="6.0">In</span> <span class="w" data-at="8.4">1511,</span> <span class="w" data-at="10.8">Brussels</span> <span class="w" data-at="13.2">built</span> <span class="w hl" data-at="15.6"><span class="mk">110 snowmen</span></span> <span class="w" data-at="20.6">as</span> <span class="w" data-at="23.0">a</span> <span class="w" data-at="25.4">protest.</span></div></div></div>
+      </div>
+      <div id="cap-beat3" class="clip cap" data-start="17.6333" data-duration="6.7" data-track-index="2" data-track-kind="captions">
+        <div class="fade"><div class="caption"><div class="pop" data-pop="bouncy"><div class="chip">3 / 5</div></div><div class="doodle" style="font-size:78px"><span class="w" data-at="6.0">In</span> <span class="w" data-at="8.4">Japan,</span> <span class="w" data-at="10.8">snowmen</span> <span class="w" data-at="13.2">are</span> <span class="w" data-at="15.6">just</span> <span class="w hl" data-at="18.0"><span class="mk">two balls</span>,</span> <span class="w" data-at="23.0">not</span> <span class="w" data-at="25.4">three.</span></div></div></div>
+      </div>
+      <div id="cap-beat4" class="clip cap" data-start="24.3333" data-duration="5.8667" data-track-index="2" data-track-kind="captions">
+        <div class="fade"><div class="caption"><div class="pop" data-pop="bouncy"><div class="chip">4 / 5</div></div><div class="doodle" style="font-size:78px"><span class="w" data-at="6.0">Snow</span> <span class="w" data-at="8.4">just</span> <span class="w" data-at="10.8">above</span> <span class="w hl" data-at="13.2"><span class="mk">0°C</span></span> <span class="w" data-at="18.2">packs</span> <span class="w" data-at="20.6">best:</span> <span class="w" data-at="23.0">water</span> <span class="w" data-at="25.4">acts</span> <span class="w" data-at="27.8">like</span> <span class="w" data-at="30.2">glue.</span></div></div></div>
+      </div>
+      <div id="cap-reveal" class="clip cap" data-start="30.2" data-duration="8.2" data-track-index="2" data-track-kind="captions">
+        <div class="fade"><div class="caption"><div class="pop" data-pop="bouncy"><div class="chip">5 / 5</div></div><div class="stamp-wrap"><div class="stamp">OH WOW!</div></div><div class="doodle" style="font-size:70px"><span class="w" data-at="14.0">The</span> <span class="w" data-at="16.4">record</span> <span class="w" data-at="18.8">snowman</span> <span class="w" data-at="21.2">is</span> <span class="w" data-at="23.6">a</span> <span class="w hl" data-at="26.0"><span class="mk">snowwoman</span>,</span> <span class="w" data-at="31.0">37</span> <span class="w" data-at="33.4">m</span> <span class="w" data-at="35.8">tall!</span></div></div></div>
+      </div>
+      <div id="cap-outro" class="clip cap" data-start="38.4" data-duration="2.5333" data-track-index="2" data-track-kind="captions">
+        <div class="fade"><div class="caption"><div class="logo" style="font-size:120px;gap:21.60px;letter-spacing:-2.40px;text-shadow:0 7.20px 0 rgba(0,0,0,.25)"><span style="color:#0B0B0C">Oh</span><span class="wow" style="padding:4.80px 24.00px 9.60px;border-radius:26.40px;box-shadow:0 9.60px 0 rgba(0,0,0,.22)">Wow!</span></div><div class="doodle" style="font-size:62px"><span class="w" data-at="6.0">Follow</span> <span class="w" data-at="8.4">for</span> <span class="w" data-at="10.8">a</span> <span class="w" data-at="13.2">new</span> <span class="w hl" data-at="15.6"><span class="mk">Oh Wow!</span></span> <span class="w" data-at="20.6">every</span> <span class="w" data-at="23.0">day</span></div><div class="handle">@ohwow</div><div class="source">Source: Guinness World Records; Bob Eckstein, The History of the Snowman; Atlas Obscura; Wikipedia; BBC Science Focus</div></div></div>
+      </div>
+      <div id="brand" class="clip" data-start="0" data-duration="40.9333" data-track-index="3" data-track-kind="graphics">
+        <div class="chipwrap"><div class="logo" style="font-size:52px;gap:9.36px;letter-spacing:-1.04px;text-shadow:0 3.12px 0 rgba(0,0,0,.25)"><span style="color:#0B0B0C">Oh</span><span class="wow" style="padding:2.08px 10.40px 4.16px;border-radius:11.44px;box-shadow:0 4.16px 0 rgba(0,0,0,.22)">Wow!</span></div></div>
+        <div class="bar"><div class="fill"></div></div>
+      </div>
+      <audio id="vo-0" class="clip" src="assets/audio/00-hook.mp3" data-start="0.1667" data-duration="3.213" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-1" class="clip" src="assets/audio/01-beat1.mp3" data-start="3.9" data-duration="5.851" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-2" class="clip" src="assets/audio/02-beat2.mp3" data-start="10.2667" data-duration="7.001" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-3" class="clip" src="assets/audio/03-beat3.mp3" data-start="17.8" data-duration="6.191" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-4" class="clip" src="assets/audio/04-beat4.mp3" data-start="24.5" data-duration="5.355" data-track-index="4" data-volume="1"></audio>
+      <audio id="vo-5" class="clip" src="assets/audio/05-reveal.mp3" data-start="30.3667" data-duration="7.68" data-track-index="4" data-volume="1"></audio>
+      <audio id="sfx-ding" class="clip" src="assets/audio/ding.wav" data-start="30.2" data-duration="1.2" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="vo-6" class="clip" src="assets/audio/06-outro.mp3" data-start="38.5667" data-duration="2.011" data-track-index="4" data-volume="1"></audio>
+    </div>
+    <script src="assets/snow3d.bundle.js"></script>
+    <script>
+      // Caption motion: every tween sits at an absolute time derived from the clip's data-start (OhWow3D.tsx timing).
+      const F = 1 / 30;
+      const tl = gsap.timeline({ paused: true });
+      document.querySelectorAll(".cap").forEach((cap) => {
+        const t0 = parseFloat(cap.dataset.start);
+        const d = parseFloat(cap.dataset.duration);
+        const fade = cap.querySelector(".fade");
+        tl.fromTo(fade, { opacity: 0 }, { opacity: 1, duration: 6 * F, ease: "none" }, t0);
+        tl.fromTo(fade, { opacity: 1 }, { opacity: 0, duration: 6 * F, ease: "none", immediateRender: false }, t0 + d - 6 * F);
+        cap.querySelectorAll(".pop").forEach((p) => {
+          tl.fromTo(p, { scale: 0 }, { scale: 1, duration: 0.8, ease: p.dataset.pop === "soft" ? "back.out(1.3)" : "back.out(2)" }, t0);
+        });
+        const stamp = cap.querySelector(".stamp-wrap");
+        if (stamp) {
+          tl.fromTo(stamp, { scale: 2.4 }, { scale: 1, duration: 0.75, ease: "back.out(2.6)" }, t0);
+          tl.fromTo(stamp, { opacity: 0 }, { opacity: 1, duration: 4 * F, ease: "none" }, t0);
+        }
+        cap.querySelectorAll(".w").forEach((w) => {
+          const at = t0 + parseFloat(w.dataset.at) * F;
+          if (w.classList.contains("hl")) {
+            tl.fromTo(w, { opacity: 0 }, { opacity: 1, duration: 5 * F, ease: "none" }, at);
+            tl.fromTo(w.querySelector(".mk"), { backgroundSize: "0% 42%" }, { backgroundSize: "100% 42%", duration: 10 * F, ease: "none" }, at + 3 * F);
+          } else {
+            tl.fromTo(w, { opacity: 0, y: 14, rotation: -4 }, { opacity: 1, y: 0, rotation: 0, duration: 5 * F, ease: "none" }, at);
+          }
+        });
+      });
+      tl.fromTo("#brand .fill", { scaleX: 0 }, { scaleX: 1, duration: 40.9000, ease: "none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
